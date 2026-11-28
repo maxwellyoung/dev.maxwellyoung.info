@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-28",
-  "sourceSyncedAt": "2026-11-28T21:35:47.980Z",
+  "sourceSyncedAt": "2026-11-28T22:07:22.214Z",
   "totalWorks": 6020,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 43% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-28T21:35:49.850Z",
-      "importAttemptAt": "2026-11-28T21:35:49.850Z",
+      "syncedAt": "2026-11-28T22:07:24.115Z",
+      "importAttemptAt": "2026-11-28T22:07:24.115Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-23T23:23:56.000Z",
-      "syncedAt": "2026-11-28T21:35:49.089Z",
-      "importAttemptAt": "2026-11-28T21:35:49.089Z",
+      "syncedAt": "2026-11-28T22:07:23.043Z",
+      "importAttemptAt": "2026-11-28T22:07:23.043Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2828500/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-28T21:35:47.980Z",
-      "importAttemptAt": "2026-11-28T21:35:47.980Z",
+      "syncedAt": "2026-11-28T22:07:22.214Z",
+      "importAttemptAt": "2026-11-28T22:07:22.214Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "USHER",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-28T21:35:48.418Z",
-      "syncedAt": "2026-11-28T21:35:48.439Z",
-      "importAttemptAt": "2026-11-28T21:35:48.439Z",
+      "activityAt": "2026-11-28T22:07:22.675Z",
+      "syncedAt": "2026-11-28T22:07:22.712Z",
+      "importAttemptAt": "2026-11-28T22:07:22.712Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=8701%20USHER%202001",
       "art": {
