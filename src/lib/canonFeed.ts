@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-29",
-  "sourceSyncedAt": "2026-11-29T01:17:13.396Z",
+  "sourceSyncedAt": "2026-11-29T01:48:49.533Z",
   "totalWorks": 6022,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 43% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-29T01:17:18.748Z",
-      "importAttemptAt": "2026-11-29T01:17:18.748Z",
+      "syncedAt": "2026-11-29T01:48:51.665Z",
+      "importAttemptAt": "2026-11-29T01:48:51.665Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -67,18 +67,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "steam:2828500",
+      "id": "steam:730",
       "verb": "playing",
       "medium": "game",
-      "title": "The Jackbox Megapicker",
-      "creator": "Jackbox Games, Inc.",
+      "title": "Counter-Strike 2",
+      "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-11-23T23:23:56.000Z",
-      "syncedAt": "2026-11-29T01:17:14.616Z",
-      "importAttemptAt": "2026-11-29T01:17:14.616Z",
+      "activityAt": "2026-11-29T01:19:13.000Z",
+      "syncedAt": "2026-11-29T01:48:50.800Z",
+      "importAttemptAt": "2026-11-29T01:48:50.800Z",
       "syncStatus": "ok",
-      "href": "https://store.steampowered.com/app/2828500/",
+      "href": "https://store.steampowered.com/app/730/",
       "art": {
         "src": "/canon/playing.jpg",
         "w": 240,
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-29T01:17:13.396Z",
-      "importAttemptAt": "2026-11-29T01:17:13.396Z",
+      "syncedAt": "2026-11-29T01:48:49.533Z",
+      "importAttemptAt": "2026-11-29T01:48:49.533Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "ELIO",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-29T01:17:13.951Z",
-      "syncedAt": "2026-11-29T01:17:13.989Z",
-      "importAttemptAt": "2026-11-29T01:17:13.989Z",
+      "activityAt": "2026-11-29T01:48:50.449Z",
+      "syncedAt": "2026-11-29T01:48:50.487Z",
+      "importAttemptAt": "2026-11-29T01:48:50.487Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=PRIMADONNA%20-%20Single%20ELIO%202026",
       "art": {
