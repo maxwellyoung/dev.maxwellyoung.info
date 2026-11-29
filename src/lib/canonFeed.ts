@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-29",
-  "sourceSyncedAt": "2026-11-29T05:00:00.039Z",
+  "sourceSyncedAt": "2026-11-29T05:31:59.214Z",
   "totalWorks": 6023,
   "regionCount": 22,
   "regions": [
-    "Modern Hip-Hop Innovations",
     "Contemporary Pop & Hip-Hop",
-    "Biographical Documentaries",
-    "Alternative Rock Essentials"
+    "Contemporary Hip-Hop & R&B",
+    "Intense Dramas & Thrillers",
+    "Quirky Dramedy & Romance"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 43% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-29T05:00:02.103Z",
-      "importAttemptAt": "2026-11-29T05:00:02.103Z",
+      "syncedAt": "2026-11-29T05:32:01.092Z",
+      "importAttemptAt": "2026-11-29T05:32:01.092Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-29T03:53:47.000Z",
-      "syncedAt": "2026-11-29T05:00:01.128Z",
-      "importAttemptAt": "2026-11-29T05:00:01.128Z",
+      "syncedAt": "2026-11-29T05:32:00.270Z",
+      "importAttemptAt": "2026-11-29T05:32:00.270Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-29T05:00:00.039Z",
-      "importAttemptAt": "2026-11-29T05:00:00.039Z",
+      "syncedAt": "2026-11-29T05:31:59.214Z",
+      "importAttemptAt": "2026-11-29T05:31:59.214Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-29T05:00:00.616Z",
-      "syncedAt": "2026-11-29T05:00:00.633Z",
-      "importAttemptAt": "2026-11-29T05:00:00.633Z",
+      "activityAt": "2026-11-29T05:31:59.674Z",
+      "syncedAt": "2026-11-29T05:31:59.697Z",
+      "importAttemptAt": "2026-11-29T05:31:59.697Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
