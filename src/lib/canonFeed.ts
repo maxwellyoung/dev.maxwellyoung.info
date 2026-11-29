@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-29",
-  "sourceSyncedAt": "2026-11-29T00:45:21.566Z",
+  "sourceSyncedAt": "2026-11-29T01:17:13.396Z",
   "totalWorks": 6022,
   "regionCount": 22,
   "regions": [
-    "Contemporary Hip-Hop & Pop",
-    "Eclectic Pop & Soul",
-    "Eclectic Hip-Hop & Alternative",
-    "Emotional Pop & Rap"
+    "Modern Hip-Hop Innovations",
+    "Contemporary Pop & Hip-Hop",
+    "Biographical Documentaries",
+    "Alternative Rock Essentials"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 43% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-29T00:45:24.211Z",
-      "importAttemptAt": "2026-11-29T00:45:24.211Z",
+      "syncedAt": "2026-11-29T01:17:18.748Z",
+      "importAttemptAt": "2026-11-29T01:17:18.748Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-23T23:23:56.000Z",
-      "syncedAt": "2026-11-29T00:45:22.682Z",
-      "importAttemptAt": "2026-11-29T00:45:22.682Z",
+      "syncedAt": "2026-11-29T01:17:14.616Z",
+      "importAttemptAt": "2026-11-29T01:17:14.616Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2828500/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-29T00:45:21.566Z",
-      "importAttemptAt": "2026-11-29T00:45:21.566Z",
+      "syncedAt": "2026-11-29T01:17:13.396Z",
+      "importAttemptAt": "2026-11-29T01:17:13.396Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "ELIO",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-29T00:45:22.003Z",
-      "syncedAt": "2026-11-29T00:45:22.016Z",
-      "importAttemptAt": "2026-11-29T00:45:22.016Z",
+      "activityAt": "2026-11-29T01:17:13.951Z",
+      "syncedAt": "2026-11-29T01:17:13.989Z",
+      "importAttemptAt": "2026-11-29T01:17:13.989Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=PRIMADONNA%20-%20Single%20ELIO%202026",
       "art": {
