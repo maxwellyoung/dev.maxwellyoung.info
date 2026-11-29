@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-29",
-  "sourceSyncedAt": "2026-11-29T09:14:31.700Z",
+  "sourceSyncedAt": "2026-11-29T09:46:20.077Z",
   "totalWorks": 6023,
   "regionCount": 22,
   "regions": [
@@ -53,11 +53,11 @@ export const canonFeed: CanonFeed = {
       "medium": "show",
       "title": "The West Wing",
       "creator": "NBC",
-      "note": "Recent watching activity — 43% through.",
+      "note": "Recent watching activity — 45% through.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-29T09:14:34.106Z",
-      "importAttemptAt": "2026-11-29T09:14:34.106Z",
+      "activityAt": "2026-11-29T05:01:44.115Z",
+      "syncedAt": "2026-11-29T09:46:22.283Z",
+      "importAttemptAt": "2026-11-29T09:46:22.283Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-29T08:53:07.000Z",
-      "syncedAt": "2026-11-29T09:14:32.844Z",
-      "importAttemptAt": "2026-11-29T09:14:32.844Z",
+      "syncedAt": "2026-11-29T09:46:21.111Z",
+      "importAttemptAt": "2026-11-29T09:46:21.111Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/1569580/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-29T09:14:31.700Z",
-      "importAttemptAt": "2026-11-29T09:14:31.700Z",
+      "syncedAt": "2026-11-29T09:46:20.077Z",
+      "importAttemptAt": "2026-11-29T09:46:20.077Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-29T09:14:32.356Z",
-      "syncedAt": "2026-11-29T09:14:32.384Z",
-      "importAttemptAt": "2026-11-29T09:14:32.384Z",
+      "activityAt": "2026-11-29T09:46:20.560Z",
+      "syncedAt": "2026-11-29T09:46:20.609Z",
+      "importAttemptAt": "2026-11-29T09:46:20.609Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
