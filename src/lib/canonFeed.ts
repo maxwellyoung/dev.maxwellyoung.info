@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-29",
-  "sourceSyncedAt": "2026-11-29T01:48:49.533Z",
+  "sourceSyncedAt": "2026-11-29T02:21:50.817Z",
   "totalWorks": 6022,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 43% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-29T01:48:51.665Z",
-      "importAttemptAt": "2026-11-29T01:48:51.665Z",
+      "syncedAt": "2026-11-29T02:21:52.891Z",
+      "importAttemptAt": "2026-11-29T02:21:52.891Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-11-29T01:19:13.000Z",
-      "syncedAt": "2026-11-29T01:48:50.800Z",
-      "importAttemptAt": "2026-11-29T01:48:50.800Z",
+      "activityAt": "2026-11-29T02:19:15.000Z",
+      "syncedAt": "2026-11-29T02:21:51.974Z",
+      "importAttemptAt": "2026-11-29T02:21:51.974Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-29T01:48:49.533Z",
-      "importAttemptAt": "2026-11-29T01:48:49.533Z",
+      "syncedAt": "2026-11-29T02:21:50.817Z",
+      "importAttemptAt": "2026-11-29T02:21:50.817Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "ELIO",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-29T01:48:50.449Z",
-      "syncedAt": "2026-11-29T01:48:50.487Z",
-      "importAttemptAt": "2026-11-29T01:48:50.487Z",
+      "activityAt": "2026-11-29T02:21:51.800Z",
+      "syncedAt": "2026-11-29T02:21:51.839Z",
+      "importAttemptAt": "2026-11-29T02:21:51.839Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=PRIMADONNA%20-%20Single%20ELIO%202026",
       "art": {
