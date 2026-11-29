@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-29",
-  "sourceSyncedAt": "2026-11-29T07:39:19.400Z",
+  "sourceSyncedAt": "2026-11-29T08:11:06.954Z",
   "totalWorks": 6023,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 43% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-29T07:39:21.583Z",
-      "importAttemptAt": "2026-11-29T07:39:21.583Z",
+      "syncedAt": "2026-11-29T08:11:09.118Z",
+      "importAttemptAt": "2026-11-29T08:11:09.118Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -67,18 +67,23 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "steam:2492670",
+      "id": "steam:698780",
       "verb": "playing",
       "medium": "game",
-      "title": "METAL GEAR SOLID 4: Guns of the Patriots - Master Collection Version",
-      "creator": "KONAMI",
+      "title": "Doki Doki Literature Club",
+      "creator": "Team Salvato",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-11-29T07:28:15.000Z",
-      "syncedAt": "2026-11-29T07:39:20.633Z",
-      "importAttemptAt": "2026-11-29T07:39:20.633Z",
+      "activityAt": "2026-11-29T07:55:10.000Z",
+      "syncedAt": "2026-11-29T08:11:07.985Z",
+      "importAttemptAt": "2026-11-29T08:11:07.985Z",
       "syncStatus": "ok",
-      "href": "https://store.steampowered.com/app/2492670/"
+      "href": "https://store.steampowered.com/app/698780/",
+      "art": {
+        "src": "/canon/playing.jpg",
+        "w": 240,
+        "h": 360
+      }
     },
     {
       "id": "applebooks:A34514D746DD2654D51B1FDEE419E199",
@@ -89,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-29T07:39:19.400Z",
-      "importAttemptAt": "2026-11-29T07:39:19.400Z",
+      "syncedAt": "2026-11-29T08:11:06.954Z",
+      "importAttemptAt": "2026-11-29T08:11:06.954Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -107,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-29T07:39:19.843Z",
-      "syncedAt": "2026-11-29T07:39:19.868Z",
-      "importAttemptAt": "2026-11-29T07:39:19.868Z",
+      "activityAt": "2026-11-29T08:11:07.826Z",
+      "syncedAt": "2026-11-29T08:11:07.875Z",
+      "importAttemptAt": "2026-11-29T08:11:07.875Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
