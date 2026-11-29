@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-29",
-  "sourceSyncedAt": "2026-11-29T06:03:34.218Z",
+  "sourceSyncedAt": "2026-11-29T06:35:35.120Z",
   "totalWorks": 6023,
   "regionCount": 22,
   "regions": [
-    "Contemporary Pop & Hip-Hop",
-    "Contemporary Hip-Hop & R&B",
-    "Intense Dramas & Thrillers",
-    "Quirky Dramedy & Romance"
+    "Diverse Contemporary",
+    "Innovative Narrative",
+    "Eclectic Hip-Hop Fusion",
+    "Darkly Humorous Dramas"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 43% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-20T08:08:58.478Z",
-      "syncedAt": "2026-11-29T06:03:36.405Z",
-      "importAttemptAt": "2026-11-29T06:03:36.405Z",
+      "syncedAt": "2026-11-29T06:35:37.272Z",
+      "importAttemptAt": "2026-11-29T06:35:37.272Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -67,23 +67,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "steam:730",
+      "id": "steam:2492670",
       "verb": "playing",
       "medium": "game",
-      "title": "Counter-Strike 2",
-      "creator": "Valve",
+      "title": "METAL GEAR SOLID 4: Guns of the Patriots - Master Collection Version",
+      "creator": "KONAMI",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-11-29T03:53:47.000Z",
-      "syncedAt": "2026-11-29T06:03:35.332Z",
-      "importAttemptAt": "2026-11-29T06:03:35.332Z",
+      "activityAt": "2026-11-29T06:26:32.000Z",
+      "syncedAt": "2026-11-29T06:35:36.086Z",
+      "importAttemptAt": "2026-11-29T06:35:36.086Z",
       "syncStatus": "ok",
-      "href": "https://store.steampowered.com/app/730/",
-      "art": {
-        "src": "/canon/playing.jpg",
-        "w": 240,
-        "h": 360
-      }
+      "href": "https://store.steampowered.com/app/2492670/"
     },
     {
       "id": "applebooks:A34514D746DD2654D51B1FDEE419E199",
@@ -94,8 +89,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-28T06:06:21.829Z",
-      "syncedAt": "2026-11-29T06:03:34.218Z",
-      "importAttemptAt": "2026-11-29T06:03:34.218Z",
+      "syncedAt": "2026-11-29T06:35:35.120Z",
+      "importAttemptAt": "2026-11-29T06:35:35.120Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +107,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-29T06:03:34.714Z",
-      "syncedAt": "2026-11-29T06:03:34.743Z",
-      "importAttemptAt": "2026-11-29T06:03:34.743Z",
+      "activityAt": "2026-11-29T06:35:35.627Z",
+      "syncedAt": "2026-11-29T06:35:35.648Z",
+      "importAttemptAt": "2026-11-29T06:35:35.648Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
