@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-30",
-  "sourceSyncedAt": "2026-11-30T09:07:20.410Z",
+  "sourceSyncedAt": "2026-11-30T09:38:55.482Z",
   "totalWorks": 6027,
   "regionCount": 22,
   "regions": [
@@ -53,11 +53,11 @@ export const canonFeed: CanonFeed = {
       "medium": "show",
       "title": "Widow's Bay",
       "creator": "Apple TV",
-      "note": "Recent watching activity — 11% through.",
+      "note": "Recent watching activity — 22% through.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-11-30T01:51:13.043Z",
-      "syncedAt": "2026-11-30T09:07:22.433Z",
-      "importAttemptAt": "2026-11-30T09:07:22.433Z",
+      "activityAt": "2026-11-30T09:21:00.105Z",
+      "syncedAt": "2026-11-30T09:38:57.739Z",
+      "importAttemptAt": "2026-11-30T09:38:57.739Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-29T09:55:27.000Z",
-      "syncedAt": "2026-11-30T09:07:21.594Z",
-      "importAttemptAt": "2026-11-30T09:07:21.594Z",
+      "syncedAt": "2026-11-30T09:38:56.410Z",
+      "importAttemptAt": "2026-11-30T09:38:56.410Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/1569580/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-11-30T09:07:20.410Z",
-      "importAttemptAt": "2026-11-30T09:07:20.410Z",
+      "syncedAt": "2026-11-30T09:38:55.482Z",
+      "importAttemptAt": "2026-11-30T09:38:55.482Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-30T09:07:20.991Z",
-      "syncedAt": "2026-11-30T09:07:21.014Z",
-      "importAttemptAt": "2026-11-30T09:07:21.014Z",
+      "activityAt": "2026-11-30T09:38:55.857Z",
+      "syncedAt": "2026-11-30T09:38:55.881Z",
+      "importAttemptAt": "2026-11-30T09:38:55.881Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
