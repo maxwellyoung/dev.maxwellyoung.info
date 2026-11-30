@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-30",
-  "sourceSyncedAt": "2026-11-30T04:22:14.243Z",
+  "sourceSyncedAt": "2026-11-30T04:54:07.266Z",
   "totalWorks": 6027,
   "regionCount": 22,
   "regions": [
-    "Contemporary Hip-Hop",
-    "Diverse Hip-Hop Beats",
-    "Indie Rock Soundtracks",
-    "90s Alternative Rock"
+    "Contemporary Hip-Hop Scene",
+    "Classic Rock & Jazz",
+    "Melodic Alternative Rock",
+    "Contemporary Soul & Pop"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 11% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T01:51:13.043Z",
-      "syncedAt": "2026-11-30T04:22:16.620Z",
-      "importAttemptAt": "2026-11-30T04:22:16.620Z",
+      "syncedAt": "2026-11-30T04:54:09.300Z",
+      "importAttemptAt": "2026-11-30T04:54:09.300Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-29T09:55:27.000Z",
-      "syncedAt": "2026-11-30T04:22:15.475Z",
-      "importAttemptAt": "2026-11-30T04:22:15.475Z",
+      "syncedAt": "2026-11-30T04:54:08.315Z",
+      "importAttemptAt": "2026-11-30T04:54:08.315Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/1569580/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-11-30T04:22:14.243Z",
-      "importAttemptAt": "2026-11-30T04:22:14.243Z",
+      "syncedAt": "2026-11-30T04:54:07.266Z",
+      "importAttemptAt": "2026-11-30T04:54:07.266Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-30T04:22:14.730Z",
-      "syncedAt": "2026-11-30T04:22:14.751Z",
-      "importAttemptAt": "2026-11-30T04:22:14.751Z",
+      "activityAt": "2026-11-30T04:54:07.700Z",
+      "syncedAt": "2026-11-30T04:54:07.725Z",
+      "importAttemptAt": "2026-11-30T04:54:07.725Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
