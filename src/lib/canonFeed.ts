@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-30",
-  "sourceSyncedAt": "2026-11-30T04:54:07.266Z",
+  "sourceSyncedAt": "2026-11-30T05:25:49.668Z",
   "totalWorks": 6027,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 11% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T01:51:13.043Z",
-      "syncedAt": "2026-11-30T04:54:09.300Z",
-      "importAttemptAt": "2026-11-30T04:54:09.300Z",
+      "syncedAt": "2026-11-30T05:25:51.917Z",
+      "importAttemptAt": "2026-11-30T05:25:51.917Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-29T09:55:27.000Z",
-      "syncedAt": "2026-11-30T04:54:08.315Z",
-      "importAttemptAt": "2026-11-30T04:54:08.315Z",
+      "syncedAt": "2026-11-30T05:25:50.796Z",
+      "importAttemptAt": "2026-11-30T05:25:50.796Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/1569580/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-11-30T04:54:07.266Z",
-      "importAttemptAt": "2026-11-30T04:54:07.266Z",
+      "syncedAt": "2026-11-30T05:25:49.668Z",
+      "importAttemptAt": "2026-11-30T05:25:49.668Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-30T04:54:07.700Z",
-      "syncedAt": "2026-11-30T04:54:07.725Z",
-      "importAttemptAt": "2026-11-30T04:54:07.725Z",
+      "activityAt": "2026-11-30T05:25:50.507Z",
+      "syncedAt": "2026-11-30T05:25:50.530Z",
+      "importAttemptAt": "2026-11-30T05:25:50.530Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
