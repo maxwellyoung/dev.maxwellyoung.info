@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-11-30",
-  "sourceSyncedAt": "2026-11-30T02:14:58.243Z",
+  "sourceSyncedAt": "2026-11-30T02:46:38.155Z",
   "totalWorks": 6026,
   "regionCount": 22,
   "regions": [
@@ -48,18 +48,18 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "jellyfin:4b84c12cfd7831872f37071a6e12c0f1",
+      "id": "jellyfin:c60cd96f86c8f5451cca1f6b40140015",
       "verb": "watching",
       "medium": "show",
-      "title": "The West Wing",
-      "creator": "NBC",
-      "note": "Recent watching activity — 48% through.",
+      "title": "Widow's Bay",
+      "creator": "Apple TV",
+      "note": "Recent watching activity — 11% through.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-11-29T09:40:10.954Z",
-      "syncedAt": "2026-11-30T02:15:02.389Z",
-      "importAttemptAt": "2026-11-30T02:15:02.389Z",
+      "activityAt": "2026-11-30T01:51:13.043Z",
+      "syncedAt": "2026-11-30T02:46:40.408Z",
+      "importAttemptAt": "2026-11-30T02:46:40.408Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/tv/688",
+      "href": "https://www.themoviedb.org/tv/270476",
       "art": {
         "src": "/canon/watched.jpg",
         "w": 245,
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-11-29T09:55:27.000Z",
-      "syncedAt": "2026-11-30T02:14:59.222Z",
-      "importAttemptAt": "2026-11-30T02:14:59.222Z",
+      "syncedAt": "2026-11-30T02:46:39.962Z",
+      "importAttemptAt": "2026-11-30T02:46:39.962Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/1569580/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-11-30T02:14:58.243Z",
-      "importAttemptAt": "2026-11-30T02:14:58.243Z",
+      "syncedAt": "2026-11-30T02:46:38.155Z",
+      "importAttemptAt": "2026-11-30T02:46:38.155Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Sting",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-11-30T02:14:58.817Z",
-      "syncedAt": "2026-11-30T02:14:58.836Z",
-      "importAttemptAt": "2026-11-30T02:14:58.836Z",
+      "activityAt": "2026-11-30T02:46:39.121Z",
+      "syncedAt": "2026-11-30T02:46:39.168Z",
+      "importAttemptAt": "2026-11-30T02:46:39.168Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Fragile%20-%20EP%20Sting%201988",
       "art": {
