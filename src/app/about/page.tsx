@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AnimatedLink } from "@/components/ui/animated-link";
+import { SilkMark } from "@/components/SilkMark";
 
 export const metadata: Metadata = {
   title: "About",
@@ -170,6 +171,10 @@ export default function AboutPage() {
             </AnimatedLink>
             <AnimatedLink href="https://www.linkedin.com/in/maxwell-young-a55032125/" external className="inline-flex min-h-11 items-center">
               LinkedIn
+            </AnimatedLink>
+            <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center gap-1.5">
+              <SilkMark />
+              Silk
             </AnimatedLink>
           </div>
         </section>
