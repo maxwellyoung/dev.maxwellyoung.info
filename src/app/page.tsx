@@ -3,7 +3,6 @@
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { motion } from "framer-motion";
 import { AnimatedLink } from "@/components/ui/animated-link";
-import { SilkMark } from "@/components/SilkMark";
 import { CurrentlyInto } from "@/components/CurrentlyInto";
 import { container, item } from "@/lib/motion";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
@@ -63,7 +62,7 @@ export default function Home() {
               <AnimatedLink href="/apps" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Apps</AnimatedLink>
               <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Resume</AnimatedLink>
               <AnimatedLink href="https://github.com/maxwellyoung" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">GitHub</AnimatedLink>
-              <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-foreground"><SilkMark />Silk</AnimatedLink>
+              <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Silk</AnimatedLink>
               <AnimatedLink href="/os" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Maxwell OS</AnimatedLink>
               <AnimatedLink href="/contact" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Contact</AnimatedLink>
             </motion.nav>

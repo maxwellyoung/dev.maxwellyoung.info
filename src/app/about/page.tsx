@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AnimatedLink } from "@/components/ui/animated-link";
-import { SilkMark } from "@/components/SilkMark";
 
 export const metadata: Metadata = {
   title: "About",
@@ -72,7 +71,7 @@ export default function AboutPage() {
             <AnimatedLink href="https://www.ninetynine.digital" external>ninetynine.digital</AnimatedLink>
             , a one-person studio for independent apps and client work. I also
             release music as{" "}
-            <AnimatedLink href="https://music.maxwellyoung.info" external>Maxwell Young</AnimatedLink>
+            <AnimatedLink href="https://www.maxwellyoung.info" external>Maxwell Young</AnimatedLink>
             .
           </p>
 
@@ -172,8 +171,7 @@ export default function AboutPage() {
             <AnimatedLink href="https://www.linkedin.com/in/maxwell-young-a55032125/" external className="inline-flex min-h-11 items-center">
               LinkedIn
             </AnimatedLink>
-            <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center gap-1.5">
-              <SilkMark />
+            <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center">
               Silk
             </AnimatedLink>
           </div>
