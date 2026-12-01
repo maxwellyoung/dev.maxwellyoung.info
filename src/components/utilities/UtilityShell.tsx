@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { flagshipProjects, rankedProjects } from "@/lib/projects";
 import { buildReceiptEntry, filterCommands, isEditableTarget, projectDeliveryRows, type ReceiptEntry } from "@/lib/portfolioUtilities";
@@ -46,16 +46,19 @@ const changes = [
   ["23 June 2026", "Expanded flagship project proof and mobile delivery context."],
 ];
 
+const subscribeLabUnlock = (cb: () => void) => { addEventListener(LAB_UNLOCK_EVENT, cb); return () => removeEventListener(LAB_UNLOCK_EVENT, cb); };
+const getLabUnlocked = () => sessionStorage.getItem("portfolio-lab-unlocked") === "1";
+const getLabUnlockedServer = () => false;
+
 export function UtilityShell() {
   const router = useRouter(); const pathname = usePathname();
-  const [mode, setMode] = useState<Mode>(null); const [query, setQuery] = useState(""); const [slide, setSlide] = useState(0); const [source, setSource] = useState(0); const [receipt, setReceipt] = useState<ReceiptEntry[]>([]); const [labUnlocked, setLabUnlocked] = useState(false);
+  const [mode, setMode] = useState<Mode>(null); const [query, setQuery] = useState(""); const [slide, setSlide] = useState(0); const [source, setSource] = useState(0); const [receipt, setReceipt] = useState<ReceiptEntry[]>([]); const labUnlocked = useSyncExternalStore(subscribeLabUnlock, getLabUnlocked, getLabUnlockedServer);
   const dialogRef = useRef<HTMLDivElement>(null); const previousFocus = useRef<HTMLElement | null>(null);
   const open = useCallback((next: Mode) => { previousFocus.current = document.activeElement as HTMLElement; setQuery(""); setMode(next); }, []);
   const close = useCallback(() => setMode(null), []);
   useEffect(() => { requestAnimationFrame(() => { try { setReceipt(JSON.parse(sessionStorage.getItem("portfolio-receipt") || "[]")); } catch {} }); }, []);
   useEffect(() => { const frame = requestAnimationFrame(() => { const entry = buildReceiptEntry(location.href); setReceipt(old => { if (old.at(-1)?.path === entry.path) return old; const next = [...old, entry]; sessionStorage.setItem("portfolio-receipt", JSON.stringify(next)); return next; }); }); return () => cancelAnimationFrame(frame); }, [pathname]);
   useEffect(() => { const onOpen = (event: Event) => open(((event as CustomEvent<Mode>).detail || "palette")); addEventListener(UTILITY_OPEN_EVENT, onOpen); return () => removeEventListener(UTILITY_OPEN_EVENT, onOpen); }, [open]);
-  useEffect(() => { setLabUnlocked(sessionStorage.getItem("portfolio-lab-unlocked") === "1"); const unlock=()=>setLabUnlocked(true); addEventListener(LAB_UNLOCK_EVENT,unlock); return()=>removeEventListener(LAB_UNLOCK_EVENT,unlock); }, []);
   useEffect(() => { const onBossOpen = () => close(); addEventListener("boss-key:open", onBossOpen); return () => removeEventListener("boss-key:open", onBossOpen); }, [close]);
   useEffect(() => { const key = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key === ".") { event.preventDefault(); location.replace(PANIC_URL); return; } if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && !isEditableTarget(event.target as HTMLElement)) { event.preventDefault(); open("palette"); } if (event.key === "Escape" && mode) { event.preventDefault(); close(); } if (mode === "meeting" && ["ArrowRight", "ArrowLeft"].includes(event.key)) setSlide(value => Math.max(0, Math.min(flagshipProjects.length, value + (event.key === "ArrowRight" ? 1 : -1)))); if (event.key === "Tab" && mode && dialogRef.current) { const focusable = [...dialogRef.current.querySelectorAll<HTMLElement>("button:not(:disabled),a,input")]; const first = focusable[0], last = focusable.at(-1); if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } } }; addEventListener("keydown", key); return () => removeEventListener("keydown", key); }, [mode, open, close]);
   useEffect(() => { const site = document.getElementById("site-content"); if (!mode) { document.body.style.overflow = ""; site?.removeAttribute("inert"); requestAnimationFrame(() => previousFocus.current?.focus()); return; } document.body.style.overflow = "hidden"; site?.setAttribute("inert", ""); requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>("input,button,a")?.focus()); return () => { document.body.style.overflow = ""; site?.removeAttribute("inert"); }; }, [mode]);

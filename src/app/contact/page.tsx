@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
-import { SilkMark } from "@/components/SilkMark";
 
 export const metadata: Metadata = {
   title: "Contact a Product Engineer",
@@ -94,9 +93,8 @@ export default function ContactPage() {
                 href="https://maxwell.silk.cx/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-sm underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
-                <SilkMark />
                 Silk
               </a>
             </li>

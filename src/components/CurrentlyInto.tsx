@@ -315,7 +315,7 @@ export function CurrentlyInto() {
                   <a
                     href={selectedItem.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-xs font-medium text-[hsl(var(--accent))] outline-none transition-[color,transform] duration-150 ease-out hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
                   >
                     {destinationLabel(selectedItem.href)}

@@ -19,4 +19,4 @@ execFileSync(chrome, [
   `--screenshot=${out}`,
   `file://${path.join(here, "meta-card.html")}`,
 ]);
-console.log(`wrote ${out}`);
+process.stdout.write(`wrote ${out}\n`);

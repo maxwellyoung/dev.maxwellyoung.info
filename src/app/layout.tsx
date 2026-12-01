@@ -107,6 +107,7 @@ export default function RootLayout({
       "https://www.linkedin.com/in/maxwell-young-a55032125/",
       "https://www.ninetynine.digital",
       "https://maxwell.silk.cx/",
+      "https://www.maxwellyoung.info",
     ],
     worksFor: [
       { "@type": "Organization", name: "Silk", url: "https://www.silk.cx" },
