@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-01",
-  "sourceSyncedAt": "2026-12-01T12:26:41.530Z",
+  "sourceSyncedAt": "2026-12-01T12:58:22.665Z",
   "totalWorks": 6026,
   "regionCount": 22,
   "regions": [
-    "Contemporary Alternative Sounds",
-    "Classic Rock & Pop",
-    "Contemporary Genre Blends",
-    "Modern Alt-Pop Soundtracks"
+    "Modern Hip-Hop & R&B",
+    "Classic Rock & Soul",
+    "Eclectic Indie",
+    "Meta Romantic Dramas"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-01T12:26:46.180Z",
-      "importAttemptAt": "2026-12-01T12:26:46.180Z",
+      "syncedAt": "2026-12-01T12:58:25.233Z",
+      "importAttemptAt": "2026-12-01T12:58:25.233Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-01T10:42:48.000Z",
-      "syncedAt": "2026-12-01T12:26:42.067Z",
-      "importAttemptAt": "2026-12-01T12:26:42.067Z",
+      "syncedAt": "2026-12-01T12:58:23.847Z",
+      "importAttemptAt": "2026-12-01T12:58:23.847Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -89,8 +89,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-12-01T12:26:41.530Z",
-      "importAttemptAt": "2026-12-01T12:26:41.530Z",
+      "syncedAt": "2026-12-01T12:58:22.665Z",
+      "importAttemptAt": "2026-12-01T12:58:22.665Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -107,9 +107,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Split Enz",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-01T12:26:42.429Z",
-      "syncedAt": "2026-12-01T12:26:42.446Z",
-      "importAttemptAt": "2026-12-01T12:26:42.446Z",
+      "activityAt": "2026-12-01T12:58:23.087Z",
+      "syncedAt": "2026-12-01T12:58:23.181Z",
+      "importAttemptAt": "2026-12-01T12:58:23.181Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Mental%20Notes%20(Remastered)%20Split%20Enz%201975",
       "art": {
