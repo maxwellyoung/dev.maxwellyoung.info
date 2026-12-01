@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-01",
-  "sourceSyncedAt": "2026-12-01T11:24:31.894Z",
+  "sourceSyncedAt": "2026-12-01T11:55:35.045Z",
   "totalWorks": 6025,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-01T11:24:33.899Z",
-      "importAttemptAt": "2026-12-01T11:24:33.899Z",
+      "syncedAt": "2026-12-01T11:55:40.424Z",
+      "importAttemptAt": "2026-12-01T11:55:40.424Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-01T10:42:48.000Z",
-      "syncedAt": "2026-12-01T11:24:33.060Z",
-      "importAttemptAt": "2026-12-01T11:24:33.060Z",
+      "syncedAt": "2026-12-01T11:55:35.788Z",
+      "importAttemptAt": "2026-12-01T11:55:35.788Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -89,8 +89,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-12-01T11:24:31.894Z",
-      "importAttemptAt": "2026-12-01T11:24:31.894Z",
+      "syncedAt": "2026-12-01T11:55:35.045Z",
+      "importAttemptAt": "2026-12-01T11:55:35.045Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -107,9 +107,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Split Enz",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-01T11:24:33.088Z",
-      "syncedAt": "2026-12-01T11:24:33.101Z",
-      "importAttemptAt": "2026-12-01T11:24:33.101Z",
+      "activityAt": "2026-12-01T11:55:35.462Z",
+      "syncedAt": "2026-12-01T11:55:35.510Z",
+      "importAttemptAt": "2026-12-01T11:55:35.510Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Mental%20Notes%20(Remastered)%20Split%20Enz%201975",
       "art": {
