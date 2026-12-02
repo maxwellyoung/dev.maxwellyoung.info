@@ -393,7 +393,7 @@ const projects: Project[] = [
     launchStage: "Live",
     priority: 2.5,
     description:
-      "129 KB zero-dependency plain-Java Android handheld launcher with procedural 24 kHz console audio and a live browser simulator.",
+      "145 KB zero-dependency plain-Java Android handheld launcher with procedural 24 kHz console audio and a live browser simulator.",
     longDescription:
       "Built from first principles as a single-Canvas Android handheld library with no Pegasus, Qt, Gradle, Kotlin, or third-party dependencies. Measured on hardware at 110 ms cold return and 0 janky frames across 462 frames (p99 9 ms), with 3D box flip, 5 live hardware skins, atomic saves, and a browser simulator.",
     tags: ["Java", "Android", "Canvas", "Motion", "Audio"],
@@ -401,7 +401,7 @@ const projects: Project[] = [
     startDate: "2026-12-01",
     cover: {
       variant: "concept",
-      kicker: "129 KB / 0% JANK",
+      kicker: "145 KB / 0% JANK",
       summary:
         "Zero-dependency plain-Java Android handheld OS, single-Canvas focus engine, and procedural 24 kHz console audio.",
       tone: "slate",
@@ -414,11 +414,11 @@ const projects: Project[] = [
     codeLink: "https://github.com/maxwellyoung/nova-library",
     proof: {
       label: "Measured on hardware",
-      text: "129 KB APK, 110 ms cold return, 0 janky frames across 462 frames (p99 9 ms), 147 logic checks, and a live browser simulator.",
+      text: "145 KB APK, 110 ms cold return, 0 janky frames across 462 frames (p99 9 ms), 147 logic checks, and a live browser simulator.",
       href: "https://github.com/maxwellyoung/nova-library",
     },
     impact: [
-      "129 KB APK with zero third-party dependencies",
+      "145 KB APK with zero third-party dependencies",
       "0 janky frames across 462 frames (p99 9 ms) and 110 ms cold return",
       "Procedural 24 kHz console audio, 3D box flip, and 5 live hardware skins",
     ],
