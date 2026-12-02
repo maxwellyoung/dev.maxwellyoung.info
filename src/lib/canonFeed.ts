@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-02",
-  "sourceSyncedAt": "2026-12-02T01:23:37.168Z",
+  "sourceSyncedAt": "2026-12-02T01:54:33.837Z",
   "totalWorks": 6027,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-02T01:23:39.069Z",
-      "importAttemptAt": "2026-12-02T01:23:39.069Z",
+      "syncedAt": "2026-12-02T01:54:35.965Z",
+      "importAttemptAt": "2026-12-02T01:54:35.965Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-02T00:09:26.000Z",
-      "syncedAt": "2026-12-02T01:23:38.245Z",
-      "importAttemptAt": "2026-12-02T01:23:38.245Z",
+      "syncedAt": "2026-12-02T01:54:34.934Z",
+      "importAttemptAt": "2026-12-02T01:54:34.934Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -89,8 +89,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-12-02T01:23:37.168Z",
-      "importAttemptAt": "2026-12-02T01:23:37.168Z",
+      "syncedAt": "2026-12-02T01:54:33.837Z",
+      "importAttemptAt": "2026-12-02T01:54:33.837Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -100,18 +100,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:drake--habibti-fomo",
+      "id": "applemusic:slayyyter--wor-t-girl-in-america",
       "verb": "in rotation",
       "medium": "music",
-      "title": "HABIBTI (FOMO)",
-      "creator": "Drake",
+      "title": "WOR$T GIRL IN AMERICA",
+      "creator": "Slayyyter",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-02T01:23:37.953Z",
-      "syncedAt": "2026-12-02T01:23:37.973Z",
-      "importAttemptAt": "2026-12-02T01:23:37.973Z",
+      "activityAt": "2026-12-02T01:54:34.375Z",
+      "syncedAt": "2026-12-02T01:54:34.431Z",
+      "importAttemptAt": "2026-12-02T01:54:34.431Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=HABIBTI%20(FOMO)%20Drake%202026",
+      "href": "https://music.apple.com/nz/search?term=WOR%24T%20GIRL%20IN%20AMERICA%20Slayyyter%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
