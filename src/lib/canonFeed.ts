@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-02",
-  "sourceSyncedAt": "2026-12-02T07:36:27.087Z",
+  "sourceSyncedAt": "2026-12-02T08:07:29.600Z",
   "totalWorks": 6028,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-02T07:36:29.103Z",
-      "importAttemptAt": "2026-12-02T07:36:29.103Z",
+      "syncedAt": "2026-12-02T08:07:31.449Z",
+      "importAttemptAt": "2026-12-02T08:07:31.449Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -67,18 +67,23 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "steam:2492670",
+      "id": "steam:730",
       "verb": "playing",
       "medium": "game",
-      "title": "METAL GEAR SOLID 4: Guns of the Patriots - Master Collection Version",
-      "creator": "KONAMI",
+      "title": "Counter-Strike 2",
+      "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-02T03:05:08.000Z",
-      "syncedAt": "2026-12-02T07:36:27.994Z",
-      "importAttemptAt": "2026-12-02T07:36:27.994Z",
+      "activityAt": "2026-12-02T07:54:49.000Z",
+      "syncedAt": "2026-12-02T08:07:32.489Z",
+      "importAttemptAt": "2026-12-02T08:07:32.489Z",
       "syncStatus": "ok",
-      "href": "https://store.steampowered.com/app/2492670/"
+      "href": "https://store.steampowered.com/app/730/",
+      "art": {
+        "src": "/canon/playing.jpg",
+        "w": 240,
+        "h": 360
+      }
     },
     {
       "id": "applebooks:A34514D746DD2654D51B1FDEE419E199",
@@ -89,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-12-02T07:36:27.087Z",
-      "importAttemptAt": "2026-12-02T07:36:27.087Z",
+      "syncedAt": "2026-12-02T08:07:29.600Z",
+      "importAttemptAt": "2026-12-02T08:07:29.600Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -107,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Overmono",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-02T07:36:27.728Z",
-      "syncedAt": "2026-12-02T07:36:27.751Z",
-      "importAttemptAt": "2026-12-02T07:36:27.751Z",
+      "activityAt": "2026-12-02T08:07:30.686Z",
+      "syncedAt": "2026-12-02T08:07:30.724Z",
+      "importAttemptAt": "2026-12-02T08:07:30.724Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Pure%20Devotion%20Overmono%202026",
       "art": {
