@@ -62,6 +62,7 @@ export default function Home() {
               <AnimatedLink href="/apps" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Apps</AnimatedLink>
               <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Resume</AnimatedLink>
               <AnimatedLink href="https://github.com/maxwellyoung" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">GitHub</AnimatedLink>
+              <AnimatedLink href="https://x.com/ninetyninedigi" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">X</AnimatedLink>
               <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Silk</AnimatedLink>
               <AnimatedLink href="/os" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Maxwell OS</AnimatedLink>
               <AnimatedLink href="/contact" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Contact</AnimatedLink>
@@ -91,7 +92,7 @@ export default function Home() {
               >
                 ninetynine.digital
               </TrackedActionLink>
-              {" "}&mdash; independent studio
+              {" "}- dev &amp; design lab
             </p>
             {/* -mx-2 cancels the links' own padding so their text sits on the page's text edge. */}
             <div className="-mx-2 flex items-center gap-2">
