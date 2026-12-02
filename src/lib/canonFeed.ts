@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-02",
-  "sourceSyncedAt": "2026-12-02T01:54:33.837Z",
+  "sourceSyncedAt": "2026-12-02T02:25:40.166Z",
   "totalWorks": 6027,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-02T01:54:35.965Z",
-      "importAttemptAt": "2026-12-02T01:54:35.965Z",
+      "syncedAt": "2026-12-02T02:25:42.236Z",
+      "importAttemptAt": "2026-12-02T02:25:42.236Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-02T00:09:26.000Z",
-      "syncedAt": "2026-12-02T01:54:34.934Z",
-      "importAttemptAt": "2026-12-02T01:54:34.934Z",
+      "syncedAt": "2026-12-02T02:25:41.284Z",
+      "importAttemptAt": "2026-12-02T02:25:41.284Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -89,8 +89,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-12-02T01:54:33.837Z",
-      "importAttemptAt": "2026-12-02T01:54:33.837Z",
+      "syncedAt": "2026-12-02T02:25:40.166Z",
+      "importAttemptAt": "2026-12-02T02:25:40.166Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -107,9 +107,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Slayyyter",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-02T01:54:34.375Z",
-      "syncedAt": "2026-12-02T01:54:34.431Z",
-      "importAttemptAt": "2026-12-02T01:54:34.431Z",
+      "activityAt": "2026-12-02T02:25:40.864Z",
+      "syncedAt": "2026-12-02T02:25:40.884Z",
+      "importAttemptAt": "2026-12-02T02:25:40.884Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=WOR%24T%20GIRL%20IN%20AMERICA%20Slayyyter%202026",
       "art": {
