@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-02",
-  "sourceSyncedAt": "2026-12-02T13:18:30.839Z",
+  "sourceSyncedAt": "2026-12-02T13:49:42.233Z",
   "totalWorks": 6028,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-02T13:18:32.703Z",
-      "importAttemptAt": "2026-12-02T13:18:32.703Z",
+      "syncedAt": "2026-12-02T13:49:44.124Z",
+      "importAttemptAt": "2026-12-02T13:49:44.124Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-02T12:53:12.000Z",
-      "syncedAt": "2026-12-02T13:18:31.748Z",
-      "importAttemptAt": "2026-12-02T13:18:31.748Z",
+      "syncedAt": "2026-12-02T13:49:43.234Z",
+      "importAttemptAt": "2026-12-02T13:49:43.234Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 19% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-29T00:48:02.316Z",
-      "syncedAt": "2026-12-02T13:18:30.839Z",
-      "importAttemptAt": "2026-12-02T13:18:30.839Z",
+      "syncedAt": "2026-12-02T13:49:42.233Z",
+      "importAttemptAt": "2026-12-02T13:49:42.233Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Overmono",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-02T13:18:31.334Z",
-      "syncedAt": "2026-12-02T13:18:31.357Z",
-      "importAttemptAt": "2026-12-02T13:18:31.357Z",
+      "activityAt": "2026-12-02T13:49:43.354Z",
+      "syncedAt": "2026-12-02T13:49:43.375Z",
+      "importAttemptAt": "2026-12-02T13:49:43.375Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Pure%20Devotion%20Overmono%202026",
       "art": {
