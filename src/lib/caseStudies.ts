@@ -109,19 +109,19 @@ export const caseStudies: Record<string, CaseStudy> = {
         problem:
           "Hot-path authenticated reads paid two PostgreSQL protocol round trips per lookup (unnamed parse/describe then bind/execute) and issued five SQL statements across two sequential waits to enrich follow state.",
         decision:
-          "Switched the hot auth lookup to a module-scoped server-side named prepared statement (Drizzle + postgres.js reusing the cached per-connection plan in 1 round trip) and collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait.",
+          "Switched the hot auth lookup to a module-scoped server-side named prepared statement (Drizzle + postgres.js reusing the prepared statement on a warm connection in 1 round trip) and collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait.",
         tradeoff:
           "Named prepared statements depend on session-level connection stability (production and staging use Neon's direct endpoint, not transaction-mode PgBouncer; moving to a pooler later requires prepared-statement pooler support) and need reconnect and schema-revalidation tests.",
         impact: "Cut hot-path auth lookup from 2 protocol round trips to 1 (-58% p75 query latency measured on staging: direct Neon session, postgres.js + Drizzle, 24 warmed alternated samples per arm; production latency not yet benchmarked) and follow enrichment from 5 SQL statements to 3 (18 baseline/candidate responses matched byte-for-byte).",
       },
       {
         problem:
-          "The 157-file shared PostgreSQL test suite took 42.1s locally in a single serial group, slowing iteration, while mobile crash-free rates lacked a canonical denominator across builds.",
+          "The 157-file shared PostgreSQL test suite took 42.1s locally in a single serial group, slowing iteration and tempting engineers to skip or mock real-database coverage.",
         decision:
-          "Split the shared DB test group round-robin across 4 parallel template-DB shards, cut hub type-only schema dependencies (35 to 19) with a fail-closed hub-edge CI lint guard, wired import-reach test selection in the merge queue (running the full DB suite post-merge on main), and computed first-party mobile crash-free rates from canonical product sessions alongside Google Play crash/ANR release gates.",
+          "Split the shared DB test group round-robin across 4 parallel groups on cloned template databases, cut hub type-only schema dependencies (35 to 19) with a fail-closed hub-edge CI lint guard, and wired import-graph test selection in the merge queue (running the full DB suite post-merge on main).",
         tradeoff:
-          "Import-reach selection must fail closed to the full suite when shared schema or scripts change, and template-DB shards require strict per-group database isolation.",
-        impact: "Cut local Postgres wall time for the 157-file shared DB suite 39% (42.1s to 25.6s, 0 failures) and grounded mobile release verdicts in first-party session receipts and Play Console vitals.",
+          "Import-graph test selection must fall back to the full suite whenever shared schema or scripts change, and parallel groups require strict per-group database isolation.",
+        impact: "Cut local Postgres wall time for the 157-file shared DB suite 39% (42.1s to 25.6s, 0 failures) without mocking PostgreSQL.",
       },
     ],
     approach: [
@@ -214,8 +214,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       { title: "Read beside the moment", description: "The meeting reader keeps the transcript, speaker labels and timestamped notes together. Speaker separation is optional and experimental; names are chosen by the person.", image: "/projectImages/margin-meeting.png" },
       { title: "Hand over evidence", description: "The agent interface returns source-linked context through read-only operations. The separate demo library keeps public examples away from personal notes and recordings." },
     ],
-    outcome: "Margin is a signed, notarized Mac app with a public download. A clean install on a second Mac passed capture, transcription and the agent tools. The iPhone companion, whose notes already reach the Mac, has TestFlight submitted and awaiting review; first-run setup for new users and real-voice testing are the work still ahead.",
-    proofPoints: [{ label: "Delivery", value: "Public Mac download · iPhone TestFlight awaiting review" }, { label: "Processing", value: "Bundled local tools and speech models" }, { label: "Agent access", value: "Read-only MCP server and CLI" }, { label: "Screenshot data", value: "Separate fictional library" }],
+    outcome: "Margin is a signed, notarized Mac app with a public download. A clean install on a second Mac passed capture, transcription and the agent tools. The iPhone companion, whose notes already reach the Mac, has its beta in preparation; first-run setup for new users and real-voice testing are the work still ahead.",
+    proofPoints: [{ label: "Delivery", value: "Public Mac download · iPhone beta in preparation" }, { label: "Processing", value: "Bundled local tools and speech models" }, { label: "Agent access", value: "Read-only MCP server and CLI" }, { label: "Screenshot data", value: "Separate fictional library" }],
     avoidedPatterns: ["Setup decisions before the first save", "Treating cloud upload as Mac receipt", "Replacing original evidence with generated prose", "Silent agent writes"],
     nextIterations: ["Complete physical voice, transfer and interruption acceptance on current builds", "Observe two people completing first-use tasks without coaching"],
     learnings: ["A transfer is complete when the receiver acknowledges it.", "Installation and model availability are part of the product experience.", "A rebuildable index and recoverable processing state protect the original evidence."],
@@ -688,7 +688,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: "Tune both sides of the error",
         description:
-          "The release passes 54 regression tests and blocks all 13 committed malicious fixtures. Benign controls check ordinary runtime names, lockfiles, and documentation; these are regression results, not a real-world detection rate.",
+          "Hosted CI on main passes 85 regression tests, and the committed 17-fixture benchmark blocks all 13 malicious fixtures. Benign controls check ordinary runtime names, lockfiles, and documentation; these are regression results, not a real-world detection rate.",
       },
       {
         title: "Make the cautious path the usable path",
@@ -701,7 +701,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     proofPoints: [
       { label: "Deterministic checks", value: "29" },
       { label: "Malicious fixtures", value: "13 / 13" },
-      { label: "Regression tests", value: "54 at v0.2.0 (85 on main)" },
+      { label: "Regression tests", value: "85 / 85 on main CI" },
     ],
     avoidedPatterns: [
       "Calling a clean static result proof that an artifact is safe.",
