@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-02",
-  "sourceSyncedAt": "2026-12-02T23:40:15.064Z",
+  "generatedAt": "2026-12-03",
+  "sourceSyncedAt": "2026-12-03T00:11:16.297Z",
   "totalWorks": 6030,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-02T23:40:17.079Z",
-      "importAttemptAt": "2026-12-02T23:40:17.079Z",
+      "syncedAt": "2026-12-03T00:11:18.404Z",
+      "importAttemptAt": "2026-12-03T00:11:18.404Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-02T12:53:12.000Z",
-      "syncedAt": "2026-12-02T23:40:16.318Z",
-      "importAttemptAt": "2026-12-02T23:40:16.318Z",
+      "syncedAt": "2026-12-03T00:11:17.032Z",
+      "importAttemptAt": "2026-12-03T00:11:17.032Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-02T23:40:15.064Z",
-      "importAttemptAt": "2026-12-02T23:40:15.064Z",
+      "syncedAt": "2026-12-03T00:11:16.297Z",
+      "importAttemptAt": "2026-12-03T00:11:16.297Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Kut Klose",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-02T23:40:15.519Z",
-      "syncedAt": "2026-12-02T23:40:15.582Z",
-      "importAttemptAt": "2026-12-02T23:40:15.582Z",
+      "activityAt": "2026-12-03T00:11:16.791Z",
+      "syncedAt": "2026-12-03T00:11:16.813Z",
+      "importAttemptAt": "2026-12-03T00:11:16.813Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Surrender%20Kut%20Klose%201995",
       "art": {
