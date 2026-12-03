@@ -17,7 +17,7 @@ export const metadata: Metadata = {
         url: "/meta.png",
         width: 1200,
         height: 630,
-        alt: "Maxwell Young — Craft",
+        alt: "Maxwell Young - Craft",
       },
     ],
     description:

@@ -5,16 +5,16 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
 
 export const metadata: Metadata = {
-  title: "Contact a Product Engineer",
+  title: "Contact",
   description:
-    "Contact Maxwell Young, an Auckland product engineer working across React Native, mobile products, web interfaces, and accessible interaction systems.",
+    "Contact Maxwell Young, an Auckland software engineer working across mobile, web, APIs, background workers, and clinical research software.",
   alternates: {
     canonical: "https://dev.maxwellyoung.info/contact",
   },
   openGraph: {
     title: "Contact Maxwell Young",
     description:
-      "Contact Maxwell Young for React Native, mobile product, web interface, and accessible interaction-system work.",
+      "Contact Maxwell Young for software engineering work across mobile, web, APIs, and reliability.",
     url: "https://dev.maxwellyoung.info/contact",
     images: [
       {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact Maxwell Young",
     description:
-      "Contact Maxwell Young for React Native, mobile product, web interface, and accessible interaction-system work.",
+      "Contact Maxwell Young for software engineering work across mobile, web, APIs, and reliability.",
     images: ["/meta.png"],
   },
 };
@@ -103,7 +103,7 @@ export default function ContactPage() {
 
         <div>
           <h2 className="text-sm font-medium text-foreground mb-2">Location</h2>
-          <p>Auckland, New Zealand &mdash; <AucklandTimeZone /></p>
+          <p>Auckland, New Zealand - <AucklandTimeZone /></p>
         </div>
 
         <p className="text-sm">

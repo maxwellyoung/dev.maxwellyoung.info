@@ -2,14 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildResumePDF, sanitizeForPDF } from "./generateResumePDF";
 import { resumeData } from "./resumeData";
+import { getCaseStudy } from "./caseStudies";
 
-test("resume PDF fits strictly on one A4 page with bottom margin intact", () => {
+test("resume PDF fits strictly on one A4 page with bottom margin intact and direct proof links", () => {
   const { pdf, finalY, pageHeight, marginBottom } = buildResumePDF();
   assert.equal(pdf.getNumberOfPages(), 1, "Resume PDF must fit on exactly 1 A4 page");
   assert.ok(
     finalY <= pageHeight - marginBottom,
     `Resume content overflowed bottom margin: finalY=${finalY.toFixed(1)}, limit=${pageHeight - marginBottom}`
   );
+  const rawPdf = pdf.output("datauristring");
+  const decoded = Buffer.from(rawPdf.split(",")[1] ?? "", "base64").toString("latin1");
+  assert.match(decoded, /dev\.maxwellyoung\.info\/case-study\/silk/);
+  assert.match(decoded, /github\.com\/pingdotgg\/t3code\/pull\/24777/);
 });
 
 test("resume data contains no em dashes and includes full-stack proof", () => {
@@ -20,6 +25,7 @@ test("resume data contains no em dashes and includes full-stack proof", () => {
   assert.match(serialized, /PostgreSQL/);
   assert.match(serialized, /whisper\.cpp/);
   assert.match(serialized, /15 merged PRs/);
+  assert.ok(getCaseStudy("silk"), "Silk architectural case study must exist");
 });
 
 test("sanitizeForPDF normalizes unicode punctuation cleanly", () => {

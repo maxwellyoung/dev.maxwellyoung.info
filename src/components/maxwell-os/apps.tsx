@@ -37,7 +37,7 @@ export function ReadMe({ api }: { api: OSApi }) {
     <article className={styles.readme}>
       <h1>Hi, I&apos;m Maxwell.</h1>
       <p>This is my portfolio laid out like the computer I work on. The projects, apps and shelf are read from the same data as the main site.</p>
-      <p>I&apos;m a product engineer in Auckland. I lead React Native at Silk, design and build research applications at the University of Auckland, and ship my own iPhone apps through ninetynine.digital. I make music too, so some of what I build is for that: Liner for songs and releases, Playback for performance takes.</p>
+      <p>I&apos;m a software engineer in Auckland. At Silk I built the React Native app through App Store and Google Play launches and work across web, PostgreSQL APIs, Redis, BullMQ workers, and CI. I also build clinical research software at the University of Auckland, contribute to T3 Code, and ship my own apps through ninetynine.digital.</p>
       <ul className={styles.launchList}>
         {rows.map((row) => (
           <li key={row.id}>
