@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
-import { CurrentlyInto } from "@/components/CurrentlyInto";
 import { AnimatedLink } from "@/components/ui/animated-link";
 
 export const metadata: Metadata = {
@@ -174,10 +173,6 @@ export default function AboutPage() {
             <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center">Resume</AnimatedLink>
             <AnimatedLink href="/apps" className="inline-flex min-h-11 items-center">Apps</AnimatedLink>
           </div>
-        </section>
-
-        <section className="pt-2">
-          <CurrentlyInto />
         </section>
 
         <SiteFooter />

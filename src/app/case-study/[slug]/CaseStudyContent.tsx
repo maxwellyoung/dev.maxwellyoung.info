@@ -132,6 +132,24 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
                     Source
                   </a>
                 )}
+                {study.secondaryLinks?.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      capture("case_study_outbound_clicked", {
+                        slug: study.slug,
+                        target: item.label,
+                      })
+                    }
+                    className="inline-flex min-h-11 items-center gap-2 rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    {item.label}
+                  </a>
+                ))}
               </div>
 
               <div className="mt-8 flex flex-wrap gap-1.5">

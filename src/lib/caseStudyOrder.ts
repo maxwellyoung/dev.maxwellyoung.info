@@ -1,12 +1,19 @@
 import { type CaseStudy, caseStudies } from "./caseStudies";
-import { rankedProjects } from "./projects";
+import { rankedProjects, selectedWorkProjects } from "./projects";
 
 /**
- * Case studies in the owner's project order (projects.ts priority), limited to
- * projects that are listed publicly, so related links follow the curation
- * instead of the data file's insertion order and never promote parked work.
+ * Case studies ordered with flagship selected work first (Silk -> Margin ->
+ * SkillScan), followed by the rest of the owner's public ranked projects so
+ * "Next project" leads a reader through the strongest work in sequence.
  */
-export const orderedCaseStudies: CaseStudy[] = rankedProjects
+const prioritizedProjects = [
+  ...selectedWorkProjects,
+  ...rankedProjects.filter(
+    (project) => !selectedWorkProjects.some((selected) => selected.slug === project.slug)
+  ),
+];
+
+export const orderedCaseStudies: CaseStudy[] = prioritizedProjects
   .map((project) => (project.caseStudySlug ? caseStudies[project.caseStudySlug] : undefined))
   .filter((study): study is CaseStudy => Boolean(study));
 
