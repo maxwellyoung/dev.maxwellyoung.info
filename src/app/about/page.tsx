@@ -63,7 +63,7 @@ export default function AboutPage() {
             <AnimatedLink href="/case-study/silk">Silk</AnimatedLink>
             , a New York visual-media social platform, I built the React Native
             app through its iOS App Store and Google Play launches and ship
-            across its React Router web client, Next.js/PostgreSQL API, Redis
+            across its React Router web client, Hono/PostgreSQL API, Redis
             rate limiting, BullMQ workers, Docker/Fly.io deploys, and CI test
             infrastructure.
           </p>
@@ -105,7 +105,7 @@ export default function AboutPage() {
                 Software Engineer (Mobile, Web &amp; API)
               </span>{" "}
               at Silk (Sep 2025 - Present; contract across iOS App Store and
-              Google Play app, React Router web, Next.js/PostgreSQL API, Redis,
+              Google Play app, React Router web, Hono/PostgreSQL API, Redis,
               BullMQ workers, and CI)
             </li>
             <li>

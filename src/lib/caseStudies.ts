@@ -55,9 +55,9 @@ export const caseStudies: Record<string, CaseStudy> = {
       "TypeScript",
       "PostgreSQL",
       "Drizzle ORM",
+      "Hono",
       "Redis",
       "BullMQ",
-      "Next.js",
       "React Router",
       "React Native",
       "Expo",
@@ -77,7 +77,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     overview:
-      "Silk is a visual-media social platform shipping across iOS, Android, a React Router web client, a Next.js/PostgreSQL API, and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed API security and Stripe webhook lost-write bugs with structural CI authorization guards, built first-party mobile crash-free telemetry and Play Console release gates, moved rate limiting to Redis, optimized hot PostgreSQL paths, and sped up real-Postgres database testing. These notes document the architectural decisions and tradeoffs behind shipped work while keeping internal code and customer data private.",
+      "Silk is a visual-media social platform shipping across iOS, Android, a React Router web client, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed API security and Stripe webhook lost-write bugs backed by a static CI authorization guard, built first-party mobile crash-free telemetry and Play Console release gates, moved rate limiting to Redis, merged hot-path PostgreSQL query optimizations, and sped up real-Postgres database testing. These notes document the architectural decisions and tradeoffs behind merged and shipped work while keeping internal code and customer data private.",
     challenge:
       "Shipping one product across native iOS, Android, web, multi-instance API routes, billing webhooks, and async workers means failures cross layer boundaries. Divergent write paths drop authorization checks; claiming a webhook event before running its handler turns a transient error into a permanent lost payment update; extra database round trips multiply on every authenticated read; and slow database tests tempt teams into mocking the very layer where regressions hide.",
     constraints: [
@@ -89,18 +89,18 @@ export const caseStudies: Record<string, CaseStudy> = {
     decisionLog: [
       {
         problem:
-          "Multiple write endpoints performed media connections independently, creating IDOR/authorization drift and allowing unaccepted collaborator rows to pass; meanwhile, claiming Stripe webhook events before handler execution caused transient failures to permanently drop Stripe retries as duplicates, and forged multipart headers bypassed per-IP rate limits.",
+          "Multiple endpoints wrote media connections independently, creating IDOR/authorization drift and allowing unaccepted collaborator rows to pass; meanwhile, claiming Stripe webhook events before handler execution caused transient failures to permanently drop Stripe retries as duplicates, and forged multipart headers bypassed per-IP rate limits.",
         decision:
-          "Consolidated connection write and media-access checks into one shared module backed by a CI build gate that fails if any write path skips authorization or accepts unaccepted invites; added claim release on Stripe webhook failure so retries reprocess cleanly; and applied per-IP rate-limit ceilings to multipart requests.",
+          "Consolidated connection write and media-access checks onto shared access helpers backed by a static CI guard covering sanctioned connection writers (failing the build if a writer skips access checks or accepts unaccepted collaborator rows); added claim release on Stripe webhook failure so retries reprocess cleanly; and applied per-IP rate-limit ceilings to multipart requests.",
         tradeoff:
-          "Adding a new mutation path requires updating the allowlisted module list and passing the static CI guard, adding friction to quick one-off endpoints in exchange for blocking an entire class of authz regression.",
-        impact: "Closed live IDOR, multipart rate-limit bypass, and Stripe webhook lost-write failure modes, with CI preventing silent authorization drift.",
+          "Adding a new sanctioned connection writer requires updating the guard's allowlist and passing the static CI check, adding friction to one-off endpoints in exchange for blocking an entire class of authorization regression.",
+        impact: "Closed live IDOR, multipart rate-limit bypass, and Stripe webhook lost-write failure modes, with CI guarding sanctioned connection writers against authorization drift.",
       },
       {
         problem:
-          "Per-process in-memory API rate limits reset on deploy and drifted across Next.js instances, concurrent identical search requests duplicated embedding calls, upload deduplication had write races, and crashed BullMQ workers could strand AI-ingestion budget holds.",
+          "Per-process in-memory API rate limits reset on deploy and drifted across API instances, concurrent identical search requests duplicated embedding calls, upload deduplication had write races, and crashed BullMQ workers could strand AI-ingestion budget holds.",
         decision:
-          "Moved rate limiting into shared Redis counters across instances with bounded timeouts, coalesced concurrent query-embedding requests behind bounded caches, closed upload dedup races at the boundary, and added liveness guards so active BullMQ holds stay alive while missing/failed jobs expire cleanly.",
+          "Moved rate limiting into shared Redis counters across instances with bounded timeouts, coalesced concurrent query-embedding requests behind bounded caches, closed upload dedup races at the boundary, and merged liveness guards so active BullMQ holds stay alive while missing or failed jobs expire cleanly.",
         tradeoff:
           "Shared Redis checks add a network hop and require explicit fail-safe timeouts; bounded caches and liveness probes add expiry invariants that must be exercised in database tests.",
         impact: "Consistent cross-instance rate limiting, bounded fallback memory, and recoverable AI-ingestion budget accounting across worker failures.",
@@ -111,14 +111,14 @@ export const caseStudies: Record<string, CaseStudy> = {
         decision:
           "Switched the hot auth lookup to a module-scoped server-side named prepared statement (Drizzle + postgres.js reusing the cached per-connection plan in 1 round trip) and collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait.",
         tradeoff:
-          "Named prepared statements depend on session-level connection stability (production and staging use Neon's direct endpoint, not transaction-mode PgBouncer; moving to a pooler later requires prepared-statement pooler support) and need reconnect + schema-revalidation tests.",
-        impact: "Cut hot-path auth lookup 2 -> 1 protocol round trips (-58% p75 query latency measured on staging: direct Neon session, postgres.js + Drizzle, 24 warmed alternated samples per arm; production latency not yet benchmarked) and follow enrichment 5 -> 3 SQL statements (18 baseline/candidate responses matched byte-for-byte).",
+          "Named prepared statements depend on session-level connection stability (production and staging use Neon's direct endpoint, not transaction-mode PgBouncer; moving to a pooler later requires prepared-statement pooler support) and need reconnect and schema-revalidation tests.",
+        impact: "Cut hot-path auth lookup from 2 protocol round trips to 1 (-58% p75 query latency measured on staging: direct Neon session, postgres.js + Drizzle, 24 warmed alternated samples per arm; production latency not yet benchmarked) and follow enrichment from 5 SQL statements to 3 (18 baseline/candidate responses matched byte-for-byte).",
       },
       {
         problem:
           "The 157-file shared PostgreSQL test suite took 42.1s locally in a single serial group, slowing iteration, while mobile crash-free rates lacked a canonical denominator across builds.",
         decision:
-          "Split the shared DB test group round-robin across 4 parallel template-DB shards, cut hub type-only schema dependencies (35 -> 19) with a fail-closed hub-edge CI lint guard, wired import-reach test selection in the merge queue (running the full DB suite post-merge on main), and computed first-party mobile crash-free rates from canonical product sessions alongside Google Play crash/ANR release gates.",
+          "Split the shared DB test group round-robin across 4 parallel template-DB shards, cut hub type-only schema dependencies (35 to 19) with a fail-closed hub-edge CI lint guard, wired import-reach test selection in the merge queue (running the full DB suite post-merge on main), and computed first-party mobile crash-free rates from canonical product sessions alongside Google Play crash/ANR release gates.",
         tradeoff:
           "Import-reach selection must fail closed to the full suite when shared schema or scripts change, and template-DB shards require strict per-group database isolation.",
         impact: "Cut local Postgres wall time for the 157-file shared DB suite 39% (42.1s to 25.6s, 0 failures) and grounded mobile release verdicts in first-party session receipts and Play Console vitals.",
@@ -128,18 +128,18 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: "Ship iOS and Android on real-hardware gates",
         description:
-          "Built Silk's React Native and Expo app from first build through live iOS App Store and Google Play launches, pairing ART baseline profiles, JankStats/NDK diagnostics, first-party canonical-session crash-free rates, and Play Console crash/ANR release gates.",
-        image: "/projectImages/silk-mobile-profile.png",
+          "Built Silk's React Native and Expo app from first build through live iOS App Store and Google Play launches, pairing ART baseline profiles, merged Android FrameMetrics diagnostics, first-party canonical-session crash-free rates, and Play Console crash/ANR release gates.",
+        image: "/projectImages/silk-mobile-webs.png",
       },
       {
         title: "Turn security and billing bugs into structural guards",
         description:
-          "After fixing media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug, moved authorization into one shared check guarded by CI so new routes cannot silently skip access control.",
+          "After fixing media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug, enforced shared access helpers and accepted-collaborator checks across sanctioned connection writers via a static CI guard.",
       },
       {
         title: "Eliminate database round trips with verified parity",
         description:
-          "Cut hot-path auth lookups from 2 Postgres protocol round trips to 1 via named prepared statements (tested across reconnects and schema changes against real Postgres) and collapsed follow enrichment from 5 SQL statements to 3 with byte-for-byte response checks.",
+          "Merged changes cutting hot-path auth lookups from 2 Postgres protocol round trips to 1 via named prepared statements (tested across reconnects and schema changes against real Postgres) and collapsing follow enrichment from 5 SQL statements to 3 with byte-for-byte response checks.",
       },
       {
         title: "Keep real-database verification fast",
@@ -148,15 +148,15 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     outcome:
-      "Silk's mobile app is live on both the iOS App Store (cx.silk.native) and Google Play (cx.silk.mobile), backed by 15 months of full-stack delivery across mobile, web, Next.js/PostgreSQL API, Redis/BullMQ workers, Docker/Fly.io deploys, and CI verification. The auth latency reduction (-58% p75) was measured on staging (direct Postgres session, 24 warmed alternated samples per arm; production not yet benchmarked), and the 39% DB test speedup (42.1s -> 25.6s) was measured on local runs of the 157-file shared Postgres suite.",
+      "Silk's mobile app is live on both the iOS App Store (cx.silk.native) and Google Play (cx.silk.mobile), backed by 15 months of full-stack delivery across mobile, web, the Hono/PostgreSQL API, Redis/BullMQ workers, Docker/Fly.io deploys, and CI verification. Recent December native diagnostics and backend query optimizations are merged on main; the auth latency reduction (-58% p75) was measured on staging (direct Postgres session, 24 warmed alternated samples per arm; production not yet benchmarked), and the 39% DB test speedup (42.1s to 25.6s) was measured on local runs of the 157-file shared Postgres suite.",
     proofPoints: [
       { label: "Live apps", value: "iOS App Store & Google Play" },
-      { label: "Auth query path", value: "2 -> 1 round trips (-58% p75 staging)" },
-      { label: "Follow enrichment", value: "5 -> 3 SQL statements (2 -> 1 waits)" },
-      { label: "Local Postgres suite", value: "42.1s -> 25.6s (-39% across 157 files)" },
+      { label: "Auth query path", value: "2 to 1 round trips (-58% p75 staging)" },
+      { label: "Follow enrichment", value: "5 to 3 SQL statements (2 to 1 waits)" },
+      { label: "Local Postgres suite", value: "42.1s to 25.6s (-39% across 157 files)" },
     ],
     avoidedPatterns: [
-      "Relying on code review instead of CI guards to keep authorization checks on every write path.",
+      "Relying on code review instead of CI guards to keep authorization checks on sanctioned write paths.",
       "Claiming webhook idempotency keys before handler success without releasing on transient failure.",
       "Mocking PostgreSQL drivers on query refactors instead of running real migrations.",
       "Reporting staging or local benchmarks as production measurements.",
@@ -164,7 +164,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     learnings: [
       "Structural CI guards beat prose reminders: encoding authorization and schema-hub invariants in CI stops whole classes of repeat regressions.",
       "Removing a protocol round trip or sequential SQL wait is simpler and safer to maintain than layering a cache over a chatty path.",
-      "Fast local real-Postgres suites (42.1s -> 25.6s) keep engineers running real database tests before pushing rather than waiting on CI.",
+      "Fast local real-Postgres suites (42.1s to 25.6s) keep engineers running real database tests before pushing rather than waiting on CI.",
     ],
   },
   "second-brain": {
@@ -214,8 +214,8 @@ export const caseStudies: Record<string, CaseStudy> = {
       { title: "Read beside the moment", description: "The meeting reader keeps the transcript, speaker labels and timestamped notes together. Speaker separation is optional and experimental; names are chosen by the person.", image: "/projectImages/margin-meeting.png" },
       { title: "Hand over evidence", description: "The agent interface returns source-linked context through read-only operations. The separate demo library keeps public examples away from personal notes and recordings." },
     ],
-    outcome: "Margin is a signed, notarized Mac app with a public download. A clean install on a second Mac passed capture, transcription and the agent tools. The iPhone companion, whose notes already reach the Mac, is in beta preparation; first-run setup for new users and real-voice testing are the work still ahead.",
-    proofPoints: [{ label: "Delivery", value: "Public Mac download · iPhone beta pending" }, { label: "Processing", value: "Bundled local tools and speech models" }, { label: "Agent access", value: "Read-only MCP server and CLI" }, { label: "Screenshot data", value: "Separate fictional library" }],
+    outcome: "Margin is a signed, notarized Mac app with a public download. A clean install on a second Mac passed capture, transcription and the agent tools. The iPhone companion, whose notes already reach the Mac, has TestFlight submitted and awaiting review; first-run setup for new users and real-voice testing are the work still ahead.",
+    proofPoints: [{ label: "Delivery", value: "Public Mac download · iPhone TestFlight awaiting review" }, { label: "Processing", value: "Bundled local tools and speech models" }, { label: "Agent access", value: "Read-only MCP server and CLI" }, { label: "Screenshot data", value: "Separate fictional library" }],
     avoidedPatterns: ["Setup decisions before the first save", "Treating cloud upload as Mac receipt", "Replacing original evidence with generated prose", "Silent agent writes"],
     nextIterations: ["Complete physical voice, transfer and interruption acceptance on current builds", "Observe two people completing first-use tasks without coaching"],
     learnings: ["A transfer is complete when the receiver acknowledges it.", "Installation and model availability are part of the product experience.", "A rebuildable index and recoverable processing state protect the original evidence."],
@@ -701,7 +701,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     proofPoints: [
       { label: "Deterministic checks", value: "29" },
       { label: "Malicious fixtures", value: "13 / 13" },
-      { label: "Regression tests", value: "54 / 54" },
+      { label: "Regression tests", value: "54 at v0.2.0 (85 on main)" },
     ],
     avoidedPatterns: [
       "Calling a clean static result proof that an artifact is safe.",

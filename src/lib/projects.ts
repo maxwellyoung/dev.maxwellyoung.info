@@ -121,7 +121,7 @@ const projects: Project[] = [
     launchStage: "Live",
     priority: 8.2,
     description: "Native Mac capture app with on-device transcription, SHA-256 verified models, receipt-confirmed transfer, and read-only MCP access.",
-    longDescription: "Margin joins a native Mac capture panel, a local library, and an iPhone writing canvas. Original notes and recordings stay accessible while the Mac transcribes locally with whisper.cpp, Silero VAD, and optional sherpa-onnx speaker separation. A triage CLI repairs missing model paths without touching queued audio and verifies pinned SHA-256 model checksums, while a read-only MCP server and JSON CLI give agents source-linked context. The Mac app has a public signed download; iPhone beta availability remains pending.",
+    longDescription: "Margin joins a native Mac capture panel, a local library, and an iPhone writing canvas. Original notes and recordings stay accessible while the Mac transcribes locally with whisper.cpp, Silero VAD, and optional sherpa-onnx speaker separation. A triage CLI repairs missing model paths without touching queued audio and verifies pinned SHA-256 model checksums, while a read-only MCP server and JSON CLI give agents source-linked context. The Mac app has a public signed download; iPhone TestFlight is submitted and awaiting review.",
     link: "https://margin.maxwellyoung.info",
     links: { live: "https://margin.maxwellyoung.info" },
     tags: ["Swift", "Python", "whisper.cpp", "MCP"],
@@ -195,11 +195,11 @@ const projects: Project[] = [
     priority: 0,
     caseStudySlug: "silk",
     description:
-      "Built the React Native app through App Store and Google Play launches; closed IDOR and Stripe webhook lost-write bugs with CI authz guards, cut Postgres auth round trips 2->1 (-58% p75 staging), and cut local Postgres DB suite wall time 39%.",
+      "Built the React Native app through App Store and Google Play launches; closed IDOR and Stripe webhook lost-write bugs with CI authz guards, cut Postgres auth round trips 2 to 1 (-58% p75 staging), and cut local Postgres DB suite wall time 39%.",
     longDescription:
-      "Silk is a New York visual-media social platform across iOS, Android, web, a Next.js/PostgreSQL API, and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug with a shared CI authorization build gate, built first-party mobile crash-free telemetry and Play Console crash/ANR release gates, moved API rate limiting to Redis across instances, cut hot-path Postgres auth lookups 2->1 protocol round trips (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3, coalesced query embeddings and hardened BullMQ AI-ingestion budget holds, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files via 4 parallel template-DB shards.",
-    tags: ["TypeScript", "PostgreSQL", "Redis", "React Native"],
-    stack: ["TypeScript", "PostgreSQL", "Redis", "React Native", "BullMQ", "Docker"],
+      "Silk is a New York visual-media social platform across iOS, Android, web, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug backed by a static CI authorization guard, built first-party mobile crash-free telemetry and Play Console crash/ANR release gates, moved API rate limiting to Redis across instances, merged Postgres hot-path optimizations cutting auth lookups from 2 protocol round trips to 1 (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3, coalesced query embeddings and hardened BullMQ AI-ingestion budget holds, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files via 4 parallel template-DB shards.",
+    tags: ["TypeScript", "PostgreSQL", "Hono", "Redis", "React Native"],
+    stack: ["TypeScript", "PostgreSQL", "Hono", "Redis", "React Native", "BullMQ"],
     startDate: "2025-09-01",
     links: {
       live: "https://www.silk.cx",
@@ -218,10 +218,10 @@ const projects: Project[] = [
       objectPosition: "center top",
       tone: "slate",
     },
-    proof: { label: "Architecture & verification", text: "Live on iOS App Store and Google Play. Covers IDOR/Stripe webhook fixes with CI authz guards, Redis rate limiting, 2->1 Postgres auth round trips (-58% p75 staging), 5->3 SQL follow queries, BullMQ liveness holds, and 39% faster local Postgres DB tests (42.1s to 25.6s).", href: "/case-study/silk" },
+    proof: { label: "Architecture & verification", text: "Live on iOS App Store and Google Play. Covers IDOR/Stripe webhook fixes with CI authz guards, Redis rate limiting, 2 to 1 Postgres auth round trips (-58% p75 staging), 5 to 3 SQL follow queries, BullMQ liveness holds, and 39% faster local Postgres DB tests (42.1s to 25.6s).", href: "/case-study/silk" },
     impact: [
-      "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug; enforced shared access checks via a CI build gate",
-      "Cut Postgres auth lookup from 2 protocol round trips to 1 via named prepared statements (-58% p75 staging) and follow enrichment from 5 SQL statements to 3",
+      "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug; enforced shared access helpers via a static CI guard",
+      "Merged Postgres auth lookup optimization cutting 2 protocol round trips to 1 via named prepared statements (-58% p75 staging) and follow enrichment from 5 SQL statements to 3",
       "Moved API rate limiting to Redis, hardened BullMQ budget holds, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files",
     ],
   },
