@@ -371,7 +371,7 @@ function writeSkillLine(
 }
 
 function writeSkills(context: PdfContext) {
-  writeSectionTitle(context, "SKILLS", 4);
+  writeSectionTitle(context, "SKILLS", 10);
 
   for (const skillGroup of resumeData.skills) {
     writeSkillLine(context, `${skillGroup.category}: `, skillGroup.items, 11.5);
