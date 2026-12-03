@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-03",
-  "sourceSyncedAt": "2026-12-03T04:20:51.663Z",
+  "sourceSyncedAt": "2026-12-03T04:52:15.950Z",
   "totalWorks": 6034,
   "regionCount": 22,
   "regions": [
-    "Classic Rock & Soul",
-    "Thoughtful Non-Fiction & Biographies",
-    "Hip-Hop Fusion & R&B",
-    "Melodic Indie Rock"
+    "Contemporary Alternative Hits",
+    "Timeless Rock & Soul",
+    "Innovative Hip-Hop Fusion",
+    "Classic Romantic Dramas"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-03T04:20:53.575Z",
-      "importAttemptAt": "2026-12-03T04:20:53.575Z",
+      "syncedAt": "2026-12-03T04:52:17.893Z",
+      "importAttemptAt": "2026-12-03T04:52:17.893Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-02T12:53:12.000Z",
-      "syncedAt": "2026-12-03T04:20:52.694Z",
-      "importAttemptAt": "2026-12-03T04:20:52.694Z",
+      "syncedAt": "2026-12-03T04:52:16.986Z",
+      "importAttemptAt": "2026-12-03T04:52:16.986Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-03T04:20:51.663Z",
-      "importAttemptAt": "2026-12-03T04:20:51.663Z",
+      "syncedAt": "2026-12-03T04:52:15.950Z",
+      "importAttemptAt": "2026-12-03T04:52:15.950Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Smurgy",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-03T04:20:53.921Z",
-      "syncedAt": "2026-12-03T04:20:53.952Z",
-      "importAttemptAt": "2026-12-03T04:20:53.952Z",
+      "activityAt": "2026-12-03T04:52:16.478Z",
+      "syncedAt": "2026-12-03T04:52:16.502Z",
+      "importAttemptAt": "2026-12-03T04:52:16.502Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=ABSOLUTE%20Smurgy%202026",
       "art": {
