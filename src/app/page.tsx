@@ -33,16 +33,11 @@ export default function Home() {
               variants={item.fadeUp}
             >
               Auckland-based software engineer shipping across mobile, web,
-              APIs, and background workers. Over 15 months at{" "}
-              <AnimatedLink href="/case-study/silk">Silk</AnimatedLink> I built
-              the React Native client through App Store and Google Play
-              launches, closed API security and Stripe webhook lost-write bugs
-              with CI authorization guards, moved rate limiting to Redis, cut
-              PostgreSQL hot-path round trips, and sped up local real-Postgres
-              testing. Alongside that, I build clinical provenance software at
-              the University of Auckland, contribute upstream to{" "}
+              APIs, and background workers at{" "}
+              <AnimatedLink href="/case-study/silk">Silk</AnimatedLink> and the
+              University of Auckland. Also an upstream contributor to{" "}
               <AnimatedLink href="#open-source">T3 Code</AnimatedLink> (15
-              merged PRs), and ship local-first tools like{" "}
+              merged PRs) and builder of{" "}
               <AnimatedLink href="/case-study/margin">Margin</AnimatedLink> and{" "}
               <AnimatedLink href="/case-study/skillscan">SkillScan</AnimatedLink>.
             </motion.p>
@@ -52,9 +47,10 @@ export default function Home() {
               variants={item.fadeUp}
               aria-label="Primary navigation"
             >
+              <AnimatedLink href="/case-study/silk" className="inline-flex min-h-11 items-center text-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground">Silk case study</AnimatedLink>
+              <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Resume</AnimatedLink>
               <AnimatedLink href="#projects" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Work</AnimatedLink>
               <AnimatedLink href="#open-source" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Open source</AnimatedLink>
-              <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Resume</AnimatedLink>
               <AnimatedLink href="https://github.com/maxwellyoung" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">GitHub</AnimatedLink>
               <AnimatedLink href="/contact" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Contact</AnimatedLink>
             </motion.nav>
