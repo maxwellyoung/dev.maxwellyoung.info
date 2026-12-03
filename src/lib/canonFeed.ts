@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-03",
-  "sourceSyncedAt": "2026-12-03T06:25:18.615Z",
+  "sourceSyncedAt": "2026-12-03T06:56:35.557Z",
   "totalWorks": 6035,
   "regionCount": 22,
   "regions": [
-    "Contemporary Alternative Hits",
-    "Timeless Rock & Soul",
-    "Innovative Hip-Hop Fusion",
-    "Classic Romantic Dramas"
+    "Hip-Hop & Alternative Sounds",
+    "Contemporary R&B & Rock",
+    "Emotional Rock & Pop",
+    "Indie Adventure"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 33% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-11-30T13:48:24.333Z",
-      "syncedAt": "2026-12-03T06:25:20.620Z",
-      "importAttemptAt": "2026-12-03T06:25:20.620Z",
+      "syncedAt": "2026-12-03T06:56:37.612Z",
+      "importAttemptAt": "2026-12-03T06:56:37.612Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-02T12:53:12.000Z",
-      "syncedAt": "2026-12-03T06:25:19.468Z",
-      "importAttemptAt": "2026-12-03T06:25:19.468Z",
+      "syncedAt": "2026-12-03T06:56:36.361Z",
+      "importAttemptAt": "2026-12-03T06:56:36.361Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-03T06:25:18.615Z",
-      "importAttemptAt": "2026-12-03T06:25:18.615Z",
+      "syncedAt": "2026-12-03T06:56:35.557Z",
+      "importAttemptAt": "2026-12-03T06:56:35.557Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Lindsey Buckingham",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-03T06:25:19.109Z",
-      "syncedAt": "2026-12-03T06:25:19.130Z",
-      "importAttemptAt": "2026-12-03T06:25:19.130Z",
+      "activityAt": "2026-12-03T06:56:36.321Z",
+      "syncedAt": "2026-12-03T06:56:36.341Z",
+      "importAttemptAt": "2026-12-03T06:56:36.341Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Law%20and%20Order%20Lindsey%20Buckingham%201981",
       "art": {
