@@ -37,9 +37,123 @@ export interface CaseStudy {
   learnings: string[];
 }
 
-// Employer work stays at project-summary level unless publication is explicitly
-// approved. Case studies below cover independent and already-public client work.
+// Case study data - shared between metadata and page component
+// Employer work stays strictly public-safe: architectural decisions, tradeoffs,
+// and public store surfaces only - no internal code, schemas, or customer data.
 export const caseStudies: Record<string, CaseStudy> = {
+  "silk": {
+    slug: "silk",
+    title: "Silk",
+    subtitle: "Reliability, PostgreSQL query performance, and multi-surface engineering across iOS, Android, web, and API",
+    heroImage: "/projectImages/silk-mobile-profile.png",
+    timeline: "Sep 2025 - Present",
+    role: "Software Engineer (Mobile, Web & API)",
+    team: "New York visual-media platform (remote, contract)",
+    tools: [
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
+      "BullMQ",
+      "Next.js",
+      "React Router",
+      "React Native",
+      "Expo",
+      "Docker",
+      "Fly.io",
+    ],
+    liveUrl: "https://apps.apple.com/app/id6759175278",
+    liveLabel: "iOS App Store",
+    overview:
+      "Silk is a visual-media social platform shipping across iOS, Android, a React Router web client, a Next.js/PostgreSQL API, and background workers. I built the React Native app from first build through iOS App Store and Google Play launches, and own production reliability, PostgreSQL query performance, distributed rate limiting, worker liveness, web boot performance, and CI database test speed across the shared monorepo. These notes document the engineering decisions and tradeoffs behind publicly verifiable surfaces and measurements, keeping internal code and customer data private.",
+    challenge:
+      "Shipping one product across native iOS, Android, mobile web, multi-instance API routes, and async workers means failures rarely stay inside one layer. An in-memory limit breaks when instances scale horizontally; an extra database round trip multiplies across every authenticated request; a retried mobile request duplicates state unless the API is idempotent; and a slow database test suite tempts engineers into mocking the very boundary where bugs hide.",
+    constraints: [
+      "Preserve one source of truth across iOS, Android, web, API, and workers without diverging contracts.",
+      "Verify database and query changes against a real PostgreSQL instance rather than mocks.",
+      "Keep mobile regressions bounded on real hardware, especially Android frame timing and memory.",
+      "Leave no partial or orphaned state when network requests retry or background workers restart.",
+    ],
+    decisionLog: [
+      {
+        problem:
+          "Per-process in-memory API rate limits reset on every deploy and drift across horizontal Next.js instances, leaving bursts unevenly throttled.",
+        decision:
+          "Moved rate-limiting state into shared Redis counters across instances with explicit fail-safe behavior when the store is unreachable.",
+        tradeoff:
+          "Adds a Redis network round trip on rate-limited endpoints and requires bounded timeouts so store hiccups degrade cleanly instead of blocking traffic.",
+        impact: "Consistent cross-instance enforcement across deploys and horizontal scaling.",
+      },
+      {
+        problem:
+          "Hot-path authenticated reads paid two PostgreSQL protocol round trips per lookup (separate parse/bind and execute) and issued five SQL statements across two sequential waits to enrich follow state.",
+        decision:
+          "Switched the hot auth lookup to server-side named prepared statements so repeated executions reuse the cached plan in 1 round trip, and collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait with byte-for-byte response parity checks.",
+        tradeoff:
+          "Named prepared statements require attention to connection-pool lifecycle (session vs transaction pooling), and denser joins need explicit index and plan verification.",
+        impact: "Cut hot-path auth lookup round trips 2 -> 1 (-58% p75 query latency measured on staging) and follow enrichment from 5 SQL statements to 3.",
+      },
+      {
+        problem:
+          "Mobile clients retry on flaky connections (risking duplicate chat messages or upload races), concurrent identical search requests duplicate embedding calls, and crashed background workers can strand AI-ingestion budget holds.",
+        decision:
+          "Indexed chat sends with per-sender/room idempotency keys, closed upload deduplication races at the write boundary, coalesced in-flight query-embedding requests behind bounded caches, and added liveness guards so orphaned BullMQ budget holds expire and release cleanly.",
+        tradeoff:
+          "Idempotency keys, bounded caches, and lease timeouts introduce explicit expiry windows that must be tested against real Postgres transactions.",
+        impact: "Eliminated duplicate retry writes, prevented unbounded cache growth, and kept ingestion budget accounting recoverable across worker crashes.",
+      },
+      {
+        problem:
+          "Mobile web shipped ~70 KB of avoidable boot JavaScript, per-page cookie rewrites broke Chrome's back/forward cache (bfcache), and the shared Postgres database test suite took 42.1s locally.",
+        decision:
+          "Trimmed ~70 KB from the mobile web boot bundle, removed redundant cookie rewrites so back/forward navigation returns instantly from bfcache, and accelerated the DB suite via import-reach test selection and 4 parallel template-DB shards.",
+        tradeoff:
+          "Import-reach test selection must fail closed to the full suite whenever shared schema or primitives change, and parallel shards require strict database isolation.",
+        impact: "Restored instant Chrome bfcache navigation, cut ~70 KB of mobile web boot JS, and reduced local Postgres DB test wall time 39% (42.1s to 25.6s).",
+      },
+    ],
+    approach: [
+      {
+        title: "Build mobile on real hardware budgets",
+        description:
+          "Took Silk's React Native and Expo client from initial build through iOS App Store and Google Play launches, pairing ART baseline profiles, JankStats/NDK diagnostics, and physical Android/iOS verification so scrolling and startup hold up outside simulators.",
+        image: "/projectImages/silk-mobile-profile.png",
+      },
+      {
+        title: "Eliminate round trips before adding caches",
+        description:
+          "Profiled hot PostgreSQL paths directly against staging to cut protocol round trips (2 -> 1 via named prepared statements) and sequential SQL waits (5 statements / 2 waits -> 3 / 1) before reaching for extra caching layers.",
+      },
+      {
+        title: "Make retries and worker restarts boring",
+        description:
+          "Designed chat sends, upload deduplication, query-embedding coalescing, and BullMQ budget-hold liveness guards so duplicate mobile retries and mid-job worker exits converge to a single consistent state.",
+      },
+      {
+        title: "Keep real-database tests fast enough to run every time",
+        description:
+          "Kept query tests pinned to real PostgreSQL migrations while cutting wall time 39% (42.1s to 25.6s) through import-reach selection and 4 parallel template-DB shards, removing the incentive to skip or mock DB coverage.",
+      },
+    ],
+    outcome:
+      "Silk's mobile app is live on both the iOS App Store (cx.silk.native) and Google Play (cx.silk.mobile), alongside continuous full-stack delivery across the React Router web client, Next.js/PostgreSQL API, Redis/BullMQ workers, and Docker/Fly.io deploys. The staging benchmark (-58% p75 auth query latency) and local Postgres DB suite reduction (42.1s -> 25.6s) are directly measured; internal repository code and customer metrics remain private.",
+    proofPoints: [
+      { label: "Live apps", value: "iOS App Store & Google Play" },
+      { label: "Auth query path", value: "2 -> 1 round trips (-58% p75 staging)" },
+      { label: "Follow enrichment", value: "5 -> 3 SQL statements (2 -> 1 waits)" },
+      { label: "CI Postgres suite", value: "42.1s -> 25.6s (-39% wall time)" },
+    ],
+    avoidedPatterns: [
+      "Trusting per-process memory for rate limiting across horizontally scaled API instances.",
+      "Mocking PostgreSQL drivers on query refactors instead of running real migrations.",
+      "Adding cache layers before removing redundant protocol round trips and sequential SQL waits.",
+      "Shipping mobile performance changes verified only in simulators.",
+    ],
+    learnings: [
+      "Removing a network or database round trip is usually simpler and safer to maintain than layering a cache over a chatty path.",
+      "Idempotency and worker liveness have to be built into the write path from day one; retrying a flaky mobile request is normal traffic, not an edge case.",
+      "Fast real-database tests change team behavior: cutting 42.1s to 25.6s keeps engineers running real Postgres checks locally instead of waiting on CI.",
+    ],
+  },
   "second-brain": {
     slug: "second-brain",
     title: "Second Brain",
@@ -133,7 +247,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "Afterlight",
     subtitle: "Recover a concert history without surrendering it",
     heroImage: "/projectImages/afterlight-cover-2.webp",
-    timeline: "2025 — Present",
+    timeline: "2025 - Present",
     role: "Solo Designer & Developer",
     tools: ["React Native", "Expo", "TypeScript", "AsyncStorage"],
     liveUrl: "https://afterlight.ninetynine.digital",
@@ -291,7 +405,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "Liner",
     subtitle: "See the songs. Shape the release.",
     heroImage: "/projectImages/liner-release-demo-editor.jpg",
-    timeline: "2025 — Present",
+    timeline: "2025 - Present",
     role: "Solo Designer & Developer",
     team: "Solo",
     tools: [
@@ -363,7 +477,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "Vape Quit Coach",
     subtitle: "An iOS app for quitting vaping",
     heroImage: "/projectImages/vqc-cover-2.webp",
-    timeline: "2024 — Present",
+    timeline: "2024 - Present",
     role: "Solo Designer & Developer",
     tools: ["React Native", "Expo", "TypeScript"],
     liveUrl: "https://apps.apple.com/nz/app/vape-quit-coach/id6754863295",
@@ -502,7 +616,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "SkillScan",
     subtitle: "Inspect the agent tools before they inspect your machine",
     heroImage: "/projectImages/skillscan-cover.webp",
-    timeline: "2026 — Present",
+    timeline: "2026 - Present",
     role: "Solo Designer & Developer",
     team: "Independent",
     tools: ["Next.js", "TypeScript", "Node.js", "Static Analysis", "Vercel"],
@@ -540,7 +654,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: "Model capabilities, not product labels",
         description:
-          "Rules focus on consequential behavior—secret access, outbound requests, shell execution, destructive commands, persistence, filesystem reach, unsafe package hooks, and CI permissions—so the same engine can inspect several artifact types.",
+          "Rules focus on consequential behavior: secret access, outbound requests, shell execution, destructive commands, persistence, filesystem reach, unsafe package hooks, and CI permissions, so the same engine can inspect several artifact types.",
       },
       {
         title: "Preserve evidence through the pipeline",
@@ -589,7 +703,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "Default Index",
     subtitle: "Turn frontend taste arguments into an inspectable benchmark",
     heroImage: "/projectImages/default-index-cover.webp",
-    timeline: "2026 — Present",
+    timeline: "2026 - Present",
     role: "Solo Designer & Researcher",
     team: "Independent",
     tools: ["React", "TypeScript", "Vite", "Playwright", "Vitest"],
@@ -674,7 +788,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "dayle",
     title: "Dayle Palfreyman",
     subtitle: "An artist portfolio with a full-screen gallery",
-    timeline: "2025 — Present",
+    timeline: "2025 - Present",
     role: "Solo Designer & Developer",
     tools: [
       "Next.js 15",

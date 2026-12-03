@@ -33,13 +33,13 @@ export async function generateMetadata({
     : `${study.subtitle}. ${study.overview}`.slice(0, 160);
 
   return {
-    title: `${study.title} — Case Study`,
+    title: `${study.title} - Case Study`,
     description,
     alternates: {
       canonical: `https://dev.maxwellyoung.info/case-study/${study.slug}`,
     },
     openGraph: {
-      title: `${study.title} — Case Study`,
+      title: `${study.title} - Case Study`,
       description: study.overview.slice(0, 160),
       url: `https://dev.maxwellyoung.info/case-study/${study.slug}`,
       type: "article",
@@ -55,7 +55,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${study.title} — Case Study`,
+      title: `${study.title} - Case Study`,
       description: study.subtitle,
       images: [study.heroImage || "/meta.png"],
     },
@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
     ? {
         "@context": "https://schema.org",
         "@type": "CreativeWork",
-        headline: `${study.title} — Case Study`,
+        headline: `${study.title} - Case Study`,
         name: study.title,
         description: study.overview,
         url: `https://dev.maxwellyoung.info/case-study/${study.slug}`,

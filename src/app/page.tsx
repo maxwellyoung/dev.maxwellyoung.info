@@ -3,7 +3,6 @@
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { motion } from "framer-motion";
 import { AnimatedLink } from "@/components/ui/animated-link";
-import { CurrentlyInto } from "@/components/CurrentlyInto";
 import { container, item } from "@/lib/motion";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
 import { CompanyLogoStudy } from "@/components/CompanyLogoStudy";
@@ -33,18 +32,18 @@ export default function Home() {
               className="max-w-xl text-foreground"
               variants={item.fadeUp}
             >
-              I build production software across mobile, web, APIs, and
-              background workers, focused on reliability and data correctness. At{" "}
-              <AnimatedLink href="https://www.silk.cx" external>Silk</AnimatedLink>{" "}
-              I built the React Native app through iOS App Store and Google Play
-              launches, and ship across its React Router web client,
-              Next.js/PostgreSQL API (Redis rate limiting, idempotent chat sends,
-              query embedding coalescing), BullMQ workers, and Docker/Fly.io
-              deploys. I also build clinical provenance tools at the University
-              of Auckland, contribute upstream to{" "}
-              <AnimatedLink href="#open-source">T3 Code</AnimatedLink>{" "}
-              (15 merged PRs), and build local-first tools like Margin and
-              SkillScan.
+              Auckland-based software engineer shipping across mobile, web,
+              APIs, and background workers. At{" "}
+              <AnimatedLink href="/case-study/silk">Silk</AnimatedLink> I took
+              the React Native client from first build to the App Store and
+              Google Play while cutting PostgreSQL hot-path round trips, moving
+              rate limiting to Redis, hardening BullMQ workers, and speeding up
+              CI database tests. Alongside that, I build clinical provenance
+              software at the University of Auckland, contribute upstream to{" "}
+              <AnimatedLink href="#open-source">T3 Code</AnimatedLink> (15
+              merged PRs), and ship local-first tools like{" "}
+              <AnimatedLink href="/case-study/margin">Margin</AnimatedLink> and{" "}
+              <AnimatedLink href="/case-study/skillscan">SkillScan</AnimatedLink>.
             </motion.p>
 
             <motion.nav
@@ -67,12 +66,8 @@ export default function Home() {
 
         <CompanyLogoStudy className="mt-6 mb-10 px-4 md:px-8" />
 
-        <footer className="mt-12 border-t border-[hsl(var(--border))] pt-8">
-          <div className="mb-8">
-            <CurrentlyInto />
-          </div>
-
-          <div className="flex flex-col gap-4 border-t border-border/50 px-4 pt-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
+        <footer className="mt-12 border-t border-[hsl(var(--border))] pt-6">
+          <div className="flex flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between md:px-8">
             <p className="text-sm text-muted-foreground">
               <TrackedActionLink
                 href="https://www.ninetynine.digital?utm_source=dev.maxwellyoung.info&utm_medium=referral&utm_campaign=ecosystem_footer"

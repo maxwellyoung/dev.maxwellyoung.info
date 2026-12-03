@@ -193,10 +193,11 @@ const projects: Project[] = [
     lifecycle: "current",
     launchStage: "Production work",
     priority: 0,
+    caseStudySlug: "silk",
     description:
-      "Shipped the React Native app to the App Store and Google Play; cut Postgres auth round trips 2->1 (-58% p75 staging), CI DB test wall time 39%, and ~70 KB mobile web boot JS.",
+      "Built the React Native app through App Store and Google Play launches; cut Postgres auth round trips 2->1 (-58% p75 staging), CI DB test wall time 39%, and ~70 KB mobile web boot JS.",
     longDescription:
-      "Silk is a New York visual-media social platform across iOS, Android, web, a Next.js/PostgreSQL API, and background workers. I built the React Native app from first build through iOS App Store and Google Play launches, moved API rate limiting to Redis across instances, cut hot-path Postgres auth lookups from 2 protocol round trips to 1 (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3, shipped idempotent chat sends and query embedding coalescing, hardened BullMQ AI-ingestion budget holds, cut ~70 KB of mobile web boot JS, restored Chrome bfcache, and reduced CI Postgres DB test wall time 39% (42.1s to 25.6s) via import-reach selection and 4 parallel template-DB shards.",
+      "Silk is a New York visual-media social platform across iOS, Android, web, a Next.js/PostgreSQL API, and background workers. I built the React Native app from first build through iOS App Store and Google Play launches, moved API rate limiting to Redis across instances, cut hot-path Postgres auth lookups from 2 protocol round trips to 1 by reusing server-side named prepared statements (-58% p75 staging query latency) and follow enrichment from 5 SQL statements to 3, shipped idempotent chat sends and query embedding coalescing, hardened BullMQ AI-ingestion budget holds, cut ~70 KB of mobile web boot JS, restored instant Chrome bfcache navigation, and reduced CI Postgres DB test wall time 39% (42.1s to 25.6s) via import-reach selection and 4 parallel template-DB shards.",
     tags: ["TypeScript", "PostgreSQL", "Redis", "React Native"],
     stack: ["TypeScript", "PostgreSQL", "Redis", "React Native", "BullMQ", "Docker"],
     startDate: "2025-09-01",
@@ -217,9 +218,9 @@ const projects: Project[] = [
       objectPosition: "center top",
       tone: "slate",
     },
-    proof: { label: "Production release", text: "Live on both the iOS App Store and Google Play. Private repository; verified backend and systems wins include Redis distributed rate limiting, 2->1 Postgres auth round trips (-58% p75 staging), 5->3 SQL follow queries, idempotent chat sends, BullMQ liveness holds, and 39% faster CI DB test runs.", href: "https://apps.apple.com/app/id6759175278" },
+    proof: { label: "Architecture & verification", text: "Live on iOS App Store and Google Play. Covers Redis rate limiting, 2->1 Postgres auth round trips (-58% p75 staging), 5->3 SQL follow queries, idempotent chat sends, BullMQ liveness holds, and 39% faster CI DB test runs.", href: "/case-study/silk" },
     impact: [
-      "Cut Postgres auth lookup from 2 protocol round trips to 1 (-58% p75 staging) and follow enrichment from 5 SQL statements to 3",
+      "Cut Postgres auth lookup from 2 protocol round trips to 1 via named prepared statements (-58% p75 staging) and follow enrichment from 5 SQL statements to 3",
       "Moved API rate limiting to Redis across instances, shipped idempotent chat sends, and coalesced query embedding requests",
       "Cut ~70 KB of mobile web boot JS, restored Chrome bfcache, and cut CI Postgres DB wall time 39% (42.1s to 25.6s) via import-reach selection",
     ],

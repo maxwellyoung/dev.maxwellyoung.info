@@ -2,6 +2,7 @@ interface ExperienceItemProps {
   title: string;
   company: string;
   companyHref?: string;
+  caseStudyHref?: string;
   date: string;
   responsibilities: string[];
   metric?: string; // optional, render only if provided
@@ -12,6 +13,7 @@ export function ExperienceItem({
   title,
   company,
   companyHref,
+  caseStudyHref,
   date,
   responsibilities,
   metric,
@@ -40,6 +42,17 @@ export function ExperienceItem({
         ) : (
           company
         )}
+        {caseStudyHref ? (
+          <>
+            {" · "}
+            <a
+              href={caseStudyHref}
+              className="rounded-sm underline decoration-muted-foreground/30 underline-offset-2 transition-colors duration-200 hover:text-foreground hover:decoration-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            >
+              Architecture case study
+            </a>
+          </>
+        ) : null}
       </span>
       {summary && (
         <p className="mt-1 text-sm font-normal leading-relaxed text-muted-foreground font-general-sans">

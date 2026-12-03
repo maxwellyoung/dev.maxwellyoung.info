@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CurrentlyInto } from "@/components/CurrentlyInto";
 import { AnimatedLink } from "@/components/ui/animated-link";
 
 export const metadata: Metadata = {
@@ -60,7 +61,7 @@ export default function AboutPage() {
           <p>
             I&apos;m Maxwell Young, a software engineer based in Auckland, New
             Zealand. At{" "}
-            <AnimatedLink href="https://www.silk.cx" external>Silk</AnimatedLink>
+            <AnimatedLink href="/case-study/silk">Silk</AnimatedLink>
             , a New York visual-media social platform, I built the React Native
             app through its iOS App Store and Google Play launches and ship
             across its React Router web client, Next.js/PostgreSQL API, Redis
@@ -110,14 +111,14 @@ export default function AboutPage() {
             </li>
             <li>
               <span className="text-foreground font-medium">
-                Software Research Assistant
+                Software Research Assistant (Part-Time)
               </span>{" "}
-              at University of Auckland (Apr 2026 - Present; part-time clinical
-              research software including Rx-Opt and MRB-QoL 2.0)
+              at University of Auckland (Apr 2026 - Present; clinical research
+              software including Rx-Opt and MRB-QoL 2.0)
             </li>
             <li>
               <span className="text-foreground font-medium">
-                Software Research Assistant
+                Software Research Assistant (Part-Time)
               </span>{" "}
               at Auckland University of Technology (Nov 2025 - Jan 2026;
               sleep-session mobile research tooling)
@@ -173,6 +174,10 @@ export default function AboutPage() {
             <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center">Resume</AnimatedLink>
             <AnimatedLink href="/apps" className="inline-flex min-h-11 items-center">Apps</AnimatedLink>
           </div>
+        </section>
+
+        <section className="pt-2">
+          <CurrentlyInto />
         </section>
 
         <SiteFooter />

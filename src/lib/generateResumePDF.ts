@@ -99,11 +99,44 @@ function writeWrappedText(
   text: string,
   x: number,
   maxWidth: number,
-  lineHeight: number
+  lineHeight: number,
+  inlineLinks?: { text: string; href: string }[]
 ) {
   const lines = splitText(context, text, maxWidth);
+  const linkMap =
+    inlineLinks && inlineLinks.length > 0
+      ? new Map(inlineLinks.map((item) => [sanitizeForPDF(item.text), item.href]))
+      : null;
+  const pattern =
+    inlineLinks && inlineLinks.length > 0
+      ? new RegExp(
+          `(${inlineLinks
+            .map((item) =>
+              sanitizeForPDF(item.text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+            )
+            .join("|")})`,
+          "g"
+        )
+      : null;
+
   for (const line of lines) {
-    context.pdf.text(line, x, context.y);
+    if (!pattern || !linkMap) {
+      context.pdf.text(line, x, context.y);
+      context.y += lineHeight;
+      continue;
+    }
+
+    let cursor = x;
+    for (const part of line.split(pattern)) {
+      if (!part) continue;
+      const href = linkMap.get(part);
+      if (href) {
+        cursor += drawLinkedText(context, part, cursor, context.y, href, true);
+      } else {
+        context.pdf.text(part, cursor, context.y);
+        cursor += context.pdf.getTextWidth(part);
+      }
+    }
     context.y += lineHeight;
   }
 }
@@ -232,11 +265,24 @@ function writeExperience(context: PdfContext) {
         })();
 
     setFont(context, 9.3, "normal", context.colors.gray);
-    context.pdf.text(
-      sanitizeForPDF(` · ${experience.title}`),
-      context.marginLeft + companyWidth + 2,
-      context.y
-    );
+    const roleLabel = sanitizeForPDF(` · ${experience.title}`);
+    const roleX = context.marginLeft + companyWidth + 2;
+    context.pdf.text(roleLabel, roleX, context.y);
+
+    if (experience.caseStudyHref) {
+      const afterRoleX = roleX + context.pdf.getTextWidth(roleLabel);
+      setFont(context, 8.4, "normal", context.colors.gray);
+      const sep = sanitizeForPDF(" · ");
+      context.pdf.text(sep, afterRoleX, context.y);
+      drawLinkedText(
+        context,
+        "Case study",
+        afterRoleX + context.pdf.getTextWidth(sep),
+        context.y,
+        experience.caseStudyHref,
+        true
+      );
+    }
 
     setFont(context, 8.5, "normal", context.colors.lightGray);
     const sanitizedDate = sanitizeForPDF(experience.date);
@@ -315,32 +361,35 @@ function writeSelectedWork(context: PdfContext) {
       work.summary,
       context.marginLeft,
       context.contentWidth,
-      11.3
+      11.1,
+      work.inlineLinks
     );
-    context.y += 5.5;
+    context.y += 5;
   }
 }
 
 function writeEducation(context: PdfContext) {
-  writeSectionTitle(context, "EDUCATION", 3);
+  writeSectionTitle(context, "EDUCATION", 2);
 
   for (const education of resumeData.education) {
-    setFont(context, 9.5, "bold", context.colors.black);
+    setFont(context, 9.4, "bold", context.colors.black);
     context.pdf.text(sanitizeForPDF(education.degree), context.marginLeft, context.y);
-    context.y += 12;
+    context.y += 11.5;
 
-    setFont(context, 8.8, "normal", context.colors.gray);
-    context.pdf.text(sanitizeForPDF(education.institution), context.marginLeft, context.y);
+    // Keep institution and graduation date inline on one left-aligned line so
+    // ATS / Poppler pdftotext extraction preserves exact reading order before SKILLS.
+    setFont(context, 8.7, "normal", context.colors.gray);
+    const institutionText = sanitizeForPDF(`${education.institution} · `);
+    context.pdf.text(institutionText, context.marginLeft, context.y);
+    const institutionWidth = context.pdf.getTextWidth(institutionText);
 
     setFont(context, 8.5, "normal", context.colors.lightGray);
-    const sanitizedDate = sanitizeForPDF(education.date);
-    const dateWidth = context.pdf.getTextWidth(sanitizedDate);
     context.pdf.text(
-      sanitizedDate,
-      context.pageWidth - context.marginRight - dateWidth,
+      sanitizeForPDF(education.date),
+      context.marginLeft + institutionWidth,
       context.y
     );
-    context.y += 12;
+    context.y += 11;
   }
 }
 

@@ -1,12 +1,33 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import React, { useState } from "react";
 import { resumeData } from "@/lib/resumeData";
 import { ExperienceItem } from "@/components/ExperienceItem";
 import { EducationItem } from "@/components/EducationItem";
 import { AnimatedLink } from "@/components/ui/animated-link";
 import { SiteFooter } from "@/components/SiteFooter";
+
+function renderSummaryWithLinks(
+  text: string,
+  inlineLinks?: { text: string; href: string }[]
+): React.ReactNode {
+  if (!inlineLinks || inlineLinks.length === 0) return text;
+  const linkMap = new Map(inlineLinks.map((item) => [item.text, item.href]));
+  const escaped = inlineLinks
+    .map((item) => item.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+  const pattern = new RegExp(`(${escaped})`, "g");
+  return text.split(pattern).map((part, index) => {
+    const href = linkMap.get(part);
+    if (!href) return <React.Fragment key={index}>{part}</React.Fragment>;
+    return (
+      <AnimatedLink key={index} href={href} external>
+        {part}
+      </AnimatedLink>
+    );
+  });
+}
 
 export default function Resume() {
   const [isDownloading, setIsDownloading] = useState(false);
@@ -91,6 +112,7 @@ export default function Resume() {
             title={item.title}
             company={item.company}
             companyHref={item.companyHref}
+            caseStudyHref={item.caseStudyHref}
             date={item.date}
             responsibilities={item.responsibilities}
             metric={item.metric}
@@ -122,7 +144,7 @@ export default function Resume() {
                 <p className="text-xs text-muted-foreground">{work.date}</p>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {work.summary}
+                {renderSummaryWithLinks(work.summary, work.inlineLinks)}
               </p>
             </article>
           ))}
