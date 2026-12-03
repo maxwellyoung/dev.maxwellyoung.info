@@ -7,17 +7,17 @@ import { AnimatedLink } from "@/components/ui/animated-link";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Product engineer based in Auckland, NZ, working across mobile apps and research software. Completing a Bachelor of Computer and Information Sciences at AUT.",
+    "Software engineer based in Auckland, NZ, working across mobile, web, APIs, background workers, and clinical research software.",
   openGraph: {
     title: "About | Maxwell Young",
     description:
-      "Product engineer based in Auckland, NZ, working across mobile apps and research software.",
+      "Software engineer based in Auckland, NZ, working across mobile, web, APIs, background workers, and clinical research software.",
     images: [
       {
         url: "/meta.png",
         width: 1200,
         height: 630,
-        alt: "Maxwell Young - Product Engineer",
+        alt: "Maxwell Young - Software Engineer",
       },
     ],
   },
@@ -58,46 +58,42 @@ export default function AboutPage() {
 
         <section className="space-y-4 leading-relaxed text-muted-foreground">
           <p>
-            I&apos;m Maxwell Young, a product engineer based in Auckland, New
-            Zealand. I work at{" "}
+            I&apos;m Maxwell Young, a software engineer based in Auckland, New
+            Zealand. At{" "}
             <AnimatedLink href="https://www.silk.cx" external>Silk</AnimatedLink>
-            , a platform for blogging, private archives, and multimedia
-            moodboards, where I look after the mobile app across iOS and
-            Android.
+            , a New York visual-media social platform, I built the React Native
+            app through its iOS App Store and Google Play launches and ship
+            across its React Router web client, Next.js/PostgreSQL API, Redis
+            rate limiting, BullMQ workers, Docker/Fly.io deploys, and CI test
+            infrastructure.
           </p>
 
           <p>
-            On the side I run{" "}
-            <AnimatedLink href="https://www.ninetynine.digital" external>ninetynine.digital</AnimatedLink>
-            , a one-person studio for independent apps and client work. I also
-            release music as{" "}
-            <AnimatedLink href="https://www.maxwellyoung.info" external>Maxwell Young</AnimatedLink>
-            .
-          </p>
-
-          <p>
-            The work I publish spans mobile product leadership, shipped iOS
-            apps, research tooling, and image-led client sites. Across all of
-            it I care about the same things: a clear model, an interface that
-            shows it honestly, and checking the result where people actually
-            use it.
+            Alongside Silk, I build clinical data-provenance and research
+            software at the University of Auckland, contribute upstream to{" "}
+            <AnimatedLink href="https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+is%3Amerged+author%3Amaxwellyoung" external>T3 Code</AnimatedLink>{" "}
+            (15 merged PRs), and build local-first developer tools like{" "}
+            <AnimatedLink href="/case-study/margin">Margin</AnimatedLink> and{" "}
+            <AnimatedLink href="https://github.com/maxwellyoung/skillscan" external>SkillScan</AnimatedLink>.
+            I also ship independent iOS apps through{" "}
+            <AnimatedLink href="https://www.ninetynine.digital" external>ninetynine.digital</AnimatedLink>{" "}
+            and release music as{" "}
+            <AnimatedLink href="https://www.maxwellyoung.info" external>Maxwell Young</AnimatedLink>.
           </p>
         </section>
 
         <section className="space-y-4">
           <h2 className="text-lg font-medium">How I work</h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            I build in small, checkable steps: explicit interaction states,
-            accessible defaults, and enough tests or instrumentation to know
-            whether a change held up. I&apos;d rather ship a narrow thing that
-            works than a broad demo that doesn&apos;t.
+            I build in small, verifiable steps: clear invariants, explicit
+            failure modes, and boundary tests against real databases and real
+            devices so we know a change held up. I&apos;d rather ship a narrow
+            system whose behavior is proven than a broad demo that guesses.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             The strongest examples are in{" "}
             <AnimatedLink href="/#projects">selected work</AnimatedLink> and the{" "}
-            <AnimatedLink href="/resume">resume</AnimatedLink>; experimental
-            motion and interface studies live in the{" "}
-            <AnimatedLink href="/craft">Craft</AnimatedLink> section.
+            <AnimatedLink href="/resume">resume</AnimatedLink>.
           </p>
         </section>
 
@@ -106,35 +102,32 @@ export default function AboutPage() {
           <ul className="space-y-3 text-sm text-muted-foreground">
             <li>
               <span className="text-foreground font-medium">
-                Mobile Design Engineer
+                Software Engineer (Mobile, Web &amp; API)
               </span>{" "}
-              at Silk (Sep 2025 &ndash; Present; led mobile from initial build
-              through launch and ongoing iteration)
+              at Silk (Sep 2025 - Present; contract across iOS App Store and
+              Google Play app, React Router web, Next.js/PostgreSQL API, Redis,
+              BullMQ workers, and CI)
             </li>
             <li>
               <span className="text-foreground font-medium">
                 Software Research Assistant
               </span>{" "}
-              at University of Auckland (Apr 2026 &ndash; Present; design and build
-              research applications end to end, including Rx-Opt and MRB-QoL 2.0)
+              at University of Auckland (Apr 2026 - Present; part-time clinical
+              research software including Rx-Opt and MRB-QoL 2.0)
             </li>
             <li>
               <span className="text-foreground font-medium">
                 Software Research Assistant
               </span>{" "}
-              at Auckland University of Technology (Nov 2025 &ndash; Jan 2026, funded sleep research)
-            </li>
-            <li>
-              <span className="text-foreground font-medium">
-                Design Engineer
-              </span>{" "}
-              at ninetynine.digital (Apr 2023 &ndash; Present)
+              at Auckland University of Technology (Nov 2025 - Jan 2026;
+              sleep-session mobile research tooling)
             </li>
             <li>
               <span className="text-foreground font-medium">
                 Data Intelligence UI Developer
               </span>{" "}
-              at Spark New Zealand (Nov 2022 &ndash; Apr 2023)
+              at Spark New Zealand (Nov 2022 - Apr 2023; React and Next.js
+              internal analytics dashboards)
             </li>
           </ul>
         </section>
@@ -144,15 +137,11 @@ export default function AboutPage() {
           <ul className="space-y-3 text-sm text-muted-foreground">
             <li>
               <span className="text-foreground font-medium">
-                Bachelor of Computer and Information Sciences
+                Bachelor of Computer and Information Sciences (Software
+                Development and Data Science)
               </span>{" "}
-              &mdash; Auckland University of Technology (2024 &ndash; Nov 2026)
-            </li>
-            <li>
-              <span className="text-foreground font-medium">
-                Certificate in Web Development (Level 6)
-              </span>{" "}
-              &mdash; Dev Academy Aotearoa (2022)
+              - Auckland University of Technology (Completed Nov 2026,
+              graduation Dec 2026)
             </li>
           </ul>
         </section>
@@ -181,8 +170,8 @@ export default function AboutPage() {
           <h2 className="text-lg font-medium">Explore</h2>
           <div className="flex flex-wrap gap-4 text-sm">
             <AnimatedLink href="/#projects" className="inline-flex min-h-11 items-center">Projects</AnimatedLink>
-            <AnimatedLink href="/craft" className="inline-flex min-h-11 items-center">Craft</AnimatedLink>
             <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center">Resume</AnimatedLink>
+            <AnimatedLink href="/apps" className="inline-flex min-h-11 items-center">Apps</AnimatedLink>
           </div>
         </section>
 

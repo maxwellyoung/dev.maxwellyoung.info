@@ -14,32 +14,33 @@ import { FastNavigation } from "@/components/FastNavigation";
 
 export const metadata: Metadata = {
   title: {
-    default: "Maxwell Young — Product Engineer",
+    default: "Maxwell Young - Software Engineer",
     template: "%s | Maxwell Young",
   },
   description:
-    "Product engineer building mobile apps and research software, with a focus on interaction design, performance, and reliability.",
+    "Software engineer across mobile, web, APIs, and background workers, focused on reliability, data correctness, and systems performance.",
   metadataBase: new URL("https://dev.maxwellyoung.info"),
   authors: [{ name: "Maxwell Young" }],
   creator: "Maxwell Young",
   keywords: [
     "Maxwell Young",
-    "Product Engineer",
-    "Design Engineer",
+    "Software Engineer",
+    "Full-Stack Engineer",
+    "TypeScript",
+    "PostgreSQL",
+    "Redis",
     "React Native",
     "Next.js",
-    "Product Engineering",
     "Auckland",
-    "ninetynine digital",
   ],
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "Maxwell Young — Product Engineer",
+    title: "Maxwell Young - Software Engineer",
     description:
-      "Product engineer building mobile apps and research software, with a focus on interaction design, performance, and reliability.",
+      "Software engineer across mobile, web, APIs, and background workers, focused on reliability, data correctness, and systems performance.",
     url: "https://dev.maxwellyoung.info",
     siteName: "Maxwell Young",
     locale: "en_NZ",
@@ -55,9 +56,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maxwell Young — Product Engineer",
+    title: "Maxwell Young - Software Engineer",
     description:
-      "Product engineer building mobile apps and research software, with a focus on interaction design, performance, and reliability.",
+      "Software engineer across mobile, web, APIs, and background workers, focused on reliability, data correctness, and systems performance.",
     images: ["/meta.png"],
     creator: "@internetmaxwell",
   },
@@ -92,15 +93,17 @@ export default function RootLayout({
     "@type": "Person",
     "@id": "https://dev.maxwellyoung.info/#person",
     name: "Maxwell Young",
-    jobTitle: "Product Engineer",
+    jobTitle: "Software Engineer",
     url: "https://dev.maxwellyoung.info/",
     email: "maxwell@ninetynine.digital",
     knowsAbout: [
-      "Design engineering",
+      "Full-stack software engineering",
+      "TypeScript",
+      "PostgreSQL",
+      "Redis",
       "React Native",
       "Next.js",
-      "Mobile product development",
-      "Interface systems",
+      "Systems performance",
     ],
     sameAs: [
       "https://github.com/maxwellyoung",

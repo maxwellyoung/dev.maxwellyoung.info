@@ -43,7 +43,7 @@ export const resumeData: ResumeData = {
   name: "Maxwell Young",
   title: "Software Engineer",
   profile:
-    "Full-stack software engineer focused on reliability, data correctness, and systems performance across mobile, web, APIs, and background workers. Experienced owning production failure modes end to end alongside 15 merged upstream PRs to T3 Code and native local-first tooling.",
+    "Full-stack software engineer focused on reliability, data correctness, and systems performance across mobile, web, APIs, and background workers. Owns production failure modes end to end, with 15 merged upstream PRs to T3 Code and native local-first tooling.",
   contact: {
     email: "maxwell@ninetynine.digital",
     location: "Auckland, NZ",
@@ -61,13 +61,13 @@ export const resumeData: ResumeData = {
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
         "Built Silk's React Native and Expo app from first build through iOS App Store and Google Play launches; own ART baseline profiles, JankStats/NDK diagnostics, and real-device verification.",
-        "Moved API rate limiting from per-process memory to Redis across Next.js instances; cut hot-path PostgreSQL auth lookup from 2 round trips to 1 via prepared statements (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3 (2 sequential waits to 1).",
+        "Moved API rate limiting from per-process memory to Redis across Next.js instances; cut hot-path PostgreSQL auth lookup from 2 protocol round trips to 1 via named prepared statements (-58% p75 latency on staging) and follow enrichment from 5 SQL statements to 3 (2 sequential waits to 1).",
         "Shipped idempotent chat sends indexed per sender/room, Better Auth reauth flows, query embedding coalescing with bounded caches, BullMQ AI-ingestion budget-hold liveness guards, and upload dedup race fixes.",
-        "Cut ~70 KB of mobile web boot JS and restored Chrome bfcache across 3 cookies, fixed multi-surface memory leaks, maintained Docker/Fly.io deploys, and cut CI Postgres DB suite wall time 39% (42.1s to 25.6s) via import-reach selection and 4 parallel template-DB shards.",
+        "Cut ~70 KB of mobile web boot JS and restored instant back/forward navigation (Chrome bfcache), fixed multi-surface memory leaks, maintained Docker/Fly.io deploys, and cut CI Postgres DB suite wall time 39% (42.1s to 25.6s) via import-reach selection and 4 parallel template-DB shards.",
       ],
     },
     {
-      title: "Software Research Assistant",
+      title: "Software Research Assistant (Part-Time)",
       company: "University of Auckland",
       companyHref: "https://www.auckland.ac.nz/",
       date: "Apr 2026 - Present",

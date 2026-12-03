@@ -4,7 +4,7 @@ type Status = "Completed" | "WIP" | "Planned" | "Active";
 type Role =
   | "Solo"
   | "Lead"
-  | "Mobile Lead & Full-Stack"
+  | "Software Engineer (Mobile, Web & API)"
   | "Collaborator"
   | "Frontend"
   | "Studio Collaboration"
@@ -187,7 +187,7 @@ const projects: Project[] = [
     name: "Silk",
     status: "Active",
     category: "work",
-    role: "Mobile Lead & Full-Stack",
+    role: "Software Engineer (Mobile, Web & API)",
     featured: true,
     visibility: "public",
     lifecycle: "current",
