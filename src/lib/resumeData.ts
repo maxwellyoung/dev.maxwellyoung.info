@@ -63,11 +63,10 @@ export const resumeData: ResumeData = {
       summary:
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
-        "Built Silk's React Native/Expo app from first build through live iOS App Store and Google Play launches; own ART baseline profiles, Android FrameMetrics diagnostics, session crash-free metrics, and Play crash/ANR gates.",
-        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure); added a CI check failing any connect path skipping authz.",
-        "Moved API rate limiting from per-process memory to shared Redis across API instances; coalesced search embeddings behind bounded caches, closed upload dedup races, and released stalled BullMQ holds.",
-        "Cut hot-path PostgreSQL auth lookup 2 to 1 round trips via a warm-connection prepared statement (-58% p75 staging latency, direct session) and follow enrichment 5 to 3 SQL statements (2 waits to 1).",
-        "Cut local wall time of the 157-file shared PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel groups on cloned databases, paired with import-graph test selection in the merge queue.",
+        "Built Silk's React Native and Expo app from scratch through live iOS App Store and Google Play launches, backed by ART baseline profiles, Android FrameMetrics diagnostics, and Play crash/ANR release gates.",
+        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure for safe retries), then added a CI guard failing connect paths that skip authz.",
+        "Moved API rate limiting to shared Redis across instances, cut hot-path PostgreSQL auth lookup 2 to 1 round trips via a warm-connection prepared statement (-58% p75 staging latency), and cut follow enrichment 5 to 3 SQL queries.",
+        "Cut local wall time of the 157-file real-PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel groups on cloned databases, paired with import-graph test selection in the merge queue.",
       ],
     },
     {
@@ -78,7 +77,7 @@ export const resumeData: ResumeData = {
       summary:
         "Clinical data-provenance and research software built with pharmacists and researchers (Next.js, TypeScript, PostgreSQL).",
       responsibilities: [
-        "Rx-Opt: built clinician review workflows keeping row-level workbook provenance visible across a curated 215-medicine ruleset so ambiguous clinical rules surface for review rather than silently guessing.",
+        "Rx-Opt: built clinician review workflows tracing each recommendation back to its source workbook row across a 215-medicine ruleset so ambiguous clinical rules surface for review rather than silently guessing.",
         "MRB-QoL 2.0: built structured patient questionnaires, clinician scoring workflows, and gated researcher exports with strict schema validation and automated end-to-end tests.",
       ],
     },
@@ -110,7 +109,7 @@ export const resumeData: ResumeData = {
       href: "https://dev.maxwellyoung.info/case-study/margin",
       date: "Signed Mac release · v1.2",
       summary:
-        "Local-first notes and meeting capture protecting original audio on failure (iPhone beta in preparation). Identity-checked Mac receipts confirm phone-to-Mac transfer, local whisper.cpp/Silero VAD/sherpa-onnx verify SHA-256 models, a triage CLI repairs missing paths, and a read-only MCP server exposes source evidence.",
+        "Built and shipped a local-first Mac app for finding and revisiting exact moments in conversations, keeping original recordings intact if transcription fails (iPhone beta in preparation). Runs on-device transcription with identity-checked transfer receipts and a read-only MCP server.",
     },
     {
       name: t3Code.project,
@@ -129,7 +128,7 @@ export const resumeData: ResumeData = {
       href: "https://github.com/maxwellyoung/skillscan",
       date: "@maxwellyoung/skillscan · v0.2.0",
       summary:
-        "Static security scanner for AI agent skills, MCP servers, npm packages, and VS Code extensions: one deterministic TypeScript engine behind a web app, npm CLI, and GitHub Action with file/line SARIF findings, bounded fetches, and fail-closed partial scans.",
+        "Static security scanner for AI agent skills, MCP servers, npm packages, and VS Code extensions. One TypeScript engine drives the web app, npm CLI, and GitHub Action with file/line SARIF findings and fail-closed partial scans.",
     },
     {
       name: "Independent iOS apps",
