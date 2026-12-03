@@ -2,6 +2,7 @@
 
 import jsPDF from "jspdf";
 import { resumeData } from "./resumeData";
+import { INTER_BOLD_TTF_BASE64, INTER_REGULAR_TTF_BASE64 } from "./resumePdfFonts";
 
 type RGB = [number, number, number];
 
@@ -42,6 +43,10 @@ function createPdfContext(): PdfContext {
     unit: "pt",
     format: "a4",
   });
+  pdf.addFileToVFS("Inter-Regular.ttf", INTER_REGULAR_TTF_BASE64);
+  pdf.addFont("Inter-Regular.ttf", "Inter", "normal");
+  pdf.addFileToVFS("Inter-Bold.ttf", INTER_BOLD_TTF_BASE64);
+  pdf.addFont("Inter-Bold.ttf", "Inter", "bold");
   pdf.setProperties({
     title: `${resumeData.name} - Resume`,
     author: resumeData.name,
@@ -81,7 +86,7 @@ function setFont(
   color = context.colors.black
 ) {
   context.pdf.setFontSize(size);
-  context.pdf.setFont("helvetica", weight);
+  context.pdf.setFont("Inter", weight);
   context.pdf.setTextColor(...color);
 }
 
