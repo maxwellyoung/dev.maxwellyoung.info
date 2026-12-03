@@ -57,8 +57,8 @@ function createPdfContext(): PdfContext {
   const pageHeight = pdf.internal.pageSize.getHeight();
   const marginLeft = 42;
   const marginRight = 42;
-  const marginTop = 36;
-  const marginBottom = 32;
+  const marginTop = 40;
+  const marginBottom = 36;
 
   return {
     pdf,
@@ -241,7 +241,7 @@ function writeHeader(context: PdfContext) {
 }
 
 function writeExperience(context: PdfContext) {
-  writeSectionTitle(context, "EXPERIENCE", 3);
+  writeSectionTitle(context, "EXPERIENCE", 6);
 
   const bulletX = context.marginLeft + 4;
   const textX = context.marginLeft + 12;
@@ -317,15 +317,15 @@ function writeExperience(context: PdfContext) {
         context.pdf.text(line, textX, context.y);
         context.y += 11.3;
       });
-      context.y += 1.4;
+      context.y += 2.6;
     }
 
-    context.y += 4.5;
+    context.y += 6;
   }
 }
 
 function writeSelectedWork(context: PdfContext) {
-  writeSectionTitle(context, "SELECTED WORK", 3);
+  writeSectionTitle(context, "SELECTED WORK", 6);
 
   for (const work of resumeData.selectedWork) {
     setFont(context, 9.5, "bold", context.colors.black);
@@ -364,12 +364,12 @@ function writeSelectedWork(context: PdfContext) {
       11.1,
       work.inlineLinks
     );
-    context.y += 5;
+    context.y += 7;
   }
 }
 
 function writeEducation(context: PdfContext) {
-  writeSectionTitle(context, "EDUCATION", 2);
+  writeSectionTitle(context, "EDUCATION", 6);
 
   for (const education of resumeData.education) {
     setFont(context, 9.4, "bold", context.colors.black);
@@ -420,7 +420,7 @@ function writeSkillLine(
 }
 
 function writeSkills(context: PdfContext) {
-  writeSectionTitle(context, "SKILLS", 10);
+  writeSectionTitle(context, "SKILLS", 12);
 
   for (const skillGroup of resumeData.skills) {
     writeSkillLine(context, `${skillGroup.category}: `, skillGroup.items, 11.5);

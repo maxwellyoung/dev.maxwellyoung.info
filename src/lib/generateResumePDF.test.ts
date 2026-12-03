@@ -23,7 +23,8 @@ test("resume data contains no em dashes and includes full-stack proof", () => {
   assert.equal(resumeData.title, "Software Engineer");
   assert.match(serialized, /Redis/);
   assert.match(serialized, /PostgreSQL/);
-  assert.match(serialized, /whisper\.cpp/);
+  assert.match(serialized, /on-device transcription/);
+  assert.match(serialized, /MCP/);
   assert.match(serialized, /15 merged PRs/);
   assert.ok(getCaseStudy("silk"), "Silk architectural case study must exist");
 });
