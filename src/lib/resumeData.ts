@@ -61,9 +61,9 @@ export const resumeData: ResumeData = {
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
         "Built Silk's React Native and Expo app from first build through iOS App Store and Google Play launches; own ART baseline profiles, JankStats/NDK diagnostics, and real-device verification.",
-        "Moved API rate limiting from per-process memory to Redis so quotas hold across Next.js instances; shipped idempotent chat sends, Better Auth reauth flows, and query embedding coalescing with bounded caches.",
-        "Cut PostgreSQL auth and follow lookups to single prepared and joined round trips, hardened BullMQ AI-ingestion budget holds, and guarded concurrent upload deduplication races.",
-        "Fixed memory and resource leaks across mobile, React Router web SSR, API, and workers (bounded caches, Skia disposal, SSE/timer teardown), maintained Docker/Fly.io deploys, and made CI run only Postgres DB suites reachable from changed files.",
+        "Moved API rate limiting from per-process memory to Redis across Next.js instances; cut hot-path PostgreSQL auth lookup from 2 round trips to 1 via prepared statements (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3 (2 sequential waits to 1).",
+        "Shipped idempotent chat sends indexed per sender/room, Better Auth reauth flows, query embedding coalescing with bounded caches, BullMQ AI-ingestion budget-hold liveness guards, and upload dedup race fixes.",
+        "Cut ~70 KB of mobile web boot JS and restored Chrome bfcache across 3 cookies, fixed multi-surface memory leaks, maintained Docker/Fly.io deploys, and cut CI Postgres DB suite wall time 39% (42.1s to 25.6s) via import-reach selection and 4 parallel template-DB shards.",
       ],
     },
     {
