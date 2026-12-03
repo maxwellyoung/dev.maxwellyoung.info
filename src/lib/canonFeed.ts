@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-03",
-  "sourceSyncedAt": "2026-12-03T13:40:43.607Z",
+  "sourceSyncedAt": "2026-12-03T14:11:51.127Z",
   "totalWorks": 6035,
   "regionCount": 22,
   "regions": [
@@ -48,18 +48,18 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "jellyfin:c60cd96f86c8f5451cca1f6b40140015",
+      "id": "jellyfin:4b84c12cfd7831872f37071a6e12c0f1",
       "verb": "watching",
       "medium": "show",
-      "title": "Widow's Bay",
-      "creator": "Apple TV",
-      "note": "Recent watching activity — 67% through.",
+      "title": "The West Wing",
+      "creator": "NBC",
+      "note": "Recent watching activity — 50% through.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-03T12:07:24.316Z",
-      "syncedAt": "2026-12-03T13:40:45.623Z",
-      "importAttemptAt": "2026-12-03T13:40:45.623Z",
+      "activityAt": "2026-12-03T13:43:59.846Z",
+      "syncedAt": "2026-12-03T14:11:53.162Z",
+      "importAttemptAt": "2026-12-03T14:11:53.162Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/tv/270476",
+      "href": "https://www.themoviedb.org/tv/688",
       "art": {
         "src": "/canon/watched.jpg",
         "w": 245,
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-03T13:12:08.000Z",
-      "syncedAt": "2026-12-03T13:40:44.595Z",
-      "importAttemptAt": "2026-12-03T13:40:44.595Z",
+      "activityAt": "2026-12-03T13:42:09.000Z",
+      "syncedAt": "2026-12-03T14:11:51.812Z",
+      "importAttemptAt": "2026-12-03T14:11:51.812Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-03T13:40:43.607Z",
-      "importAttemptAt": "2026-12-03T13:40:43.607Z",
+      "syncedAt": "2026-12-03T14:11:51.127Z",
+      "importAttemptAt": "2026-12-03T14:11:51.127Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Lindsey Buckingham",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-03T13:40:44.016Z",
-      "syncedAt": "2026-12-03T13:40:44.057Z",
-      "importAttemptAt": "2026-12-03T13:40:44.057Z",
+      "activityAt": "2026-12-03T14:11:53.248Z",
+      "syncedAt": "2026-12-03T14:11:53.267Z",
+      "importAttemptAt": "2026-12-03T14:11:53.267Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Law%20and%20Order%20Lindsey%20Buckingham%201981",
       "art": {
