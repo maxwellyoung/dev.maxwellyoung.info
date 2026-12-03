@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-03",
-  "sourceSyncedAt": "2026-12-03T13:09:40.457Z",
+  "sourceSyncedAt": "2026-12-03T13:40:43.607Z",
   "totalWorks": 6035,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 67% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T12:07:24.316Z",
-      "syncedAt": "2026-12-03T13:09:42.486Z",
-      "importAttemptAt": "2026-12-03T13:09:42.486Z",
+      "syncedAt": "2026-12-03T13:40:45.623Z",
+      "importAttemptAt": "2026-12-03T13:40:45.623Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/270476",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-02T12:53:12.000Z",
-      "syncedAt": "2026-12-03T13:09:41.659Z",
-      "importAttemptAt": "2026-12-03T13:09:41.659Z",
+      "activityAt": "2026-12-03T13:12:08.000Z",
+      "syncedAt": "2026-12-03T13:40:44.595Z",
+      "importAttemptAt": "2026-12-03T13:40:44.595Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-03T13:09:40.457Z",
-      "importAttemptAt": "2026-12-03T13:09:40.457Z",
+      "syncedAt": "2026-12-03T13:40:43.607Z",
+      "importAttemptAt": "2026-12-03T13:40:43.607Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Lindsey Buckingham",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-03T13:09:40.933Z",
-      "syncedAt": "2026-12-03T13:09:40.959Z",
-      "importAttemptAt": "2026-12-03T13:09:40.959Z",
+      "activityAt": "2026-12-03T13:40:44.016Z",
+      "syncedAt": "2026-12-03T13:40:44.057Z",
+      "importAttemptAt": "2026-12-03T13:40:44.057Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Law%20and%20Order%20Lindsey%20Buckingham%201981",
       "art": {
