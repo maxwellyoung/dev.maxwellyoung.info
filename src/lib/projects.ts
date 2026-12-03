@@ -33,6 +33,8 @@ interface Links {
   live?: string;
   repo?: string;
   video?: string;
+  ios?: string;
+  android?: string;
 }
 
 type ProjectCoverVariant = "image" | "device" | "brand" | "concept";
@@ -192,14 +194,16 @@ const projects: Project[] = [
     launchStage: "Production work",
     priority: 0,
     description:
-      "Built the React Native app through Google Play launch and iOS TestFlight; ship Redis rate limiting, idempotent chat sends, Postgres tuning, BullMQ workers, and Docker/Fly.io deploys.",
+      "Built the React Native app from first build through iOS App Store and Google Play launches; ship Redis rate limiting, idempotent chat sends, Postgres tuning, BullMQ workers, and Docker/Fly.io deploys.",
     longDescription:
-      "Silk is a New York visual-media social platform across iOS, Android, web, a Next.js/PostgreSQL API, and background workers. I built the React Native app from first build through Google Play launch and ongoing iOS TestFlight releases, moved API rate limiting to Redis across instances, cut auth and follow lookups to single prepared and joined round trips, shipped idempotent chat sends and query embedding coalescing, hardened BullMQ AI-ingestion budget holds, ran multi-surface memory-leak passes, and made CI run only Postgres DB suites reachable from changed files.",
+      "Silk is a New York visual-media social platform across iOS, Android, web, a Next.js/PostgreSQL API, and background workers. I built the React Native app from first build through iOS App Store and Google Play launches, moved API rate limiting to Redis across instances, cut auth and follow lookups to single prepared and joined round trips, shipped idempotent chat sends and query embedding coalescing, hardened BullMQ AI-ingestion budget holds, ran multi-surface memory-leak passes, and made CI run only Postgres DB suites reachable from changed files.",
     tags: ["TypeScript", "PostgreSQL", "Redis", "React Native"],
     stack: ["TypeScript", "PostgreSQL", "Redis", "React Native", "BullMQ", "Docker"],
     startDate: "2025-09-01",
     links: {
       live: "https://www.silk.cx",
+      ios: "https://apps.apple.com/app/id6759175278",
+      android: "https://play.google.com/store/apps/details?id=cx.silk.mobile",
     },
     link: "https://www.silk.cx",
     screenshots: ["/projectImages/silk-mobile-profile.png", "/projectImages/silk-mobile-webs.png"],
@@ -213,7 +217,7 @@ const projects: Project[] = [
       objectPosition: "center top",
       tone: "slate",
     },
-    proof: { label: "Production release", text: "Google Play launch and ongoing iOS TestFlight releases. Private repository; backend and systems changes (Redis rate limiting, idempotent chat sends, Postgres round-trip cuts, BullMQ worker holds, and CI DB reach selection) are covered in technical deep dives.", href: "https://play.google.com/store/apps/details?id=cx.silk.mobile" },
+    proof: { label: "Production release", text: "Live on both the iOS App Store and Google Play. Private repository; backend and systems changes (Redis rate limiting, idempotent chat sends, Postgres round-trip cuts, BullMQ worker holds, and CI DB reach selection) are covered in technical deep dives.", href: "https://apps.apple.com/app/id6759175278" },
     impact: [
       "Moved API rate limiting to Redis across instances, shipped idempotent chat sends, and coalesced query embedding requests with bounded caches",
       "Cut Postgres auth and follow lookups to single round trips, hardened BullMQ AI-ingestion holds, and made CI run only DB suites reachable from changed files",

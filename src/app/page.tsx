@@ -36,8 +36,8 @@ export default function Home() {
               I build production software across mobile, web, APIs, and
               background workers, focused on reliability and data correctness. At{" "}
               <AnimatedLink href="https://www.silk.cx" external>Silk</AnimatedLink>{" "}
-              I built the React Native app through Google Play launch and iOS
-              TestFlight, and ship across its React Router web client,
+              I built the React Native app through iOS App Store and Google Play
+              launches, and ship across its React Router web client,
               Next.js/PostgreSQL API (Redis rate limiting, idempotent chat sends,
               query embedding coalescing), BullMQ workers, and Docker/Fly.io
               deploys. I also build clinical provenance tools at the University

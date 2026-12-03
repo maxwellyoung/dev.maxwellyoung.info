@@ -157,7 +157,7 @@ function ProjectRow({
         )}
       </button>
 
-      {isFlagship && !isExpanded && (p.caseStudySlug || p.codeLink || p.proof?.href) && (
+      {isFlagship && !isExpanded && (p.caseStudySlug || p.codeLink || p.links?.ios || p.links?.android || p.proof?.href) && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 pb-2.5 text-xs md:px-3">
           {p.caseStudySlug && (
             <Link
@@ -177,7 +177,27 @@ function ProjectRow({
               GitHub ↗
             </a>
           )}
-          {!p.caseStudySlug && p.proof?.href && p.proof.href.startsWith("http") && (
+          {p.links?.ios && (
+            <a
+              href={p.links.ios}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+            >
+              App Store ↗
+            </a>
+          )}
+          {p.links?.android && (
+            <a
+              href={p.links.android}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+            >
+              Google Play ↗
+            </a>
+          )}
+          {!p.caseStudySlug && !p.links?.ios && !p.links?.android && p.proof?.href && p.proof.href.startsWith("http") && (
             <a
               href={p.proof.href}
               target="_blank"

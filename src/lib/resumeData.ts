@@ -60,7 +60,7 @@ export const resumeData: ResumeData = {
       summary:
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
-        "Built Silk's React Native and Expo app from first build through Google Play launch and ongoing iOS TestFlight releases; own ART baseline profiles, JankStats/NDK diagnostics, and real-device verification.",
+        "Built Silk's React Native and Expo app from first build through iOS App Store and Google Play launches; own ART baseline profiles, JankStats/NDK diagnostics, and real-device verification.",
         "Moved API rate limiting from per-process memory to Redis so quotas hold across Next.js instances; shipped idempotent chat sends, Better Auth reauth flows, and query embedding coalescing with bounded caches.",
         "Cut PostgreSQL auth and follow lookups to single prepared and joined round trips, hardened BullMQ AI-ingestion budget holds, and guarded concurrent upload deduplication races.",
         "Fixed memory and resource leaks across mobile, React Router web SSR, API, and workers (bounded caches, Skia disposal, SSE/timer teardown), maintained Docker/Fly.io deploys, and made CI run only Postgres DB suites reachable from changed files.",
