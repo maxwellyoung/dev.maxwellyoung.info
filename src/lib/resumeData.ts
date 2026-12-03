@@ -63,11 +63,11 @@ export const resumeData: ResumeData = {
       summary:
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
-        "Built Silk's React Native/Expo app from first build through iOS App Store and Google Play launches; own ART baseline profiles, Android FrameMetrics diagnostics, canonical-session crash-free rates, and Play crash/ANR gates.",
-        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure for retries); enforced shared access helpers across sanctioned writers via a CI guard.",
-        "Moved API rate limiting from per-process memory to shared Redis across API instances; coalesced query embeddings behind bounded caches, closed upload dedup races, and merged BullMQ hold liveness guards.",
-        "Merged hot-path PostgreSQL auth lookup cutting 2 protocol round trips to 1 via named prepared statements (-58% p75 staging query latency, direct session) and follow enrichment from 5 SQL statements to 3 (2 waits to 1).",
-        "Cut local wall time of the 157-file shared PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel template-DB shards, with fail-closed import-reach selection in the merge queue.",
+        "Built Silk's React Native/Expo app from first build through live iOS App Store and Google Play launches; own ART baseline profiles, Android FrameMetrics diagnostics, session crash-free metrics, and Play crash/ANR gates.",
+        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure); added a CI check failing any connect path skipping authz.",
+        "Moved API rate limiting from per-process memory to shared Redis across API instances; coalesced search embeddings behind bounded caches, closed upload dedup races, and released stalled BullMQ holds.",
+        "Cut hot-path PostgreSQL auth lookup 2 to 1 round trips via a warm-connection prepared statement (-58% p75 staging latency, direct session) and follow enrichment 5 to 3 SQL statements (2 waits to 1).",
+        "Cut local wall time of the 157-file shared PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel groups on cloned databases, paired with import-graph test selection in the merge queue.",
       ],
     },
     {
@@ -110,7 +110,7 @@ export const resumeData: ResumeData = {
       href: "https://dev.maxwellyoung.info/case-study/margin",
       date: "Signed Mac release · v1.2",
       summary:
-        "Local-first notes and meeting capture protecting audio on failure: identity-checked Mac receipts confirm phone-to-Mac transfer (iPhone TestFlight awaiting review), whisper.cpp/Silero VAD/sherpa-onnx transcribe locally with SHA-256 verified models, a triage CLI repairs paths, and a read-only MCP server exposes source evidence.",
+        "Local-first notes and meeting capture protecting original audio on failure (iPhone beta in preparation). Identity-checked Mac receipts confirm phone-to-Mac transfer, local whisper.cpp/Silero VAD/sherpa-onnx verify SHA-256 models, a triage CLI repairs missing paths, and a read-only MCP server exposes source evidence.",
     },
     {
       name: t3Code.project,

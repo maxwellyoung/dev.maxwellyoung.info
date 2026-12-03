@@ -121,7 +121,7 @@ const projects: Project[] = [
     launchStage: "Live",
     priority: 8.2,
     description: "Native Mac capture app with on-device transcription, SHA-256 verified models, receipt-confirmed transfer, and read-only MCP access.",
-    longDescription: "Margin joins a native Mac capture panel, a local library, and an iPhone writing canvas. Original notes and recordings stay accessible while the Mac transcribes locally with whisper.cpp, Silero VAD, and optional sherpa-onnx speaker separation. A triage CLI repairs missing model paths without touching queued audio and verifies pinned SHA-256 model checksums, while a read-only MCP server and JSON CLI give agents source-linked context. The Mac app has a public signed download; iPhone TestFlight is submitted and awaiting review.",
+    longDescription: "Margin joins a native Mac capture panel, a local library, and an iPhone writing canvas. Original notes and recordings stay accessible while the Mac transcribes locally with whisper.cpp, Silero VAD, and optional sherpa-onnx speaker separation. A triage CLI repairs missing model paths without touching queued audio and verifies pinned SHA-256 model checksums, while a read-only MCP server and JSON CLI give agents source-linked context. The Mac app has a public signed download; the iPhone beta is in preparation.",
     link: "https://margin.maxwellyoung.info",
     links: { live: "https://margin.maxwellyoung.info" },
     tags: ["Swift", "Python", "whisper.cpp", "MCP"],
@@ -197,7 +197,7 @@ const projects: Project[] = [
     description:
       "Built the React Native app through App Store and Google Play launches; closed IDOR and Stripe webhook lost-write bugs with CI authz guards, cut Postgres auth round trips 2 to 1 (-58% p75 staging), and cut local Postgres DB suite wall time 39%.",
     longDescription:
-      "Silk is a New York visual-media social platform across iOS, Android, web, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug backed by a static CI authorization guard, built first-party mobile crash-free telemetry and Play Console crash/ANR release gates, moved API rate limiting to Redis across instances, merged Postgres hot-path optimizations cutting auth lookups from 2 protocol round trips to 1 (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3, coalesced query embeddings and hardened BullMQ AI-ingestion budget holds, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files via 4 parallel template-DB shards.",
+      "Silk is a New York visual-media social platform across iOS, Android, web, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug backed by a static CI authorization guard, built first-party mobile crash-free telemetry and Play Console crash/ANR release gates, moved API rate limiting to Redis across instances, merged Postgres hot-path optimizations cutting auth lookups from 2 protocol round trips to 1 (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3, coalesced query embeddings and hardened BullMQ AI-ingestion budget holds, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files via 4 parallel groups on cloned databases.",
     tags: ["TypeScript", "PostgreSQL", "Hono", "Redis", "React Native"],
     stack: ["TypeScript", "PostgreSQL", "Hono", "Redis", "React Native", "BullMQ"],
     startDate: "2025-09-01",
@@ -382,7 +382,7 @@ const projects: Project[] = [
     codeLink: "https://github.com/maxwellyoung/skillscan",
     proof: {
       label: "Published developer tool",
-      text: "npm CLI, web scanner, and GitHub Action share one engine. The release passes 54 regression tests and blocks all 13 malicious fixtures.",
+      text: "npm CLI, web scanner, and GitHub Action share one engine. Main CI passes 85 regression tests and the 17-fixture benchmark blocks all 13 malicious fixtures.",
       href: "/case-study/skillscan",
     },
     impact: [

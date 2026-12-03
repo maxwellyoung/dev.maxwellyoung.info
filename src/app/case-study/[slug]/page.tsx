@@ -14,6 +14,14 @@ export async function generateStaticParams() {
   return getAllCaseStudySlugs().map((slug) => ({ slug }));
 }
 
+function trimDescription(text: string, maxLength = 160): string {
+  if (text.length <= maxLength) return text;
+  const sliced = text.slice(0, maxLength - 3);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const clean = lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced;
+  return `${clean.replace(/[,:;.\s-]+$/, "")}...`;
+}
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -27,10 +35,12 @@ export async function generateMetadata({
     };
   }
 
-  // Use overview for description (min 120 chars for SEO)
-  const description = study.overview.length >= 120
-    ? study.overview.slice(0, 160)
-    : `${study.subtitle}. ${study.overview}`.slice(0, 160);
+  const rawDescription =
+    study.overview.length >= 120
+      ? study.overview
+      : `${study.subtitle}. ${study.overview}`;
+  const description = trimDescription(rawDescription, 160);
+  const ogDescription = trimDescription(study.overview, 160);
 
   return {
     title: `${study.title} - Case Study`,
@@ -40,7 +50,7 @@ export async function generateMetadata({
     },
     openGraph: {
       title: `${study.title} - Case Study`,
-      description: study.overview.slice(0, 160),
+      description: ogDescription,
       url: `https://dev.maxwellyoung.info/case-study/${study.slug}`,
       type: "article",
       siteName: "Maxwell Young",
