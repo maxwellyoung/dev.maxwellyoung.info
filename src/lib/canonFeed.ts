@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-03",
-  "sourceSyncedAt": "2026-12-03T23:02:04.362Z",
+  "sourceSyncedAt": "2026-12-03T23:33:24.199Z",
   "totalWorks": 6048,
   "regionCount": 22,
   "regions": [
-    "Contemporary Hip-Hop & R&B",
-    "Diverse Hip-Hop & Pop",
-    "Emotional Dramas & Rom-Coms",
-    "Dramatic Rock & Alternative"
+    "Diverse Contemporary",
+    "Innovative Hip-Hop Releases",
+    "Eclectic Indie Rock",
+    "Introspective Dramas"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-03T23:02:06.370Z",
-      "importAttemptAt": "2026-12-03T23:02:06.370Z",
+      "syncedAt": "2026-12-03T23:33:26.399Z",
+      "importAttemptAt": "2026-12-03T23:33:26.399Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-03T22:58:41.000Z",
-      "syncedAt": "2026-12-03T23:02:05.326Z",
-      "importAttemptAt": "2026-12-03T23:02:05.326Z",
+      "activityAt": "2026-12-03T23:28:42.000Z",
+      "syncedAt": "2026-12-03T23:33:25.278Z",
+      "importAttemptAt": "2026-12-03T23:33:25.278Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-03T23:02:04.362Z",
-      "importAttemptAt": "2026-12-03T23:02:04.362Z",
+      "syncedAt": "2026-12-03T23:33:24.199Z",
+      "importAttemptAt": "2026-12-03T23:33:24.199Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:burial--shy-occult-laters-ep",
+      "id": "applemusic:harold-budd-brian-eno--the-pearl",
       "verb": "in rotation",
       "medium": "music",
-      "title": "Shy Occult / Laters",
-      "creator": "Burial",
+      "title": "The Pearl",
+      "creator": "Harold Budd & Brian Eno",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-03T23:02:04.963Z",
-      "syncedAt": "2026-12-03T23:02:04.985Z",
-      "importAttemptAt": "2026-12-03T23:02:04.985Z",
+      "activityAt": "2026-12-03T23:33:24.937Z",
+      "syncedAt": "2026-12-03T23:33:24.964Z",
+      "importAttemptAt": "2026-12-03T23:33:24.964Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=Shy%20Occult%20%2F%20Laters%20-%20EP%20Burial%202026",
+      "href": "https://music.apple.com/nz/search?term=The%20Pearl%20Harold%20Budd%20%26%20Brian%20Eno%201984",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
