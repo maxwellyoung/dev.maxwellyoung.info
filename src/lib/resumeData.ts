@@ -64,9 +64,9 @@ export const resumeData: ResumeData = {
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
         "Built Silk's React Native/Expo app from first build through live iOS App Store and Google Play launches; own ART baseline profiles, Android FrameMetrics diagnostics, session crash-free metrics, and Play crash/ANR gates.",
-        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure for safe retries); added a CI check failing the build if any connect path skips access checks.",
-        "Moved API rate limiting from per-process memory to shared Redis across API instances; coalesced duplicate search embeddings behind bounded caches, closed upload dedup races, and ensured crashed BullMQ workers release budget holds.",
-        "Cut hot-path PostgreSQL auth lookup from 2 protocol round trips to 1 by reusing a named prepared statement on a warm connection (-58% p75 staging query latency, direct session) and follow enrichment from 5 SQL statements to 3 (2 waits to 1).",
+        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure); added a CI check failing any connect path skipping authz.",
+        "Moved API rate limiting from per-process memory to shared Redis across API instances; coalesced search embeddings behind bounded caches, closed upload dedup races, and released stalled BullMQ holds.",
+        "Cut hot-path PostgreSQL auth lookup 2 to 1 round trips via a warm-connection prepared statement (-58% p75 staging latency, direct session) and follow enrichment 5 to 3 SQL statements (2 waits to 1).",
         "Cut local wall time of the 157-file shared PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel groups on cloned databases, paired with import-graph test selection in the merge queue.",
       ],
     },
