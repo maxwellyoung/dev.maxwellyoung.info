@@ -67,8 +67,8 @@ export const caseStudies: Record<string, CaseStudy> = {
     timeline: "Mac app · October 2026 · ongoing",
     liveUrl: "https://margin.maxwellyoung.info",
     role: "Product design & engineering",
-    tools: ["Swift", "SwiftUI", "AppKit", "Python", "whisper.cpp", "MCP"],
-    overview: "Margin began with a small problem in my own work: useful thoughts arrive while I am already doing something else. I built a native Mac capture panel, a library for notes and recordings, and an iPhone companion that opens to a blank writing canvas. The Mac transcribes locally. Agents can retrieve the original words through a read-only interface. The screenshots show the current Mac candidate in a separate fictional library.",
+    tools: ["Swift", "SwiftUI", "AppKit", "Python", "whisper.cpp", "Silero VAD", "sherpa-onnx", "MCP"],
+    overview: "Margin began with a small problem in my own work: useful thoughts arrive while I am already doing something else. I built a native Mac capture panel, a library for notes and recordings, and an iPhone companion that opens to a blank writing canvas. The Mac transcribes locally with whisper.cpp, Silero VAD, and optional sherpa-onnx speaker separation, verifies speech models with pinned SHA-256 digests, and includes a triage CLI that repairs missing model paths without touching queued audio. Agents can retrieve the original words through a read-only interface. The screenshots show the current Mac candidate in a separate fictional library.",
     challenge: "Saving a thought should be immediate. Understanding what happened to it should be equally clear. The difficult work was joining capture, original audio, local processing and device transfer without making the person manage a pipeline.",
     constraints: [
       "A thought can be saved before choosing a project or connecting a service.",
@@ -78,7 +78,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     decisionLog: [
       { problem: "Organisation gets in the way of capture.", decision: "Inbox is a complete destination. The Mac panel stays one shortcut away; iPhone starts with a writing canvas and a Record action. Typing gives Save priority, and drafts survive relaunch.", tradeoff: "Sorting happens later, so finding and moving a capture must stay easy." },
       { problem: "A cloud upload can finish before the Mac has received a note.", decision: "The phone retains its original and sends a sealed package. The Mac verifies and imports it, then returns an identity-checked receipt. Receipts and returned transcripts explicitly request iCloud downloads before being read.", tradeoff: "Both devices need the same selected folder, and the Mac must be awake with Margin open. Waiting has to remain visible." },
-      { problem: "Transcription should not turn setup or a failed job into lost audio.", decision: "The Mac package includes its processing tools and speech models. Import preserves original bytes; recoverable state separates saved audio from a completed transcript.", tradeoff: "The download is substantial, and packaging, model paths and hardware behaviour need their own verification." },
+      { problem: "Transcription should not turn setup, a cache cleanup, or a failed job into lost audio.", decision: "The Mac package includes its processing tools and speech models (whisper.cpp, Silero VAD, and optional sherpa-onnx). Model paths automatically fall back to bundled or managed copies if a saved path disappears, downloads verify pinned SHA-256 digests, and a `margin triage` CLI plus Settings flow repairs setup without touching queued audio.", tradeoff: "The bundle is larger, and packaging, checksums, and hardware behaviour need their own verification." },
       { problem: "An agent answer needs evidence that can be checked.", decision: "A read-only MCP server and CLI expose original text, source identities, hashes and coverage limits. Notes written during a meeting retain a link to the moment they refer to.", tradeoff: "Retrieval coverage and answer quality remain separate claims. Experimental search work is evaluated separately from the released app." },
     ],
     approach: [
@@ -560,7 +560,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     outcome:
-      "SkillScan is live at skillscan.ninetynine.digital, with @maxwellyoung/skillscan 0.1.0 published to npm and a GitHub Action tested against the public package. Hosted CI passes the 54-test regression suite, CLI packaging checks, and web build. The same 29 checks power each entry point, and a partial scan cannot produce a clean verdict. Static rules still miss unfamiliar patterns and do not certify an artifact as safe.",
+      "SkillScan is live at skillscan.ninetynine.digital, with @maxwellyoung/skillscan 0.2.0 published to npm and a GitHub Action tested against the public package. Hosted CI passes the regression suite, CLI packaging checks, and web build. The same deterministic engine powers each entry point, and a partial scan cannot produce a clean verdict. Static rules still miss unfamiliar patterns and do not certify an artifact as safe.",
     proofPoints: [
       { label: "Deterministic checks", value: "29" },
       { label: "Malicious fixtures", value: "13 / 13" },

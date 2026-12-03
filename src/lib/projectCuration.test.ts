@@ -5,10 +5,10 @@ import { getCaseStudy } from "./caseStudies";
 
 test("the homepage shows a curated selection of work and apps", () => {
   assert.deepEqual(selectedWorkProjects.map((project) => project.slug), [
-    "silk", "medicines-safety", "liner", "chlita", "margin", "skillscan",
+    "silk", "margin", "skillscan", "medicines-safety",
   ]);
   assert.deepEqual(homepageApps.map((project) => project.slug), ["afterlight", "holdspace"]);
-  assert.deepEqual(supportingProjects.map((project) => project.slug), ["default-index"]);
+  assert.deepEqual(supportingProjects.map((project) => project.slug), ["liner", "default-index"]);
 });
 
 test("the catalogs retain projects omitted from the homepage", () => {

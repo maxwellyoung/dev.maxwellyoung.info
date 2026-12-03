@@ -1,0 +1,27 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildResumePDF, sanitizeForPDF } from "./generateResumePDF";
+import { resumeData } from "./resumeData";
+
+test("resume PDF fits strictly on one A4 page with bottom margin intact", () => {
+  const { pdf, finalY, pageHeight, marginBottom } = buildResumePDF();
+  assert.equal(pdf.getNumberOfPages(), 1, "Resume PDF must fit on exactly 1 A4 page");
+  assert.ok(
+    finalY <= pageHeight - marginBottom,
+    `Resume content overflowed bottom margin: finalY=${finalY.toFixed(1)}, limit=${pageHeight - marginBottom}`
+  );
+});
+
+test("resume data contains no em dashes and includes full-stack proof", () => {
+  const serialized = JSON.stringify(resumeData);
+  assert.doesNotMatch(serialized, /\u2014/, "Resume data should not contain em dashes");
+  assert.equal(resumeData.title, "Software Engineer");
+  assert.match(serialized, /Redis/);
+  assert.match(serialized, /PostgreSQL/);
+  assert.match(serialized, /whisper\.cpp/);
+  assert.match(serialized, /15 merged PRs/);
+});
+
+test("sanitizeForPDF normalizes unicode punctuation cleanly", () => {
+  assert.equal(sanitizeForPDF("A \u2014 B \u2013 C \u2018x\u2019 \u201Cy\u201D\u2026"), `A - B - C 'x' "y"...`);
+});

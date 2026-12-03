@@ -50,12 +50,15 @@ function ProjectRow({
   const isExpanded = expandedProject === p.name;
   const isFlagship = emphasis === "flagship";
   const rowRef = React.useRef<HTMLLIElement>(null);
-  // One metadata grammar for every row. "Solo" is the default, so only a
-  // different role (Lead, Designer & Developer) earns a place.
+  // One metadata grammar for every row. Flagship rows surface up to 4 stack
+  // items so a skimming engineer sees full-stack depth without opening a drawer.
+  const stackSummary = isFlagship
+    ? (p.stack?.slice(0, 4) ?? p.tags?.slice(0, 3) ?? [])
+    : [p.stack?.[0] ?? p.tags?.[0]].filter((v): v is string => Boolean(v));
   const meta = [
     p.role === "Solo" ? undefined : p.role,
     p.launchStage,
-    p.stack?.[0] ?? p.tags?.[0],
+    ...stackSummary,
   ]
     .filter((value): value is string => Boolean(value));
 
@@ -154,6 +157,59 @@ function ProjectRow({
         )}
       </button>
 
+      {isFlagship && !isExpanded && (p.caseStudySlug || p.codeLink || p.links?.ios || p.links?.android || p.proof?.href) && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 pb-2.5 text-xs md:px-3">
+          {p.caseStudySlug && (
+            <Link
+              href={`/case-study/${p.caseStudySlug}`}
+              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+            >
+              Read case study
+            </Link>
+          )}
+          {p.codeLink && (
+            <a
+              href={p.codeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+            >
+              GitHub ↗
+            </a>
+          )}
+          {p.links?.ios && (
+            <a
+              href={p.links.ios}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+            >
+              App Store ↗
+            </a>
+          )}
+          {p.links?.android && (
+            <a
+              href={p.links.android}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+            >
+              Google Play ↗
+            </a>
+          )}
+          {!p.caseStudySlug && !p.links?.ios && !p.links?.android && p.proof?.href && p.proof.href.startsWith("http") && (
+            <a
+              href={p.proof.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+            >
+              {proofLinkLabel(p.proof.href)} ↗
+            </a>
+          )}
+        </div>
+      )}
+
       <AnimatePresence initial={false}>
         {isExpanded && (
           <motion.div
@@ -206,7 +262,7 @@ const proofLinkClass =
 
 function proofLinkLabel(href: string): string {
   if (href.startsWith("/case-study/")) return "View the case study";
-  if (href === "/resume") return "Research role and responsibilities";
+  if (!href.startsWith("http")) return "View details";
   const host = new URL(href).hostname;
   if (host === "play.google.com") return "See the native app on Google Play";
   if (host === "apps.apple.com") return "See the app on the App Store";
@@ -335,7 +391,7 @@ export function ProjectsShowcase({ embedded = false }: ProjectsShowcaseProps) {
               onToggleExpand={setExpandedProject}
               onCarouselOpen={handleCarouselOpen}
               shouldReduceMotion={shouldReduceMotion}
-              emphasis="flagship"
+              emphasis="supporting"
             />
             <div className="px-2 md:px-3">
               <Link href="/apps" className={proofLinkClass}>
