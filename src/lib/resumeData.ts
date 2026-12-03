@@ -1,3 +1,5 @@
+import { openSourceContributions } from "./openSource";
+
 type ResumeData = {
   name: string;
   title: string;
@@ -35,11 +37,13 @@ type ResumeData = {
   socials: { name: string; url: string }[];
 };
 
+const t3Code = openSourceContributions[0];
+
 export const resumeData: ResumeData = {
   name: "Maxwell Young",
-  title: "Product Engineer",
+  title: "Software Engineer",
   profile:
-    "Product engineer working across mobile apps and research software. Led Silk's React Native app from its first build to its Google Play launch. Designed and shipped five iPhone apps of my own. Combine interaction design with architecture, performance, accessibility, and regression testing.",
+    "Full-stack software engineer focused on reliability, data correctness, and systems performance across mobile, web, APIs, and background workers. Experienced owning production failure modes end to end alongside 15 merged upstream PRs to T3 Code and native local-first tooling.",
   contact: {
     email: "maxwell@ninetynine.digital",
     location: "Auckland, NZ",
@@ -49,155 +53,117 @@ export const resumeData: ResumeData = {
   },
   experience: [
     {
-      title: "Mobile Design Engineer",
+      title: "Software Engineer (Mobile, Web & API)",
       company: "Silk",
       companyHref: "https://www.silk.cx/",
-      date: "Sep 2025 – Present",
+      date: "Sep 2025 - Present",
       summary:
-        "Silk is a platform for blogging, private archives, and moodboards.",
+        "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
-        "Built the initial mobile foundation, interface systems, and media-heavy flows. Own performance, accessibility, and release reliability across iOS and Android, validated with regression coverage and real-device checks.",
-        "Ship backend work in Silk's TypeScript API: distributed rate limiting, account authentication, and feed and chat performance.",
+        "Built Silk's React Native and Expo app from first build through Google Play launch and ongoing iOS TestFlight releases; own ART baseline profiles, JankStats/NDK diagnostics, and real-device verification.",
+        "Moved API rate limiting from per-process memory to Redis so quotas hold across Next.js instances; shipped idempotent chat sends, Better Auth reauth flows, and query embedding coalescing with bounded caches.",
+        "Cut PostgreSQL auth and follow lookups to single prepared and joined round trips, hardened BullMQ AI-ingestion budget holds, and guarded concurrent upload deduplication races.",
+        "Fixed memory and resource leaks across mobile, React Router web SSR, API, and workers (bounded caches, Skia disposal, SSE/timer teardown), maintained Docker/Fly.io deploys, and made CI run only Postgres DB suites reachable from changed files.",
       ],
     },
     {
       title: "Software Research Assistant",
       company: "University of Auckland",
       companyHref: "https://www.auckland.ac.nz/",
-      date: "Apr 2026 – Present",
+      date: "Apr 2026 - Present",
       summary:
-        "Design and build research applications end to end, including Rx-Opt and MRB-QoL 2.0.",
+        "Clinical data-provenance and research software built with pharmacists and researchers (Next.js, TypeScript, PostgreSQL).",
       responsibilities: [
-        "Own UX and interface design, application architecture, frontend and backend implementation, and testing in collaboration with researchers.",
-        "Build clinician assessment and review workflows, patient questionnaires, and researcher dashboards. Validate data and keep source provenance visible within the applications.",
-      ],
-    },
-    {
-      title: "Design Engineer",
-      company: "ninetynine.digital",
-      companyHref: "https://www.ninetynine.digital/",
-      date: "Apr 2023 – Present",
-      summary:
-        "Independent product and client studio for mobile apps, web products, and CMS-backed portfolio work.",
-      responsibilities: [
-        "Shipped five iPhone apps to the App Store with React Native, Expo, and SwiftUI, including Vape Quit Coach.",
-        "Delivered client sites with Next.js and Sanity for Ch'lita Collins (Fashion Editor-at-Large at i-D) and artist Dayle Palfreyman, plus Shopify performance and layout stability work for Goodness Gracious.",
+        "Rx-Opt: built clinician review workflows keeping row-level workbook provenance visible across a curated 215-medicine ruleset so ambiguous clinical rules surface for review rather than silently guessing.",
+        "MRB-QoL 2.0: built structured patient questionnaires, clinician scoring workflows, and gated researcher exports with strict schema validation and automated end-to-end tests.",
       ],
     },
     {
       title: "Software Research Assistant",
       company: "Auckland University of Technology",
       companyHref: "https://www.aut.ac.nz/",
-      date: "Nov 2025 – Jan 2026",
-      summary:
-        "Mobile research tooling for sleep-session analysis and review.",
+      date: "Nov 2025 - Jan 2026",
+      summary: "Mobile sleep-session research tooling (React Native, Expo).",
       responsibilities: [
-        "Built a React Native and Expo app for session review, questionnaires, and sleep-stage visualization.",
-        "Integrated mobile, backend, and model-inference workflows for research use.",
+        "Built a React Native and Expo app for sleep-session review, structured questionnaires, and sleep-stage visualization connected to research backend workflows.",
       ],
     },
     {
       title: "Data Intelligence UI Developer",
       company: "Spark New Zealand",
       companyHref: "https://www.spark.co.nz/",
-      date: "Nov 2022 – Apr 2023",
-      summary:
-        "Internal analytics dashboard work for Spark's data intelligence team.",
+      date: "Nov 2022 - Apr 2023",
+      summary: "Internal analytics dashboards for Spark's data intelligence team.",
       responsibilities: [
-        "Helped replace Power BI workflows with a React and Next.js dashboard.",
-        "Built interface patterns and design system components for the team.",
+        "Built React and Next.js internal analytics dashboards and shared UI components replacing legacy Power BI reporting workflows.",
       ],
     },
   ],
   selectedWork: [
     {
       name: "Margin",
-      descriptor: "Native macOS app",
+      descriptor: "Native macOS app (Swift, Python)",
       href: "https://dev.maxwellyoung.info/case-study/margin",
-      date: "Signed releases · v1.2",
+      date: "Signed Mac release · v1.2",
       summary:
-        "Built a local-first Mac capture app in Swift and Python with on-device meeting transcription and an MCP server for coding agents.",
+        "Captures notes and meetings without losing audio when processing or sync fails: identity-checked Mac receipts confirm phone-to-Mac transfer, whisper.cpp, Silero VAD, and optional sherpa-onnx transcribe locally with SHA-256 verified models, a triage CLI repairs missing model paths, and a read-only MCP server exposes source evidence.",
+    },
+    {
+      name: t3Code.project,
+      descriptor: "Open-source contributor",
+      href: t3Code.href,
+      date: t3Code.proof[0],
+      summary: t3Code.resumeSummary,
     },
     {
       name: "SkillScan",
-      descriptor: "Open-source developer tool",
-      href: "https://skillscan.ninetynine.digital",
-      date: "Live · npm 0.1.0",
+      descriptor: "Open-source security scanner",
+      href: "https://github.com/maxwellyoung/skillscan",
+      date: "@maxwellyoung/skillscan · v0.2.0",
       summary:
-        "Static security scanner for agent skills, MCP servers, npm packages, and VS Code extensions, shipped as a web app, npm CLI, and GitHub Action with 29 deterministic checks.",
+        "Static security scanner for AI agent skills, MCP servers, npm packages, and VS Code extensions: one deterministic TypeScript engine behind a web app, npm CLI, and GitHub Action with file/line SARIF findings, bounded fetches, and fail-closed partial scans.",
     },
     {
-      name: "Liner",
-      descriptor: "Independent web product",
-      href: "https://liner.ninetynine.digital",
-      date: "Live",
+      name: "Independent iOS apps",
+      descriptor: "ninetynine.digital",
+      href: "https://dev.maxwellyoung.info/apps",
+      date: "Apr 2023 - Present · 5 App Store apps",
       summary:
-        "Designed and built a local-first canvas for sequencing unfinished music, with Playwright end-to-end tests.",
-    },
-    {
-      name: "T3 Code",
-      descriptor: "Open-source contributor",
-      href: "https://github.com/pingdotgg/t3code/pulls?q=is%3Apr+is%3Amerged+author%3Amaxwellyoung",
-      date: "Ongoing",
-      summary:
-        "Merged upstream fixes to T3 Code (40k+ GitHub stars) across agent permissions, provider secret handling, and client and server reliability.",
+        "Designed, engineered, and shipped five iOS apps to the App Store with React Native, Expo, and SwiftUI, including Afterlight and Vape Quit Coach.",
     },
   ],
   education: [
     {
-      degree: "Bachelor of Computer and Information Sciences (Software Development and Data Science)",
+      degree:
+        "Bachelor of Computer and Information Sciences (Software Development and Data Science)",
       institution: "Auckland University of Technology",
       institutionHref: "https://www.aut.ac.nz/",
-      date: "2024 – Nov 2026",
-    },
-    {
-      degree: "Certificate in Web Development (Level 6)",
-      institution: "Dev Academy Aotearoa",
-      institutionHref: "https://devacademy.co.nz/",
-      date: "2022",
+      date: "Completed Nov 2026 · graduation Dec 2026",
     },
   ],
   skills: [
     {
-      category: "Frontend & Mobile",
-      items: [
-        "TypeScript",
-        "React",
-        "React Native",
-        "Next.js",
-        "Expo",
-        "SwiftUI",
-        "Tailwind CSS",
-        "Framer Motion",
-      ],
+      category: "Languages",
+      items: ["TypeScript", "Swift", "Python", "SQL"],
     },
     {
       category: "Backend & Data",
-      items: [
-        "Node.js",
-        "Python",
-        "PostgreSQL",
-        "Convex",
-        "Supabase",
-        "Prisma",
-      ],
+      items: ["Node.js", "PostgreSQL", "Redis", "BullMQ", "Next.js", "Embeddings"],
     },
     {
-      category: "Design",
-      items: ["Figma", "Design Systems", "Interaction Design", "Prototyping"],
+      category: "Clients & Mobile",
+      items: ["React", "React Router", "React Native", "Expo", "SwiftUI"],
     },
     {
-      category: "Systems & Tools",
-      items: [
-        "Three.js / WebGL",
-        "Accessibility (WCAG)",
-        "Performance (Core Web Vitals)",
-        "Claude / OpenAI APIs",
-      ],
+      category: "Testing & Infra",
+      items: ["Docker", "Fly.io", "GitHub Actions", "Playwright", "Vitest", "Jest"],
     },
   ],
   socials: [
     { name: "GitHub", url: "https://github.com/maxwellyoung" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/maxwell-young-a55032125/" },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/in/maxwell-young-a55032125/",
+    },
   ],
 };

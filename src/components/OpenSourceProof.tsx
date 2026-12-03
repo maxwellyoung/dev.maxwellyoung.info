@@ -12,7 +12,7 @@ export function OpenSourceProof() {
     <section
       id="open-source"
       aria-labelledby="open-source-heading"
-      className="space-y-3"
+      className="space-y-3 scroll-mt-6"
     >
       <motion.div
         variants={item.fadeUp}
@@ -31,22 +31,27 @@ export function OpenSourceProof() {
 
       <ul className="divide-y divide-[hsl(var(--border))]/50">
         {openSourceContributions.map((contribution) => (
-          <li key={contribution.repository} className="group">
+          <li key={contribution.repository} className="rounded-md px-2 py-3.5 md:px-3">
             <a
               href={contribution.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative flex items-start gap-3 rounded-md px-2 py-3.5 transition-[background-color,transform] duration-150 ease-out hover:bg-[hsl(var(--muted))]/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 md:px-3"
+              className="group relative flex items-start gap-3 rounded-sm transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               <div className="min-w-0 flex-1">
-                <h3 className="text-base font-medium leading-tight text-foreground sm:text-lg">
+                <h3 className="text-base font-medium leading-tight text-foreground group-hover:underline sm:text-lg">
                   {contribution.project}
                 </h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   {contribution.title}
                 </p>
-                <p className="mt-2 truncate text-xs text-muted-foreground">
-                  {[contribution.proof[0], contribution.stack[0]].join(" · ")}
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {[contribution.proof[0], contribution.date, contribution.proof[2], ...contribution.stack.slice(0, 3)].map((segment, i) => (
+                    <span key={segment}>
+                      {i > 0 && " · "}
+                      <span className="whitespace-nowrap">{segment}</span>
+                    </span>
+                  ))}
                 </p>
               </div>
               <ArrowUpRight
@@ -55,6 +60,25 @@ export function OpenSourceProof() {
               />
               <span className="sr-only">View merged contributions (opens in a new tab)</span>
             </a>
+
+            {contribution.highlightedPrs && contribution.highlightedPrs.length > 0 && (
+              <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                {contribution.highlightedPrs.map((pr) => (
+                  <a
+                    key={pr.number}
+                    href={pr.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+                  >
+                    {pr.label}
+                    <span aria-hidden="true" className="ml-0.5">
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ul>

@@ -4,6 +4,7 @@ type Status = "Completed" | "WIP" | "Planned" | "Active";
 type Role =
   | "Solo"
   | "Lead"
+  | "Mobile Lead & Full-Stack"
   | "Collaborator"
   | "Frontend"
   | "Studio Collaboration"
@@ -117,18 +118,23 @@ const projects: Project[] = [
     lifecycle: "current",
     launchStage: "Live",
     priority: 8.2,
-    description: "A Mac capture tool that turns ideas, bugs and meetings into context agents can read.",
-    longDescription: "Margin joins a native Mac capture panel, a local library and an iPhone writing canvas. Original notes and recordings stay accessible while the Mac transcribes and selected-folder transfer catches up. A read-only MCP server and CLI give agents source-linked context. The Mac app has a public download; iPhone beta availability remains pending.",
+    description: "Native Mac capture app with on-device transcription, SHA-256 verified models, receipt-confirmed transfer, and read-only MCP access.",
+    longDescription: "Margin joins a native Mac capture panel, a local library, and an iPhone writing canvas. Original notes and recordings stay accessible while the Mac transcribes locally with whisper.cpp, Silero VAD, and optional sherpa-onnx speaker separation. A triage CLI repairs missing model paths without touching queued audio and verifies pinned SHA-256 model checksums, while a read-only MCP server and JSON CLI give agents source-linked context. The Mac app has a public signed download; iPhone beta availability remains pending.",
     link: "https://margin.maxwellyoung.info",
     links: { live: "https://margin.maxwellyoung.info" },
-    tags: ["Swift", "SwiftUI", "Python", "Agent tools"],
-    stack: ["Swift", "SwiftUI", "AppKit", "Python", "whisper.cpp", "MCP"],
+    tags: ["Swift", "Python", "whisper.cpp", "MCP"],
+    stack: ["Swift", "Python", "whisper.cpp", "MCP", "SwiftUI", "AppKit"],
     screenshots: ["/projectImages/margin-meeting.png", "/projectImages/margin-insights.png", "/projectImages/margin-predictions.png", "/projectImages/margin-capture.png"],
     thumb: "/projectImages/margin-meeting.png",
     cover: { variant: "image", src: "/projectImages/margin-meeting.png", alt: "Margin library showing a fictional meeting transcript with two notes anchored to moments in the call", fit: "contain" },
     mediaCaption: "The real app running against a separate demo library with fictional notes and a fictional meeting. No personal recordings or notes are shown.",
     caseStudySlug: "margin",
-    impact: ["Capture in one shortcut, with a suggested home only when it is confident", "On-device meeting transcription with notes anchored to the moment", "Insights and a prediction ledger that link back to what was said", "Read-only agent access through MCP and a JSON CLI"],
+    impact: [
+      "On-device meeting transcription (whisper.cpp, Silero VAD, optional sherpa-onnx) with notes anchored to timestamps",
+      "Triage CLI and Settings flow that repair missing model paths and verify SHA-256 digests without touching queued audio",
+      "Sealed phone-to-Mac transfer confirmed by identity-checked Mac receipts",
+      "Read-only agent access through MCP and a JSON CLI",
+    ],
   },
   {
     slug: "autobahn-extensions",
@@ -179,18 +185,18 @@ const projects: Project[] = [
     name: "Silk",
     status: "Active",
     category: "work",
-    role: "Lead",
+    role: "Mobile Lead & Full-Stack",
     featured: true,
     visibility: "public",
     lifecycle: "current",
     launchStage: "Production work",
     priority: 0,
     description:
-      "Mobile lead for Silk's iOS and Android app, from first build through launch, performance work, and ongoing releases.",
+      "Built the React Native app through Google Play launch and iOS TestFlight; ship Redis rate limiting, idempotent chat sends, Postgres tuning, BullMQ workers, and Docker/Fly.io deploys.",
     longDescription:
-      "Silk is a platform for blogging, private archives, and multimedia moodboards, and I'm its mobile lead.",
-    tags: ["React Native", "React", "TypeScript"],
-    stack: ["React Native", "React", "TypeScript", "Expo"],
+      "Silk is a New York visual-media social platform across iOS, Android, web, a Next.js/PostgreSQL API, and background workers. I built the React Native app from first build through Google Play launch and ongoing iOS TestFlight releases, moved API rate limiting to Redis across instances, cut auth and follow lookups to single prepared and joined round trips, shipped idempotent chat sends and query embedding coalescing, hardened BullMQ AI-ingestion budget holds, ran multi-surface memory-leak passes, and made CI run only Postgres DB suites reachable from changed files.",
+    tags: ["TypeScript", "PostgreSQL", "Redis", "React Native"],
+    stack: ["TypeScript", "PostgreSQL", "Redis", "React Native", "BullMQ", "Docker"],
     startDate: "2025-09-01",
     links: {
       live: "https://www.silk.cx",
@@ -207,36 +213,36 @@ const projects: Project[] = [
       objectPosition: "center top",
       tone: "slate",
     },
-    proof: { label: "Mobile delivery", text: "Architecture, media-heavy interactions, performance and accessibility across iOS and Android.", href: "https://play.google.com/store/apps/details?id=cx.silk.mobile" },
+    proof: { label: "Production release", text: "Google Play launch and ongoing iOS TestFlight releases. Private repository; backend and systems changes (Redis rate limiting, idempotent chat sends, Postgres round-trip cuts, BullMQ worker holds, and CI DB reach selection) are covered in technical deep dives.", href: "https://play.google.com/store/apps/details?id=cx.silk.mobile" },
     impact: [
-      "Ship backend features in Silk's TypeScript API: rate limiting, authentication, and feed performance",
-      "Own architecture, performance, and accessibility across iOS and Android",
-      "Validate mobile changes with regression coverage and real-device checks",
+      "Moved API rate limiting to Redis across instances, shipped idempotent chat sends, and coalesced query embedding requests with bounded caches",
+      "Cut Postgres auth and follow lookups to single round trips, hardened BullMQ AI-ingestion holds, and made CI run only DB suites reachable from changed files",
+      "Fixed memory leaks across mobile, React Router web SSR, API, and workers, and maintained Docker/Fly.io multi-service builds",
     ],
   },
   {
     slug: "medicines-safety",
-    name: "Research applications",
+    name: "University of Auckland research software",
     status: "Active",
     category: "research",
-    role: "Designer & Developer",
+    role: "Research Assistant",
     featured: true,
     visibility: "public",
     lifecycle: "current",
     launchStage: "Research software",
     priority: 1,
-    description: "End-to-end design and development of research applications at the University of Auckland.",
-    longDescription: "I design and build research applications at the University of Auckland, from the user experience through to implementation. For Rx-Opt, I build clinician-facing assessment and review workflows that make source evidence and ambiguous rules clear. For MRB-QoL 2.0, I design and develop patient questionnaires and researcher dashboards. The work includes application architecture, frontend and backend implementation, data validation, and testing.",
+    description: "Clinician review workflows keeping row-level workbook provenance visible for Rx-Opt, plus MRB-QoL 2.0.",
+    longDescription: "I build full-stack clinical research applications at the University of Auckland directly with pharmacists and researchers. For Rx-Opt, I built clinician review workflows that keep row-level workbook provenance visible across a curated 215-medicine ruleset so ambiguous clinical rules surface for review rather than silently guessing. For MRB-QoL 2.0, I built structured patient questionnaires, clinician scoring workflows, and gated researcher exports with strict schema validation and automated tests.",
     startDate: "2026-04-01",
     tags: ["TypeScript", "Next.js", "Research Software"],
-    stack: ["TypeScript", "Next.js", "React"],
+    stack: ["TypeScript", "Next.js", "React", "PostgreSQL"],
     screenshots: ["/projectImages/medicines-safety-workflow.svg"],
     thumb: "/projectImages/medicines-safety-workflow.svg",
     cover: { variant: "image", src: "/projectImages/medicines-safety-workflow.svg", alt: "Schematic of Rx-Opt source review and MRB-QoL research workflows; no patient data", fit: "contain" },
-    proof: { label: "Design & development", text: "I take research applications from UX and interface design through implementation and testing, working with researchers to turn their requirements into usable software.", href: "/resume" },
+    proof: { label: "Clinical provenance", text: "Row-level workbook provenance in Rx-Opt and schema-validated clinician workflows and gated exports in MRB-QoL 2.0." },
     impact: [
-      "Develop clinician-facing assessment and source-review workflows for Rx-Opt",
-      "Build patient questionnaires and researcher dashboards for MRB-QoL 2.0",
+      "Rx-Opt: row-level workbook provenance across a curated 215-medicine ruleset so ambiguous rules never silently guess",
+      "MRB-QoL 2.0: structured patient questionnaires, clinician scoring workflows, and gated researcher exports",
     ],
   },
   {
@@ -1031,11 +1037,9 @@ export const independentApps = rankedProjects.filter((project) => appSlugs.has(p
 // The homepage is a short selection. The work and app catalogs use the full lists.
 export const selectedWorkProjects = [
   "silk",
-  "medicines-safety",
-  "liner",
-  "chlita",
   "margin",
   "skillscan",
+  "medicines-safety",
 ]
   .map((slug) => rankedProjects.find((project) => project.slug === slug))
   .filter((project) => project !== undefined);
@@ -1043,7 +1047,9 @@ export const selectedWorkProjects = [
 export const homepageApps = independentApps.filter(
   (project) => project.slug === "afterlight" || project.slug === "holdspace",
 );
-export const supportingProjects = rankedProjects.filter((project) => project.slug === "default-index");
+export const supportingProjects = ["liner", "default-index"]
+  .map((slug) => rankedProjects.find((project) => project.slug === slug))
+  .filter((project) => project !== undefined);
 
 export function getProjectContextLabel(
   project: Pick<Project, "category" | "client" | "collection">
