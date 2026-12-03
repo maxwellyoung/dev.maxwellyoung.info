@@ -45,7 +45,7 @@ export const resumeData: ResumeData = {
   name: "Maxwell Young",
   title: "Software Engineer",
   profile:
-    "Full-stack software engineer focused on reliability, data correctness, and systems performance across mobile, web, APIs, and background workers. Owns production failure modes end to end; 15 merged upstream PRs to T3 Code.",
+    "Full-stack software engineer focused on reliability, data correctness, and performance across mobile, web, APIs, and workers. Shipped Silk to iOS and Android alongside PostgreSQL, security, and CI work; 15 merged T3 Code PRs.",
   contact: {
     email: "maxwell@ninetynine.digital",
     location: "Auckland, NZ",
@@ -63,11 +63,11 @@ export const resumeData: ResumeData = {
       summary:
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
-        "Built Silk's React Native and Expo app from first build through iOS App Store and Google Play launches; own ART baseline profiles, JankStats/NDK diagnostics, and real-device verification.",
-        "Moved API rate limiting from per-process memory to shared Redis across Next.js instances; shipped idempotent chat sends (indexed per sender/room), Better Auth reauth flows, and upload dedup race fixes.",
-        "Cut hot-path PostgreSQL auth lookup from 2 protocol round trips (parse/bind + execute) to 1 by reusing server-side named prepared statements (-58% p75 staging query latency), and follow enrichment from 5 SQL statements to 3 (2 sequential waits to 1).",
-        "Coalesced concurrent query-embedding requests behind bounded caches and added BullMQ AI-ingestion budget-hold liveness guards so crashed workers release orphaned holds cleanly.",
-        "Cut ~70 KB of mobile web boot JS, restored instant back/forward navigation (Chrome bfcache), maintained Docker/Fly.io deploys, and cut CI Postgres DB suite wall time 39% (42.1s to 25.6s) via import-reach selection and 4 parallel template-DB shards.",
+        "Built Silk's React Native/Expo app from first build through iOS App Store and Google Play launches; own ART baseline profiles, JankStats diagnostics, canonical-session crash-free rates, and Play crash/ANR gates.",
+        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure for retries); enforced shared access checks via a CI build gate.",
+        "Moved API rate limiting from per-process memory to shared Redis across Next.js instances; coalesced query embeddings behind bounded caches, closed upload dedup races, and added BullMQ hold liveness guards.",
+        "Cut hot-path PostgreSQL auth lookup from 2 protocol round trips to 1 via named prepared statements (-58% p75 staging query latency, direct session) and follow enrichment from 5 SQL statements to 3 (2 waits to 1).",
+        "Cut local wall time of the 157-file shared PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel template-DB shards, with fail-closed import-reach selection in the merge queue and Docker/Fly.io deploys.",
       ],
     },
     {
@@ -110,7 +110,7 @@ export const resumeData: ResumeData = {
       href: "https://dev.maxwellyoung.info/case-study/margin",
       date: "Signed Mac release · v1.2",
       summary:
-        "Local-first notes and meeting capture that protects original audio on failure: identity-checked Mac receipts confirm phone-to-Mac transfer, whisper.cpp/Silero VAD/sherpa-onnx transcribe locally with SHA-256 verified models, a triage CLI repairs missing paths, and a read-only MCP server exposes source evidence.",
+        "Local-first notes and meeting capture protecting audio on failure: identity-checked Mac receipts confirm phone-to-Mac transfer (iPhone companion in beta), whisper.cpp/Silero VAD/sherpa-onnx transcribe locally with SHA-256 verified models, a triage CLI repairs paths, and a read-only MCP server exposes source evidence.",
     },
     {
       name: t3Code.project,

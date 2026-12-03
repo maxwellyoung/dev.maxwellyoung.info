@@ -4,6 +4,7 @@ import { InteractionStudies } from "@/components/craft/InteractionStudies";
 import { DesignEssays } from "@/components/craft/DesignEssays";
 import { MotionSpec } from "@/components/craft/MotionSpec";
 import { CraftReferences } from "@/components/craft/CraftReferences";
+import { CurrentlyInto } from "@/components/CurrentlyInto";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function CraftPage() {
           <CraftReferences />
           <InteractionStudies />
           <DesignEssays />
+          <CurrentlyInto />
         </div>
 
         <SiteFooter />

@@ -33,13 +33,14 @@ export default function Home() {
               variants={item.fadeUp}
             >
               Auckland-based software engineer shipping across mobile, web,
-              APIs, and background workers. At{" "}
-              <AnimatedLink href="/case-study/silk">Silk</AnimatedLink> I took
-              the React Native client from first build to the App Store and
-              Google Play while cutting PostgreSQL hot-path round trips, moving
-              rate limiting to Redis, hardening BullMQ workers, and speeding up
-              CI database tests. Alongside that, I build clinical provenance
-              software at the University of Auckland, contribute upstream to{" "}
+              APIs, and background workers. Over 15 months at{" "}
+              <AnimatedLink href="/case-study/silk">Silk</AnimatedLink> I built
+              the React Native client through App Store and Google Play
+              launches, closed API security and Stripe webhook lost-write bugs
+              with CI authorization guards, moved rate limiting to Redis, cut
+              PostgreSQL hot-path round trips, and sped up local real-Postgres
+              testing. Alongside that, I build clinical provenance software at
+              the University of Auckland, contribute upstream to{" "}
               <AnimatedLink href="#open-source">T3 Code</AnimatedLink> (15
               merged PRs), and ship local-first tools like{" "}
               <AnimatedLink href="/case-study/margin">Margin</AnimatedLink> and{" "}

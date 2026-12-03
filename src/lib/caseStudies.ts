@@ -14,6 +14,8 @@ export interface CaseStudy {
   /** Label for liveUrl when it isn't a website, e.g. an App Store listing. */
   liveLabel?: string;
   githubUrl?: string;
+  /** Additional direct proof links rendered in the hero bar (e.g. Google Play, npm, benchmark). */
+  secondaryLinks?: { label: string; href: string }[];
   overview: string;
   challenge: string;
   constraints?: string[];
@@ -44,7 +46,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   "silk": {
     slug: "silk",
     title: "Silk",
-    subtitle: "Reliability, PostgreSQL query performance, and multi-surface engineering across iOS, Android, web, and API",
+    subtitle: "Full-tenure reliability, security invariants, PostgreSQL query performance, and mobile launches across iOS, Android, web, and API",
     heroImage: "/projectImages/silk-mobile-profile.png",
     timeline: "Sep 2025 - Present",
     role: "Software Engineer (Mobile, Web & API)",
@@ -52,6 +54,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     tools: [
       "TypeScript",
       "PostgreSQL",
+      "Drizzle ORM",
       "Redis",
       "BullMQ",
       "Next.js",
@@ -63,95 +66,105 @@ export const caseStudies: Record<string, CaseStudy> = {
     ],
     liveUrl: "https://apps.apple.com/app/id6759175278",
     liveLabel: "iOS App Store",
+    secondaryLinks: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=cx.silk.mobile",
+      },
+      {
+        label: "silk.cx",
+        href: "https://www.silk.cx",
+      },
+    ],
     overview:
-      "Silk is a visual-media social platform shipping across iOS, Android, a React Router web client, a Next.js/PostgreSQL API, and background workers. I built the React Native app from first build through iOS App Store and Google Play launches, and own production reliability, PostgreSQL query performance, distributed rate limiting, worker liveness, web boot performance, and CI database test speed across the shared monorepo. These notes document the engineering decisions and tradeoffs behind publicly verifiable surfaces and measurements, keeping internal code and customer data private.",
+      "Silk is a visual-media social platform shipping across iOS, Android, a React Router web client, a Next.js/PostgreSQL API, and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed API security and Stripe webhook lost-write bugs with structural CI authorization guards, built first-party mobile crash-free telemetry and Play Console release gates, moved rate limiting to Redis, optimized hot PostgreSQL paths, and sped up real-Postgres database testing. These notes document the architectural decisions and tradeoffs behind shipped work while keeping internal code and customer data private.",
     challenge:
-      "Shipping one product across native iOS, Android, mobile web, multi-instance API routes, and async workers means failures rarely stay inside one layer. An in-memory limit breaks when instances scale horizontally; an extra database round trip multiplies across every authenticated request; a retried mobile request duplicates state unless the API is idempotent; and a slow database test suite tempts engineers into mocking the very boundary where bugs hide.",
+      "Shipping one product across native iOS, Android, web, multi-instance API routes, billing webhooks, and async workers means failures cross layer boundaries. Divergent write paths drop authorization checks; claiming a webhook event before running its handler turns a transient error into a permanent lost payment update; extra database round trips multiply on every authenticated read; and slow database tests tempt teams into mocking the very layer where regressions hide.",
     constraints: [
-      "Preserve one source of truth across iOS, Android, web, API, and workers without diverging contracts.",
-      "Verify database and query changes against a real PostgreSQL instance rather than mocks.",
-      "Keep mobile regressions bounded on real hardware, especially Android frame timing and memory.",
-      "Leave no partial or orphaned state when network requests retry or background workers restart.",
+      "Enforce authorization and write-path invariants structurally in CI rather than relying on code-review memory.",
+      "Verify database queries and webhook/worker recovery against a real PostgreSQL instance with migrations applied.",
+      "Measure mobile startup, scrolling, and crash-free rates against real hardware and canonical server sessions.",
+      "Label every benchmark with its exact environment (staging vs local) and avoid claiming unmeasured production deltas.",
     ],
     decisionLog: [
       {
         problem:
-          "Per-process in-memory API rate limits reset on every deploy and drift across horizontal Next.js instances, leaving bursts unevenly throttled.",
+          "Multiple write endpoints performed media connections independently, creating IDOR/authorization drift and allowing unaccepted collaborator rows to pass; meanwhile, claiming Stripe webhook events before handler execution caused transient failures to permanently drop Stripe retries as duplicates, and forged multipart headers bypassed per-IP rate limits.",
         decision:
-          "Moved rate-limiting state into shared Redis counters across instances with explicit fail-safe behavior when the store is unreachable.",
+          "Consolidated connection write and media-access checks into one shared module backed by a CI build gate that fails if any write path skips authorization or accepts unaccepted invites; added claim release on Stripe webhook failure so retries reprocess cleanly; and applied per-IP rate-limit ceilings to multipart requests.",
         tradeoff:
-          "Adds a Redis network round trip on rate-limited endpoints and requires bounded timeouts so store hiccups degrade cleanly instead of blocking traffic.",
-        impact: "Consistent cross-instance enforcement across deploys and horizontal scaling.",
+          "Adding a new mutation path requires updating the allowlisted module list and passing the static CI guard, adding friction to quick one-off endpoints in exchange for blocking an entire class of authz regression.",
+        impact: "Closed live IDOR, multipart rate-limit bypass, and Stripe webhook lost-write failure modes, with CI preventing silent authorization drift.",
       },
       {
         problem:
-          "Hot-path authenticated reads paid two PostgreSQL protocol round trips per lookup (separate parse/bind and execute) and issued five SQL statements across two sequential waits to enrich follow state.",
+          "Per-process in-memory API rate limits reset on deploy and drifted across Next.js instances, concurrent identical search requests duplicated embedding calls, upload deduplication had write races, and crashed BullMQ workers could strand AI-ingestion budget holds.",
         decision:
-          "Switched the hot auth lookup to server-side named prepared statements so repeated executions reuse the cached plan in 1 round trip, and collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait with byte-for-byte response parity checks.",
+          "Moved rate limiting into shared Redis counters across instances with bounded timeouts, coalesced concurrent query-embedding requests behind bounded caches, closed upload dedup races at the boundary, and added liveness guards so active BullMQ holds stay alive while missing/failed jobs expire cleanly.",
         tradeoff:
-          "Named prepared statements require attention to connection-pool lifecycle (session vs transaction pooling), and denser joins need explicit index and plan verification.",
-        impact: "Cut hot-path auth lookup round trips 2 -> 1 (-58% p75 query latency measured on staging) and follow enrichment from 5 SQL statements to 3.",
+          "Shared Redis checks add a network hop and require explicit fail-safe timeouts; bounded caches and liveness probes add expiry invariants that must be exercised in database tests.",
+        impact: "Consistent cross-instance rate limiting, bounded fallback memory, and recoverable AI-ingestion budget accounting across worker failures.",
       },
       {
         problem:
-          "Mobile clients retry on flaky connections (risking duplicate chat messages or upload races), concurrent identical search requests duplicate embedding calls, and crashed background workers can strand AI-ingestion budget holds.",
+          "Hot-path authenticated reads paid two PostgreSQL protocol round trips per lookup (unnamed parse/describe then bind/execute) and issued five SQL statements across two sequential waits to enrich follow state.",
         decision:
-          "Indexed chat sends with per-sender/room idempotency keys, closed upload deduplication races at the write boundary, coalesced in-flight query-embedding requests behind bounded caches, and added liveness guards so orphaned BullMQ budget holds expire and release cleanly.",
+          "Switched the hot auth lookup to a module-scoped server-side named prepared statement (Drizzle + postgres.js reusing the cached per-connection plan in 1 round trip) and collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait.",
         tradeoff:
-          "Idempotency keys, bounded caches, and lease timeouts introduce explicit expiry windows that must be tested against real Postgres transactions.",
-        impact: "Eliminated duplicate retry writes, prevented unbounded cache growth, and kept ingestion budget accounting recoverable across worker crashes.",
+          "Named prepared statements depend on session-level connection stability (production and staging use Neon's direct endpoint, not transaction-mode PgBouncer; moving to a pooler later requires prepared-statement pooler support) and need reconnect + schema-revalidation tests.",
+        impact: "Cut hot-path auth lookup 2 -> 1 protocol round trips (-58% p75 query latency measured on staging: direct Neon session, postgres.js + Drizzle, 24 warmed alternated samples per arm; production latency not yet benchmarked) and follow enrichment 5 -> 3 SQL statements (18 baseline/candidate responses matched byte-for-byte).",
       },
       {
         problem:
-          "Mobile web shipped ~70 KB of avoidable boot JavaScript, per-page cookie rewrites broke Chrome's back/forward cache (bfcache), and the shared Postgres database test suite took 42.1s locally.",
+          "The 157-file shared PostgreSQL test suite took 42.1s locally in a single serial group, slowing iteration, while mobile crash-free rates lacked a canonical denominator across builds.",
         decision:
-          "Trimmed ~70 KB from the mobile web boot bundle, removed redundant cookie rewrites so back/forward navigation returns instantly from bfcache, and accelerated the DB suite via import-reach test selection and 4 parallel template-DB shards.",
+          "Split the shared DB test group round-robin across 4 parallel template-DB shards, cut hub type-only schema dependencies (35 -> 19) with a fail-closed hub-edge CI lint guard, wired import-reach test selection in the merge queue (running the full DB suite post-merge on main), and computed first-party mobile crash-free rates from canonical product sessions alongside Google Play crash/ANR release gates.",
         tradeoff:
-          "Import-reach test selection must fail closed to the full suite whenever shared schema or primitives change, and parallel shards require strict database isolation.",
-        impact: "Restored instant Chrome bfcache navigation, cut ~70 KB of mobile web boot JS, and reduced local Postgres DB test wall time 39% (42.1s to 25.6s).",
+          "Import-reach selection must fail closed to the full suite when shared schema or scripts change, and template-DB shards require strict per-group database isolation.",
+        impact: "Cut local Postgres wall time for the 157-file shared DB suite 39% (42.1s to 25.6s, 0 failures) and grounded mobile release verdicts in first-party session receipts and Play Console vitals.",
       },
     ],
     approach: [
       {
-        title: "Build mobile on real hardware budgets",
+        title: "Ship iOS and Android on real-hardware gates",
         description:
-          "Took Silk's React Native and Expo client from initial build through iOS App Store and Google Play launches, pairing ART baseline profiles, JankStats/NDK diagnostics, and physical Android/iOS verification so scrolling and startup hold up outside simulators.",
+          "Built Silk's React Native and Expo app from first build through live iOS App Store and Google Play launches, pairing ART baseline profiles, JankStats/NDK diagnostics, first-party canonical-session crash-free rates, and Play Console crash/ANR release gates.",
         image: "/projectImages/silk-mobile-profile.png",
       },
       {
-        title: "Eliminate round trips before adding caches",
+        title: "Turn security and billing bugs into structural guards",
         description:
-          "Profiled hot PostgreSQL paths directly against staging to cut protocol round trips (2 -> 1 via named prepared statements) and sequential SQL waits (5 statements / 2 waits -> 3 / 1) before reaching for extra caching layers.",
+          "After fixing media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug, moved authorization into one shared check guarded by CI so new routes cannot silently skip access control.",
       },
       {
-        title: "Make retries and worker restarts boring",
+        title: "Eliminate database round trips with verified parity",
         description:
-          "Designed chat sends, upload deduplication, query-embedding coalescing, and BullMQ budget-hold liveness guards so duplicate mobile retries and mid-job worker exits converge to a single consistent state.",
+          "Cut hot-path auth lookups from 2 Postgres protocol round trips to 1 via named prepared statements (tested across reconnects and schema changes against real Postgres) and collapsed follow enrichment from 5 SQL statements to 3 with byte-for-byte response checks.",
       },
       {
-        title: "Keep real-database tests fast enough to run every time",
+        title: "Keep real-database verification fast",
         description:
-          "Kept query tests pinned to real PostgreSQL migrations while cutting wall time 39% (42.1s to 25.6s) through import-reach selection and 4 parallel template-DB shards, removing the incentive to skip or mock DB coverage.",
+          "Refused to mock Postgres on query refactors; instead cut local wall time for the 157-file shared DB suite 39% (42.1s to 25.6s) with 4 parallel template-DB shards plus fail-closed import-reach selection in the merge queue.",
       },
     ],
     outcome:
-      "Silk's mobile app is live on both the iOS App Store (cx.silk.native) and Google Play (cx.silk.mobile), alongside continuous full-stack delivery across the React Router web client, Next.js/PostgreSQL API, Redis/BullMQ workers, and Docker/Fly.io deploys. The staging benchmark (-58% p75 auth query latency) and local Postgres DB suite reduction (42.1s -> 25.6s) are directly measured; internal repository code and customer metrics remain private.",
+      "Silk's mobile app is live on both the iOS App Store (cx.silk.native) and Google Play (cx.silk.mobile), backed by 15 months of full-stack delivery across mobile, web, Next.js/PostgreSQL API, Redis/BullMQ workers, Docker/Fly.io deploys, and CI verification. The auth latency reduction (-58% p75) was measured on staging (direct Postgres session, 24 warmed alternated samples per arm; production not yet benchmarked), and the 39% DB test speedup (42.1s -> 25.6s) was measured on local runs of the 157-file shared Postgres suite.",
     proofPoints: [
       { label: "Live apps", value: "iOS App Store & Google Play" },
       { label: "Auth query path", value: "2 -> 1 round trips (-58% p75 staging)" },
       { label: "Follow enrichment", value: "5 -> 3 SQL statements (2 -> 1 waits)" },
-      { label: "CI Postgres suite", value: "42.1s -> 25.6s (-39% wall time)" },
+      { label: "Local Postgres suite", value: "42.1s -> 25.6s (-39% across 157 files)" },
     ],
     avoidedPatterns: [
-      "Trusting per-process memory for rate limiting across horizontally scaled API instances.",
+      "Relying on code review instead of CI guards to keep authorization checks on every write path.",
+      "Claiming webhook idempotency keys before handler success without releasing on transient failure.",
       "Mocking PostgreSQL drivers on query refactors instead of running real migrations.",
-      "Adding cache layers before removing redundant protocol round trips and sequential SQL waits.",
-      "Shipping mobile performance changes verified only in simulators.",
+      "Reporting staging or local benchmarks as production measurements.",
     ],
     learnings: [
-      "Removing a network or database round trip is usually simpler and safer to maintain than layering a cache over a chatty path.",
-      "Idempotency and worker liveness have to be built into the write path from day one; retrying a flaky mobile request is normal traffic, not an edge case.",
-      "Fast real-database tests change team behavior: cutting 42.1s to 25.6s keeps engineers running real Postgres checks locally instead of waiting on CI.",
+      "Structural CI guards beat prose reminders: encoding authorization and schema-hub invariants in CI stops whole classes of repeat regressions.",
+      "Removing a protocol round trip or sequential SQL wait is simpler and safer to maintain than layering a cache over a chatty path.",
+      "Fast local real-Postgres suites (42.1s -> 25.6s) keep engineers running real database tests before pushing rather than waiting on CI.",
     ],
   },
   "second-brain": {
@@ -622,6 +635,16 @@ export const caseStudies: Record<string, CaseStudy> = {
     tools: ["Next.js", "TypeScript", "Node.js", "Static Analysis", "Vercel"],
     liveUrl: "https://skillscan.ninetynine.digital",
     githubUrl: "https://github.com/maxwellyoung/skillscan",
+    secondaryLinks: [
+      {
+        label: "npm (@maxwellyoung/skillscan)",
+        href: "https://www.npmjs.com/package/@maxwellyoung/skillscan",
+      },
+      {
+        label: "Reproducible benchmark",
+        href: "https://skillscan.ninetynine.digital/benchmark",
+      },
+    ],
     overview: "SkillScan answers the question every agent tool should raise before you install it: what can this actually do on my machine? It's a static scanner I designed and built for agent skills, MCP servers, npm packages, VS Code extensions, repositories and pasted code. One TypeScript engine powers a public web app, a published npm CLI and a GitHub Action, and every finding comes with a severity, its location in the source, a snippet and a fix. JSON and SARIF exports let the same evidence travel into CI and code review.",
     challenge: "Agent tools sit across unusually powerful trust boundaries. A genuinely useful skill might ask for shell, filesystem, network and credential access, which is exactly what a malicious package wants too. Keyword matching drowns you in noise, and a reassuring score claims more certainty than static analysis can earn. It had to surface the dangerous combinations fast, without turning a first-pass scan into a safety badge.",
     constraints: [
