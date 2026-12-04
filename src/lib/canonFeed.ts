@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-04",
-  "sourceSyncedAt": "2026-12-04T16:40:53.439Z",
+  "sourceSyncedAt": "2026-12-04T17:12:58.300Z",
   "totalWorks": 6055,
   "regionCount": 22,
   "regions": [
-    "Modern Hip-Hop & R&B",
-    "90s Alternative & R&B",
-    "Contemporary Rap & Pop",
-    "Emotional Pop & Rock"
+    "Genre-Blending Pop",
+    "Experimental Hip-Hop",
+    "Classic Film Noir",
+    "Artful Horror"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-04T16:40:55.364Z",
-      "importAttemptAt": "2026-12-04T16:40:55.364Z",
+      "syncedAt": "2026-12-04T17:13:00.216Z",
+      "importAttemptAt": "2026-12-04T17:13:00.216Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-04T16:28:53.000Z",
-      "syncedAt": "2026-12-04T16:40:54.180Z",
-      "importAttemptAt": "2026-12-04T16:40:54.180Z",
+      "activityAt": "2026-12-04T16:58:53.000Z",
+      "syncedAt": "2026-12-04T17:12:59.475Z",
+      "importAttemptAt": "2026-12-04T17:12:59.475Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-04T16:40:53.439Z",
-      "importAttemptAt": "2026-12-04T16:40:53.439Z",
+      "syncedAt": "2026-12-04T17:12:58.300Z",
+      "importAttemptAt": "2026-12-04T17:12:58.300Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "USHER",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-04T16:40:53.910Z",
-      "syncedAt": "2026-12-04T16:40:53.937Z",
-      "importAttemptAt": "2026-12-04T16:40:53.937Z",
+      "activityAt": "2026-12-04T17:12:59.264Z",
+      "syncedAt": "2026-12-04T17:12:59.285Z",
+      "importAttemptAt": "2026-12-04T17:12:59.285Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=My%20Way%20(25th%20Anniversary%20Edition)%20USHER%201997",
       "art": {
