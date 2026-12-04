@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-03",
-  "sourceSyncedAt": "2026-12-03T23:33:24.199Z",
+  "generatedAt": "2026-12-04",
+  "sourceSyncedAt": "2026-12-04T00:04:23.620Z",
   "totalWorks": 6048,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-03T23:33:26.399Z",
-      "importAttemptAt": "2026-12-03T23:33:26.399Z",
+      "syncedAt": "2026-12-04T00:04:25.623Z",
+      "importAttemptAt": "2026-12-04T00:04:25.623Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-03T23:28:42.000Z",
-      "syncedAt": "2026-12-03T23:33:25.278Z",
-      "importAttemptAt": "2026-12-03T23:33:25.278Z",
+      "activityAt": "2026-12-03T23:58:42.000Z",
+      "syncedAt": "2026-12-04T00:04:24.957Z",
+      "importAttemptAt": "2026-12-04T00:04:24.957Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-03T23:33:24.199Z",
-      "importAttemptAt": "2026-12-03T23:33:24.199Z",
+      "syncedAt": "2026-12-04T00:04:23.620Z",
+      "importAttemptAt": "2026-12-04T00:04:23.620Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:harold-budd-brian-eno--the-pearl",
+      "id": "applemusic:lindsey-buckingham--law-and-order",
       "verb": "in rotation",
       "medium": "music",
-      "title": "The Pearl",
-      "creator": "Harold Budd & Brian Eno",
+      "title": "Law and Order",
+      "creator": "Lindsey Buckingham",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-03T23:33:24.937Z",
-      "syncedAt": "2026-12-03T23:33:24.964Z",
-      "importAttemptAt": "2026-12-03T23:33:24.964Z",
+      "activityAt": "2026-12-04T00:04:25.272Z",
+      "syncedAt": "2026-12-04T00:04:25.295Z",
+      "importAttemptAt": "2026-12-04T00:04:25.295Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=The%20Pearl%20Harold%20Budd%20%26%20Brian%20Eno%201984",
+      "href": "https://music.apple.com/nz/search?term=Law%20and%20Order%20Lindsey%20Buckingham%201981",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
