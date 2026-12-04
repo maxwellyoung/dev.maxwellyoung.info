@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-04",
-  "sourceSyncedAt": "2026-12-04T01:06:27.788Z",
+  "sourceSyncedAt": "2026-12-04T01:37:44.964Z",
   "totalWorks": 6049,
   "regionCount": 22,
   "regions": [
-    "Diverse Contemporary",
-    "Innovative Hip-Hop Releases",
-    "Eclectic Indie Rock",
-    "Introspective Dramas"
+    "Modern Hip-Hop & R&B",
+    "Diverse Hip-Hop & Pop",
+    "Contemporary Dramas & Thrillers",
+    "Emotive Rock & Pop"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-04T01:06:29.807Z",
-      "importAttemptAt": "2026-12-04T01:06:29.807Z",
+      "syncedAt": "2026-12-04T01:37:46.991Z",
+      "importAttemptAt": "2026-12-04T01:37:46.991Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-04T00:58:43.000Z",
-      "syncedAt": "2026-12-04T01:06:28.938Z",
-      "importAttemptAt": "2026-12-04T01:06:28.938Z",
+      "activityAt": "2026-12-04T01:28:43.000Z",
+      "syncedAt": "2026-12-04T01:37:45.957Z",
+      "importAttemptAt": "2026-12-04T01:37:45.957Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-04T01:06:27.788Z",
-      "importAttemptAt": "2026-12-04T01:06:27.788Z",
+      "syncedAt": "2026-12-04T01:37:44.964Z",
+      "importAttemptAt": "2026-12-04T01:37:44.964Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Lindsey Buckingham",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-04T01:06:28.195Z",
-      "syncedAt": "2026-12-04T01:06:28.222Z",
-      "importAttemptAt": "2026-12-04T01:06:28.222Z",
+      "activityAt": "2026-12-04T01:37:46.099Z",
+      "syncedAt": "2026-12-04T01:37:46.116Z",
+      "importAttemptAt": "2026-12-04T01:37:46.116Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Law%20and%20Order%20Lindsey%20Buckingham%201981",
       "art": {
