@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-04",
-  "sourceSyncedAt": "2026-12-04T14:35:02.925Z",
+  "sourceSyncedAt": "2026-12-04T15:06:08.154Z",
   "totalWorks": 6055,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-04T14:35:04.883Z",
-      "importAttemptAt": "2026-12-04T14:35:04.883Z",
+      "syncedAt": "2026-12-04T15:06:10.196Z",
+      "importAttemptAt": "2026-12-04T15:06:10.196Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-04T14:28:51.000Z",
-      "syncedAt": "2026-12-04T14:35:04.205Z",
-      "importAttemptAt": "2026-12-04T14:35:04.205Z",
+      "activityAt": "2026-12-04T14:58:52.000Z",
+      "syncedAt": "2026-12-04T15:06:09.111Z",
+      "importAttemptAt": "2026-12-04T15:06:09.111Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-04T14:35:02.925Z",
-      "importAttemptAt": "2026-12-04T14:35:02.925Z",
+      "syncedAt": "2026-12-04T15:06:08.154Z",
+      "importAttemptAt": "2026-12-04T15:06:08.154Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "USHER",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-04T14:35:04.095Z",
-      "syncedAt": "2026-12-04T14:35:04.151Z",
-      "importAttemptAt": "2026-12-04T14:35:04.151Z",
+      "activityAt": "2026-12-04T15:06:08.896Z",
+      "syncedAt": "2026-12-04T15:06:08.925Z",
+      "importAttemptAt": "2026-12-04T15:06:08.925Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=My%20Way%20(25th%20Anniversary%20Edition)%20USHER%201997",
       "art": {
