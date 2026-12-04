@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-04",
-  "sourceSyncedAt": "2026-12-04T02:39:48.705Z",
+  "sourceSyncedAt": "2026-12-04T03:11:10.255Z",
   "totalWorks": 6051,
   "regionCount": 22,
   "regions": [
-    "Modern Hip-Hop & R&B",
-    "Diverse Hip-Hop & Pop",
-    "Contemporary Dramas & Thrillers",
-    "Emotive Rock & Pop"
+    "Genre-Blending Pop",
+    "Romantic Dramedies",
+    "Contemporary Hip-Hop",
+    "Introspective Narratives"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-04T02:39:50.694Z",
-      "importAttemptAt": "2026-12-04T02:39:50.694Z",
+      "syncedAt": "2026-12-04T03:11:12.393Z",
+      "importAttemptAt": "2026-12-04T03:11:12.393Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-04T02:28:43.000Z",
-      "syncedAt": "2026-12-04T02:39:49.901Z",
-      "importAttemptAt": "2026-12-04T02:39:49.901Z",
+      "activityAt": "2026-12-04T02:58:44.000Z",
+      "syncedAt": "2026-12-04T03:11:11.085Z",
+      "importAttemptAt": "2026-12-04T03:11:11.085Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-04T02:39:48.705Z",
-      "importAttemptAt": "2026-12-04T02:39:48.705Z",
+      "syncedAt": "2026-12-04T03:11:10.255Z",
+      "importAttemptAt": "2026-12-04T03:11:10.255Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "R.E.M.",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-04T02:39:49.630Z",
-      "syncedAt": "2026-12-04T02:39:49.654Z",
-      "importAttemptAt": "2026-12-04T02:39:49.654Z",
+      "activityAt": "2026-12-04T03:11:11.287Z",
+      "syncedAt": "2026-12-04T03:11:11.318Z",
+      "importAttemptAt": "2026-12-04T03:11:11.318Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Murmur%20R.E.M.%201983",
       "art": {
