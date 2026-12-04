@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-04",
-  "sourceSyncedAt": "2026-12-04T04:44:29.180Z",
+  "sourceSyncedAt": "2026-12-04T05:15:31.632Z",
   "totalWorks": 6051,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-04T04:44:31.183Z",
-      "importAttemptAt": "2026-12-04T04:44:31.183Z",
+      "syncedAt": "2026-12-04T05:15:33.719Z",
+      "importAttemptAt": "2026-12-04T05:15:33.719Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-04T04:28:44.000Z",
-      "syncedAt": "2026-12-04T04:44:30.370Z",
-      "importAttemptAt": "2026-12-04T04:44:30.370Z",
+      "activityAt": "2026-12-04T04:58:44.000Z",
+      "syncedAt": "2026-12-04T05:15:33.259Z",
+      "importAttemptAt": "2026-12-04T05:15:33.259Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-04T04:44:29.180Z",
-      "importAttemptAt": "2026-12-04T04:44:29.180Z",
+      "syncedAt": "2026-12-04T05:15:31.632Z",
+      "importAttemptAt": "2026-12-04T05:15:31.632Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "R.E.M.",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-04T04:44:30.370Z",
-      "syncedAt": "2026-12-04T04:44:30.377Z",
-      "importAttemptAt": "2026-12-04T04:44:30.377Z",
+      "activityAt": "2026-12-04T05:15:32.353Z",
+      "syncedAt": "2026-12-04T05:15:32.374Z",
+      "importAttemptAt": "2026-12-04T05:15:32.374Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Murmur%20R.E.M.%201983",
       "art": {
