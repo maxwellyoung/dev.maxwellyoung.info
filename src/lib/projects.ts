@@ -478,7 +478,7 @@ const projects: Project[] = [
     impact: [
       "Every chart links back to the source and renders that produced it",
       "Fixed briefs and blind review replace screenshot arguments",
-      "Calibration corpus is labelled synthetic — no model claims until real runs land",
+      "Calibration corpus is labelled synthetic: no model claims until real runs land",
     ],
     caseStudySlug: "default-index",
   },
@@ -756,7 +756,7 @@ const projects: Project[] = [
     impact: [
       "Live on the App Store",
       "Swipe-first card feed with review progress",
-      "Interaction design built on a strict motion grammar — springs, not decorations",
+      "Interaction design built on a strict motion grammar: springs, not decorations",
     ],
   },
   {
@@ -771,7 +771,7 @@ const projects: Project[] = [
     launchStage: "In development",
     priority: 8,
     description:
-      "Native macOS app for shooting performance video locked to the track — count in, perform, and export footage already in sync.",
+      "Native macOS app for shooting performance video locked to the track: count in, perform, and export footage already in sync.",
     longDescription:
       "Playback is a native macOS app for lipsync, dance, and music-video takes. Instead of pressing play and record together, camera and music are both scheduled on the system host clock, so every take carries its exact offset in track time. Exports mux the original audio back in aligned to the frame, and any set of takes is already a synced multicam session for the built-in cut editor. It supports iPhone capture via Continuity Camera, loop-and-reps mode, half-speed performance with pitch-preserved retiming, tap-along latency calibration for Bluetooth headphones, and lyrics where pasted text stays the source of truth while on-device speech recognition only supplies timing.",
     tags: ["Swift", "SwiftUI", "AVFoundation", "macOS", "Video"],
@@ -784,11 +784,11 @@ const projects: Project[] = [
       alt: "Playback recording view with a track loaded, detected tempo, and synced waveform",
       objectPosition: "center",
       kicker: "Native macOS app",
-      summary: "Synced performance video — every take locked to track time",
+      summary: "Synced performance video, every take locked to track time",
       tone: "amber",
     },
     impact: [
-      "Camera and music scheduled on the system host clock — no 'press play and record together' drift",
+      "Camera and music scheduled on the system host clock, avoiding 'press play and record together' drift",
       "Every take stores its offset in track time, so the multi-take editor is a cut list, not a sync problem",
       "On-device speech recognition supplies lyric timing while pasted text stays the source of truth",
       "Per-headphone latency calibration with exporter-level compensation",
@@ -853,12 +853,12 @@ const projects: Project[] = [
     launchStage: "Client shipped",
     priority: 2,
     description:
-      "Portfolio for Ch'lita Collins — Fashion Editor-at-Large at i-D — built around fast image browsing and quiet editorial motion.",
+      "Portfolio for Ch'lita Collins (Fashion Editor-at-Large at i-D), built around fast image browsing and quiet editorial motion.",
     longDescription:
       "Built for Ch'lita Collins, Fashion Editor-at-Large at i-D and stylist to Rosalía and The Dare. An image-led portfolio that keeps the work in front: Sanity for authoring, responsive image handling, and restrained motion so new editorial work ships without touching code.",
     tags: ["Next.js", "Sanity CMS", "Fashion", "Art Direction", "i-D"],
     stack: ["Next.js", "TypeScript", "Sanity", "Framer Motion", "Vercel"],
-    client: "Ch'lita — Fashion Editor-at-Large, i-D",
+    client: "Ch'lita, Fashion Editor-at-Large, i-D",
     caseStudySlug: "chlita",
     links: {
       live: "https://chlita.com",

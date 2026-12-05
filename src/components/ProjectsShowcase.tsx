@@ -62,74 +62,84 @@ function ProjectRow({
   ]
     .filter((value): value is string => Boolean(value));
 
+  const hasFlagshipActions =
+    isFlagship &&
+    Boolean(
+      p.caseStudySlug ||
+        p.codeLink ||
+        p.links?.ios ||
+        p.links?.android ||
+        (p.proof?.href && p.proof.href.startsWith("http")),
+    );
+
   return (
     <motion.li
       ref={rowRef}
       variants={item.slide}
-      className="w-full max-w-full group"
+      className="w-full max-w-full group/row"
     >
       <button
         onClick={() => onToggleExpand(isExpanded ? null : p.name)}
         aria-expanded={isExpanded}
         className={`
-          relative w-full max-w-full overflow-hidden rounded-md text-left px-2 md:px-3 ${isFlagship ? "py-3.5" : "py-2.5"}
+          relative w-full max-w-full rounded-md text-left px-2 md:px-3 ${isFlagship ? "py-3.5" : "py-2.5"}
           transition-[background-color,transform] duration-150 ease-out
           hover:bg-[hsl(var(--muted))]/40 active:scale-[0.99]
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent
         `}
       >
         {isFlagship ? (
-          <div className="flex items-center gap-3 sm:gap-4 w-full overflow-hidden">
-            <div className="relative h-[5.5rem] w-28 sm:h-28 sm:w-44 flex-shrink-0 overflow-hidden rounded-md ring-1 ring-inset ring-[hsl(var(--border))] bg-muted">
+          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
+            <div className={`relative aspect-[16/9] w-full flex-shrink-0 overflow-hidden rounded-md bg-muted ring-1 ring-inset ring-[hsl(var(--border))] dark:ring-white/15 sm:aspect-auto sm:h-28 sm:w-44 ${isExpanded ? "max-sm:hidden" : ""}`}>
               <ProjectMedia
                 project={p}
                 variant="row"
-                sizes="(max-width: 640px) 112px, 176px"
+                sizes="(max-width: 640px) 100vw, 176px"
               />
             </div>
 
-            <div className="min-w-0 flex-1 overflow-hidden">
-              <ProjectHoverPreview project={p}>
-                <div className="cursor-pointer">
-                  <h3 className="break-words text-base sm:text-lg font-medium leading-tight text-foreground">
-                    {p.name}
-                  </h3>
-                </div>
-              </ProjectHoverPreview>
-              <p className="mt-1 break-words text-sm leading-relaxed text-muted-foreground">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-3">
+                <ProjectHoverPreview project={p}>
+                  <div className="cursor-pointer">
+                    <h3 className="break-words text-base font-medium leading-tight text-foreground sm:text-lg">
+                      {p.name}
+                    </h3>
+                  </div>
+                </ProjectHoverPreview>
+                <motion.div
+                  animate={{ rotate: isExpanded ? 180 : 0 }}
+                  transition={shouldReduceMotion ? { duration: 0 } : spring.snappy}
+                  className="mt-0.5 flex-shrink-0 text-muted-foreground/70 transition-colors group-hover/row:text-muted-foreground dark:text-muted-foreground/50"
+                >
+                  <ChevronDown className="h-4 w-4" />
+                </motion.div>
+              </div>
+              <p className="mt-1.5 break-words text-sm leading-relaxed text-muted-foreground">
                 {p.description}
               </p>
               {meta.length > 0 && (
-                <p className="mt-2 text-xs text-muted-foreground">
-                  {/* Each segment stays whole, so a phone wraps between "Production work" and "React Native", not inside them. */}
+                <p className="mt-2 break-words text-xs leading-relaxed text-muted-foreground">
                   {meta.map((segment, i) => (
                     <React.Fragment key={segment}>
                       {i > 0 && " · "}
-                      <span className="whitespace-nowrap">{segment}</span>
+                      <span className="sm:whitespace-nowrap">{segment}</span>
                     </React.Fragment>
                   ))}
                 </p>
               )}
             </div>
-
-            <motion.div
-              animate={{ rotate: isExpanded ? 180 : 0 }}
-              transition={shouldReduceMotion ? { duration: 0 } : spring.snappy}
-              className="flex-shrink-0 text-muted-foreground/70 dark:text-muted-foreground/50 group-hover:text-muted-foreground transition-colors"
-            >
-              <ChevronDown className="h-4 w-4" />
-            </motion.div>
           </div>
         ) : (
-          <div className="flex items-center gap-3 w-full overflow-hidden">
+          <div className="flex items-center gap-3 w-full">
             <div
               aria-hidden="true"
-              className="relative h-11 w-14 flex-shrink-0 overflow-hidden rounded-md bg-muted ring-1 ring-inset ring-[hsl(var(--border))]"
+              className="relative h-11 w-14 flex-shrink-0 overflow-hidden rounded-md bg-muted ring-1 ring-inset ring-[hsl(var(--border))] dark:ring-white/15"
             >
               <ProjectMedia project={p} variant="row" sizes="56px" />
             </div>
 
-            <div className="min-w-0 flex-1 overflow-hidden">
+            <div className="min-w-0 flex-1">
               <ProjectHoverPreview project={p}>
                 <div className="flex min-w-0 cursor-pointer items-baseline gap-3">
                   <h3 className="flex-shrink-0 text-sm font-medium leading-tight text-foreground">
@@ -149,7 +159,7 @@ function ProjectRow({
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={shouldReduceMotion ? { duration: 0 } : spring.snappy}
-              className="flex-shrink-0 text-muted-foreground/70 dark:text-muted-foreground/50 group-hover:text-muted-foreground transition-colors"
+              className="flex-shrink-0 text-muted-foreground/70 transition-colors group-hover/row:text-muted-foreground dark:text-muted-foreground/50"
             >
               <ChevronDown className="h-4 w-4" />
             </motion.div>
@@ -157,12 +167,12 @@ function ProjectRow({
         )}
       </button>
 
-      {isFlagship && !isExpanded && (p.caseStudySlug || p.codeLink || p.links?.ios || p.links?.android || p.proof?.href) && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 pb-2.5 text-xs md:px-3">
+      {hasFlagshipActions && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-0 px-2 pb-1 text-xs md:px-3 sm:pl-[12.5rem] md:pl-[12.75rem]">
           {p.caseStudySlug && (
             <Link
               href={`/case-study/${p.caseStudySlug}`}
-              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+              className="inline-flex min-h-11 items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               Read case study
             </Link>
@@ -172,7 +182,7 @@ function ProjectRow({
               href={p.codeLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+              className="inline-flex min-h-11 items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               GitHub ↗
             </a>
@@ -182,7 +192,7 @@ function ProjectRow({
               href={p.links.ios}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+              className="inline-flex min-h-11 items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               App Store ↗
             </a>
@@ -192,7 +202,7 @@ function ProjectRow({
               href={p.links.android}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+              className="inline-flex min-h-11 items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               Google Play ↗
             </a>
@@ -202,7 +212,7 @@ function ProjectRow({
               href={p.proof.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+              className="inline-flex min-h-11 items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               {proofLinkLabel(p.proof.href)} ↗
             </a>
@@ -238,18 +248,14 @@ function ProjectRow({
                 });
               }
             }}
-            className="px-2 md:px-3 pb-5 overflow-hidden"
+            className="px-2 md:px-3 pt-1 pb-5 overflow-hidden"
           >
-            {p.proof ? (
-              <div className="mb-4 border-l border-border/60 py-1 pl-3">
-                <p className="text-xs font-medium text-foreground">{p.proof.label}</p>
-                <p className="mt-1 max-w-lg text-xs leading-relaxed text-muted-foreground">{p.proof.text}</p>
-                {p.proof.href ? (
-                  <ProofLink href={p.proof.href} />
-                ) : null}
-              </div>
-            ) : null}
-            <ProjectDetails project={p} onCarouselOpen={onCarouselOpen} />
+            <ProjectDetails
+              project={p}
+              onCarouselOpen={onCarouselOpen}
+              embeddedInRow
+              hasRowActionLinks={hasFlagshipActions}
+            />
           </motion.div>
         )}
       </AnimatePresence>
@@ -267,23 +273,6 @@ function proofLinkLabel(href: string): string {
   if (host === "play.google.com") return "See the native app on Google Play";
   if (host === "apps.apple.com") return "See the app on the App Store";
   return `Visit ${host.replace(/^www\./, "")}`;
-}
-
-function ProofLink({ href }: { href: string }) {
-  const label = proofLinkLabel(href);
-  if (!href.startsWith("http")) {
-    return (
-      <Link href={href} className={proofLinkClass}>
-        {label}
-      </Link>
-    );
-  }
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={proofLinkClass}>
-      {label} <span aria-hidden="true" className="ml-1">↗</span>
-      <span className="sr-only">(opens in a new tab)</span>
-    </a>
-  );
 }
 
 interface ProjectsShowcaseProps {

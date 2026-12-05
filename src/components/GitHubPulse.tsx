@@ -86,8 +86,8 @@ export function GitHubPulse({ username = "maxwellyoung" }: { username?: string }
         {(data?.events ?? [{ type: "", repo: "", fullName: "", date: "" }, { type: "", repo: "", fullName: "", date: "" }]).map(
           (e, i) =>
             e.repo ? (
-              <li key={`${e.type}-${e.repo}`} className="flex min-w-0 items-baseline gap-2 text-xs text-muted-foreground">
-                <span className="truncate">
+              <li key={`${e.type}-${e.repo}`} className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+                <span className="min-w-0 break-words">
                   {verbFor(e)}{" "}
                   <a
                     href={`https://github.com/${e.fullName}`}
@@ -98,7 +98,7 @@ export function GitHubPulse({ username = "maxwellyoung" }: { username?: string }
                     {e.repo}
                   </a>
                 </span>
-                <span className="shrink-0 text-[10px] text-muted-foreground">{e.date}</span>
+                <span className="shrink-0 text-xs text-muted-foreground">{e.date}</span>
               </li>
             ) : (
               <li key={i} className="h-3.5 w-36 animate-pulse rounded-sm bg-[hsl(var(--muted))]" />

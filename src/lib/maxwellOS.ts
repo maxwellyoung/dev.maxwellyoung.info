@@ -154,7 +154,7 @@ export function runCommand(raw: string, ctx: TerminalContext): TerminalResult {
     case "whoami":
       return { output: "guest. This is Maxwell's machine; he left it unlocked on purpose." };
     case "now":
-      return { output: runCommand("cat /Now/about-this-folder.txt", ctx).output + "\n\n" + (traverse(["Now"])?.children ?? []).filter((f) => f.name !== "about-this-folder.txt").map((f) => (f.content ?? "").split("\n").filter(Boolean).slice(0, 3).join(" — ")).join("\n") };
+      return { output: runCommand("cat /Now/about-this-folder.txt", ctx).output + "\n\n" + (traverse(["Now"])?.children ?? []).filter((f) => f.name !== "about-this-folder.txt").map((f) => (f.content ?? "").split("\n").filter(Boolean).slice(0, 3).join(" · ")).join("\n") };
     case "echo":
       return { output: arg };
     case "exit":

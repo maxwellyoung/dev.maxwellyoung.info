@@ -25,7 +25,7 @@ export function MotionSpec() {
         <p className="text-xs uppercase tracking-wider text-muted-foreground">Spring presets</p>
         <ul className="divide-y divide-[hsl(var(--border))]/50">
           {springRows.map((row) => (
-            <li key={row.name} className="py-3 flex items-baseline justify-between gap-4">
+            <li key={row.name} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <div>
                 <p className="text-sm font-medium text-foreground">{row.name}</p>
                 <p className="text-sm text-muted-foreground mt-1">{row.use}</p>
@@ -40,7 +40,7 @@ export function MotionSpec() {
         <p className="text-xs uppercase tracking-wider text-muted-foreground">Timing tiers</p>
         <ul className="divide-y divide-[hsl(var(--border))]/50">
           {timingRows.map((row) => (
-            <li key={row.tier} className="py-3 flex items-baseline justify-between gap-4">
+            <li key={row.tier} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
               <div>
                 <p className="text-sm font-medium text-foreground">{row.tier}</p>
                 <p className="text-sm text-muted-foreground mt-1">{row.examples}</p>

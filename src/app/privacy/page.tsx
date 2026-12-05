@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
@@ -11,13 +11,8 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main id="main-content" className="min-h-screen bg-background text-foreground">
-      <div className="max-w-2xl mx-auto px-6 py-16">
-      <Link
-        href="/"
-        className="mb-8 inline-flex min-h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-      >
-        ← Back
-      </Link>
+      <div className="max-w-2xl mx-auto px-6 py-12 sm:py-16">
+      <BackLink href="/" label="Back" className="mb-8" />
 
       <h1 className="text-3xl font-medium mb-6">Privacy Policy</h1>
 

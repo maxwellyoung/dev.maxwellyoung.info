@@ -18,10 +18,15 @@ export function canonSyncState(item: CanonNowItem, now = Date.now()) {
   return item.syncStatus === "stale" || now - date > 2 * DAY ? "Import stale" : "Import checked";
 }
 
+function sanitizeCanonNote(note?: string): string | undefined {
+  return note ? note.replace(/\s*\u2014\s*/g, ", ") : note;
+}
+
 /** Old snapshots remain useful catalog material, but carry no current claim.
  * Screen activity needs dated evidence; a legacy percentage is insufficient. */
 export function canonShelfItems(items: readonly CanonNowItem[], now = Date.now(), allowCurrent = true): CanonNowItem[] {
-  return items.flatMap((item) => {
+  return items.flatMap((raw) => {
+    const item = raw.note ? { ...raw, note: sanitizeCanonNote(raw.note) } : raw;
     const activity = Date.parse(item.activityAt ?? "");
     const dated = Number.isFinite(activity) && activity > 0 && activity <= now;
     if (item.verb === "watched") return dated ? [item] : [];

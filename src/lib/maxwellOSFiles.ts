@@ -129,7 +129,7 @@ function openSourceFolder(): FileNode {
       name: `${folderName(c.project)}.txt`,
       kind: "file",
       href: c.href,
-      content: `${c.project.toUpperCase()} — ${c.repository}\n${c.eyebrow} · ${c.date}\n\n${c.title}\n\n${c.summary}\n\nProof:\n${c.proof.map((p) => `  * ${p}`).join("\n")}\n\nMerged change: ${c.href}`,
+      content: `${c.project.toUpperCase()} · ${c.repository}\n${c.eyebrow} · ${c.date}\n\n${c.title}\n\n${c.summary}\n\nProof:\n${c.proof.map((p) => `  * ${p}`).join("\n")}\n\nMerged change: ${c.href}`,
     })),
   };
 }

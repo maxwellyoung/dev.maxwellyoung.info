@@ -71,7 +71,7 @@ export default function BasketcasePrivacyPage() {
       <LegalSection title="Contact">
         <p>
           Privacy requests:{" "}
-          <a className="text-foreground underline underline-offset-2" href="mailto:maxwell@ninetynine.digital">
+          <a className="text-[#071321] underline underline-offset-2" href="mailto:maxwell@ninetynine.digital">
             maxwell@ninetynine.digital
           </a>
         </p>

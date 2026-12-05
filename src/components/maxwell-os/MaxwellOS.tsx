@@ -99,7 +99,7 @@ export default function MaxwellOS() {
         {rotation && (
           <button type="button" className={styles.nowPlaying} onClick={(e) => open("shelf", undefined, { keyboard: e.detail === 0 })} title="In rotation, from Canon, my catalog of films, games, books and music">
             <span aria-hidden className={styles.eq}><i /><i /><i /></span>
-            <span className={styles.nowText}>{rotation.creator ? `${rotation.creator} — ` : ""}{rotation.title}</span>
+            <span className={styles.nowText}>{rotation.creator ? `${rotation.creator} · ` : ""}{rotation.title}</span>
           </button>
         )}
         <span className={styles.clock} aria-label={`Auckland time ${clock}`}><span className={styles.clockPlace}>Auckland </span>{clock}</span>

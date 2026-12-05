@@ -5,8 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, Github, Calendar } from "lucide-react";
 import { AnimatedLink } from "@/components/ui/animated-link";
+import { BackLink } from "@/components/BackLink";
+import { ProjectMedia } from "@/components/ProjectMedia";
 import { type CaseStudy } from "@/lib/caseStudies";
 import { nextCaseStudy, relatedCaseStudies } from "@/lib/caseStudyOrder";
+import { rankedProjects } from "@/lib/projects";
 import { spring } from "@/lib/motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useEffect } from "react";
@@ -52,31 +55,22 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
   }
 
   const hasHeroImage = Boolean(study.heroImage);
+  const matchingProject = rankedProjects.find(
+    (project) => project.caseStudySlug === study.slug || project.slug === study.slug,
+  );
+  const useDeviceHeroStage = matchingProject?.cover?.variant === "device";
   const next = nextCaseStudy(slug);
 
   return (
     <main id="main-content" className="min-h-screen">
       {/* Hero */}
-      <section className="relative px-6 py-16 md:py-20">
+      <section className="relative pt-12 pb-12 sm:pt-16 md:pb-16">
         {/* CSS entrances, so the hero is visible without JS and honours reduced motion. */}
-        <div className="mx-auto max-w-5xl animate-in fade-in slide-in-from-bottom-5 duration-500 ease-brand">
-          <Link
-            href="/#projects"
-            className="mb-10 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to projects
-          </Link>
+        <div className="mx-auto max-w-3xl px-6 animate-in fade-in slide-in-from-bottom-5 duration-500 ease-brand">
+          <BackLink href="/#projects" label="Back to projects" className="mb-8" />
 
-          <div
-            className={
-              hasHeroImage
-                ? "grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.82fr)] lg:items-start"
-                : "max-w-3xl"
-            }
-          >
-            <div className="min-w-0">
-              <h1 className="text-3xl font-medium tracking-normal sm:text-4xl md:text-5xl">
+          <div className="min-w-0">
+              <h1 className="text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl">
                 {study.title}
               </h1>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
@@ -93,8 +87,8 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
                 </div>
               )}
 
-              <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                <div className="flex min-h-8 items-center gap-2">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
+                <div className="flex min-h-11 items-center gap-2">
                   <Calendar className="w-4 h-4" />
                   {study.timeline}
                 </div>
@@ -152,7 +146,7 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-1.5">
+              <div className="mt-6 flex flex-wrap gap-1.5">
                 {study.tools.map((tool) => (
                   <span
                     key={tool}
@@ -163,7 +157,7 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
                 ))}
               </div>
 
-              <div className={`mt-8 grid overflow-hidden rounded-sm border border-[hsl(var(--border))] ${study.team ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+              <div className={`mt-6 grid overflow-hidden rounded-sm border border-[hsl(var(--border))] ${study.team ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                 <div className="bg-[hsl(var(--card))]/40 p-3 sm:border-r sm:border-[hsl(var(--border))]">
                   <p className="mb-1 text-xs uppercase tracking-wider text-muted-foreground">
                     Ownership
@@ -194,29 +188,37 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
                   )}
                 </div>
               </div>
-            </div>
+          </div>
 
-            {hasHeroImage && study.heroImage && (
-              <div
-                className="animate-in fade-in zoom-in-[0.985] duration-500 ease-brand relative aspect-video overflow-hidden rounded-sm border border-[hsl(var(--border))] bg-[hsl(var(--muted))] shadow-[0_18px_60px_rgba(0,0,0,0.06)] dark:shadow-[0_18px_60px_rgba(0,0,0,0.28)] lg:mt-1"
-              >
+          {hasHeroImage && study.heroImage && (
+            <div
+              className="animate-in fade-in zoom-in-[0.985] duration-500 ease-brand relative mt-8 aspect-[16/10] sm:aspect-video overflow-hidden rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))] dark:border-white/15"
+            >
+              {useDeviceHeroStage && matchingProject ? (
+                <ProjectMedia
+                  project={matchingProject}
+                  variant="detail"
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  priority
+                />
+              ) : (
                 <Image
                   src={study.heroImage}
                   alt={study.title}
                   fill
                   className="object-contain"
-                  sizes="(max-width: 1024px) 100vw, 440px"
-                  quality={75}
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  quality={80}
                   priority
                 />
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
       {/* Content */}
-      <section className="px-6 max-w-3xl mx-auto space-y-16 pb-32">
+      <section className="px-6 max-w-3xl mx-auto space-y-16 pb-12 sm:pb-16">
         {/* Overview */}
         <motion.div
           initial={false}
@@ -334,22 +336,46 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
                 </div>
                 {step.image && (
                   // Desktop screenshots shrink a lot in this column, so each opens at full size.
-                  <a
-                    href={step.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${step.title}: open full-size image`}
-                    className={`relative block cursor-zoom-in rounded-lg overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--muted))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${step.imageRatio ? "" : "aspect-video"}`}
-                    style={step.imageRatio ? { aspectRatio: step.imageRatio } : undefined}
-                  >
-                    <Image
-                      src={step.image}
-                      alt={step.title}
-                      fill
-                      className="object-contain"
-                      sizes={(step.imageRatio ?? 0) > 2 ? "(max-width: 768px) 100vw, 720px" : "(max-width: 768px) 100vw, 50vw"}
-                    />
-                  </a>
+                  // Portrait mobile screenshots render in a dark device stage instead of grey 16:9 letterboxing.
+                  (step.imageRatio ?? 1) < 0.75 ? (
+                    <a
+                      href={step.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${step.title}: open full-size image`}
+                      className="flex cursor-zoom-in items-center justify-center rounded-md border border-[hsl(var(--border))] bg-slate-950 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:border-white/15"
+                    >
+                      <div
+                        className="relative h-80 w-auto overflow-hidden rounded-[1.15rem] border border-white/15 bg-black shadow-lg"
+                        style={{ aspectRatio: step.imageRatio }}
+                      >
+                        <Image
+                          src={step.image}
+                          alt={step.title}
+                          fill
+                          className="object-cover"
+                          sizes="200px"
+                        />
+                      </div>
+                    </a>
+                  ) : (
+                    <a
+                      href={step.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${step.title}: open full-size image`}
+                      className={`relative block cursor-zoom-in rounded-lg overflow-hidden border border-[hsl(var(--border))] bg-[hsl(var(--muted))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:border-white/15 ${step.imageRatio ? "" : "aspect-video"}`}
+                      style={step.imageRatio ? { aspectRatio: step.imageRatio } : undefined}
+                    >
+                      <Image
+                        src={step.image}
+                        alt={step.title}
+                        fill
+                        className="object-contain"
+                        sizes={(step.imageRatio ?? 0) > 2 ? "(max-width: 768px) 100vw, 720px" : "(max-width: 768px) 100vw, 50vw"}
+                      />
+                    </a>
+                  )
                 )}
               </div>
             ))}

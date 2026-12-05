@@ -287,7 +287,7 @@ export function ProjectMedia({
     return (
       <div className={`absolute inset-0 overflow-hidden ${tone.surface}`}>
         <div className={`absolute inset-0 ${tone.glow}`} />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-black/20" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/25 to-transparent" />
 
         <div
           className={`relative flex h-full items-center justify-center ${

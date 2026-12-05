@@ -62,14 +62,14 @@ export default function BasketcaseTermsPage() {
           You retain ownership of your personal information and receipt content.
           You allow Basketcase to process that content to provide app features.
           Account and data deletion are handled according to the{" "}
-          <Link href="/basketcase/privacy" className="text-foreground underline underline-offset-2">Privacy Policy</Link>.
+          <Link href="/basketcase/privacy" className="text-[#071321] underline underline-offset-2">Privacy Policy</Link>.
         </p>
       </LegalSection>
 
       <LegalSection title="Contact">
         <p>
           Questions about these terms:{" "}
-          <a className="text-foreground underline underline-offset-2" href="mailto:maxwell@ninetynine.digital">
+          <a className="text-[#071321] underline underline-offset-2" href="mailto:maxwell@ninetynine.digital">
             maxwell@ninetynine.digital
           </a>
         </p>
