@@ -11,7 +11,7 @@ import { BossKeyTrigger } from "@/components/boss-key/BossKeyTrigger";
 export default function Home() {
   return (
     <div className="min-h-screen text-foreground p-4 md:p-8 overflow-x-hidden">
-      <main id="main-content" className="w-full max-w-2xl mx-auto overflow-x-hidden">
+      <main id="main-content" className="w-full max-w-2xl mx-auto">
         <motion.section
           className="flex flex-col items-start justify-center space-y-5 px-4 pt-6 pb-4 md:space-y-6 md:px-8 md:pt-10 md:pb-6"
           variants={container.hero}
@@ -87,7 +87,7 @@ export default function Home() {
               <AnimatedLink href="/privacy" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 Privacy
               </AnimatedLink>
-              <AnimatedLink href="https://x.com/ninetyninedigi" external className="hit-x-end inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
+              <AnimatedLink href="https://x.com/ninetyninedigi" external className="inline-flex min-h-11 min-w-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 X
               </AnimatedLink>
             </nav>

@@ -352,7 +352,7 @@ export function CurrentlyInto() {
                       setInstant(event.detail === 0);
                       setSelectedNowIndex(index);
                     }}
-                    className={`grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-left outline-none transition-[background-color,transform] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none ${
+                    className={`-mx-2 grid min-h-11 w-[calc(100%+1rem)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-left outline-none transition-[background-color,transform] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none ${
                       selected
                         ? "bg-[hsl(var(--accent))]/10 text-foreground"
                         : "text-muted-foreground hover:bg-[hsl(var(--muted))]/35 hover:text-foreground"
