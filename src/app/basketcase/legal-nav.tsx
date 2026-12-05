@@ -13,7 +13,7 @@ const LINKS = [
 export function BasketcaseLegalNav() {
   const pathname = usePathname();
   return (
-    <nav className="flex items-center gap-4 text-sm text-muted-foreground">
+    <nav className="flex items-center gap-4 text-sm text-[#071321]/60">
       {LINKS.map((link) => {
         const current = pathname === link.href;
         return (
@@ -21,7 +21,7 @@ export function BasketcaseLegalNav() {
             key={link.href}
             href={link.href}
             aria-current={current ? "page" : undefined}
-            className={`-mx-1.5 inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-foreground ${current ? "text-foreground" : ""}`}
+            className={`hit-x inline-flex min-h-11 items-center transition-colors hover:text-[#071321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6] ${current ? "font-medium text-[#071321]" : ""}`}
           >
             {link.label}
           </Link>

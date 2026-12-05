@@ -271,7 +271,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "The canonical diary and recovery queue must work on-device; optional connected services cannot become the source of truth.",
       "Low-confidence evidence can suggest a night but can never auto-confirm attendance.",
       "Calendar, photo, and email access must be permission-gated, purpose-limited, and reduced to concert fields rather than retained source content.",
-      "Solo build — every feature competes with finishing.",
+      "Solo build: every feature competes with finishing.",
     ],
     decisionLog: [
       {
@@ -281,14 +281,14 @@ export const caseStudies: Record<string, CaseStudy> = {
         impact: "The app can add new recovery sources without weakening the trust boundary: evidence proposes, the person decides.",
       },
       {
-        problem: "Music apps default to streaming-service aesthetics — gradients, glass, glow.",
+        problem: "Music apps default to streaming-service aesthetics: gradients, glass, glow.",
         decision: "Authored a design system from gig poster modernism instead: Factory Records palette, Swiss type discipline, grain, true black.",
         tradeoff: "A strong aesthetic position will alienate some users.",
         impact: "Palette, type and grain come from gig posters and tickets rather than streaming apps.",
       },
       {
         problem: "Spring animation invites spectacle.",
-        decision: "Built a small motion grammar — a handful of springs used consistently, nothing animating from scale(0), nothing over 300ms.",
+        decision: "Built a small motion grammar: a handful of springs used consistently, nothing animating from scale(0), nothing over 300ms.",
         tradeoff: "Restraint reads as less impressive in a screen recording.",
         impact: "Every transition draws on the same few springs, so the same kind of change always moves the same way.",
       },
@@ -312,7 +312,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: "Gig poster modernism",
         description:
-          "The interface borrows from the printed history of live music — FAC blue, true black, grain textures, and Swiss type discipline — with a restrained motion grammar used to clarify state.",
+          "The interface borrows from the printed history of live music (FAC blue, true black, grain textures, and Swiss type discipline) with a restrained motion grammar used to clarify state.",
       },
     ],
     outcome:
@@ -344,7 +344,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "Whakapapa",
     subtitle: "Family history software built around source material",
     heroImage: "/projectImages/whakapapa-cover-2.webp",
-    timeline: "2025 — Present · in development",
+    timeline: "2025 - Present · in development",
     role: "Solo Designer & Developer",
     tools: ["Next.js 16", "Supabase", "Claude API", "Tesseract.js", "React Flow", "dagre", "Framer Motion"],
     liveUrl: "https://whakapapa.vercel.app",

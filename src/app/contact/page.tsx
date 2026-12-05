@@ -89,7 +89,7 @@ export default function ContactPage() {
                 href="https://maxwell.silk.cx/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className="hit-x inline-flex min-h-11 items-center rounded-sm underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 Silk
               </a>

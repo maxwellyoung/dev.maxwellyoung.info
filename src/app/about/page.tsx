@@ -155,7 +155,7 @@ export default function AboutPage() {
             <AnimatedLink href="https://www.linkedin.com/in/maxwell-young-a55032125/" external className="inline-flex min-h-11 items-center">
               LinkedIn
             </AnimatedLink>
-            <AnimatedLink href="https://maxwell.silk.cx/" external className="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2">
+            <AnimatedLink href="https://maxwell.silk.cx/" external className="hit-x inline-flex min-h-11 items-center">
               Silk
             </AnimatedLink>
           </div>
@@ -166,7 +166,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap gap-4 text-sm">
             <AnimatedLink href="/#projects" className="inline-flex min-h-11 items-center">Projects</AnimatedLink>
             <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center">Resume</AnimatedLink>
-            <AnimatedLink href="/apps" className="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2">Apps</AnimatedLink>
+            <AnimatedLink href="/apps" className="hit-x inline-flex min-h-11 items-center">Apps</AnimatedLink>
           </div>
         </section>
 

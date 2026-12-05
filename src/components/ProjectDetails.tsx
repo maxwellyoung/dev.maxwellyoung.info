@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Github, FileText, Play } from "lucide-react";
+import { ArrowUpRight, Github, FileText, Play, Maximize2 } from "lucide-react";
 import {
   Project,
   getProjectContextLabel,
@@ -84,6 +84,13 @@ export function ProjectDetails({
                       variant="detail"
                       sizes="(max-width: 1024px) 100vw, 66vw"
                     />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-sm border border-white/15 bg-black/70 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"
+                    >
+                      <Maximize2 className="h-3 w-3" />
+                      <span className="sr-only">Expand screenshots</span>
+                    </span>
                   </div>
                 </button>
               ) : (
@@ -94,6 +101,9 @@ export function ProjectDetails({
                     sizes="(max-width: 1024px) 100vw, 66vw"
                   />
                 </div>
+              )}
+              {project.mediaCaption && (
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{project.mediaCaption}</p>
               )}
             </div>
           )}
@@ -123,9 +133,6 @@ export function ProjectDetails({
           <p className="text-sm leading-relaxed text-muted-foreground">
             {project.longDescription || project.description}
           </p>
-          {project.mediaCaption && (
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{project.mediaCaption}</p>
-          )}
           {project.attribution && (
             <div className="mt-3 border-l border-border/60 pl-3 text-xs leading-relaxed text-muted-foreground">
               <p>{project.attribution.text}</p>

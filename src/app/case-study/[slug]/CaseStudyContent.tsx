@@ -64,9 +64,9 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
   return (
     <main id="main-content" className="min-h-screen">
       {/* Hero */}
-      <section className="relative px-6 pt-12 pb-12 sm:pt-16 md:pb-16">
+      <section className="relative pt-12 pb-12 sm:pt-16 md:pb-16">
         {/* CSS entrances, so the hero is visible without JS and honours reduced motion. */}
-        <div className="mx-auto max-w-3xl animate-in fade-in slide-in-from-bottom-5 duration-500 ease-brand">
+        <div className="mx-auto max-w-3xl px-6 animate-in fade-in slide-in-from-bottom-5 duration-500 ease-brand">
           <BackLink href="/#projects" label="Back to projects" className="mb-8" />
 
           <div className="min-w-0">
@@ -218,7 +218,7 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
       </section>
 
       {/* Content */}
-      <section className="px-6 max-w-3xl mx-auto space-y-16 pb-32">
+      <section className="px-6 max-w-3xl mx-auto space-y-16 pb-12 sm:pb-16">
         {/* Overview */}
         <motion.div
           initial={false}

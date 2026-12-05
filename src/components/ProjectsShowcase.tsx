@@ -85,12 +85,12 @@ function ProjectRow({
           relative w-full max-w-full rounded-md text-left px-2 md:px-3 ${isFlagship ? "py-3.5" : "py-2.5"}
           transition-[background-color,transform] duration-150 ease-out
           hover:bg-[hsl(var(--muted))]/40 active:scale-[0.99]
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent
         `}
       >
         {isFlagship ? (
           <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
-            <div className="relative aspect-[16/9] w-full flex-shrink-0 overflow-hidden rounded-md bg-muted ring-1 ring-inset ring-[hsl(var(--border))] dark:ring-white/15 sm:aspect-auto sm:h-28 sm:w-44">
+            <div className={`relative aspect-[16/9] w-full flex-shrink-0 overflow-hidden rounded-md bg-muted ring-1 ring-inset ring-[hsl(var(--border))] dark:ring-white/15 sm:aspect-auto sm:h-28 sm:w-44 ${isExpanded ? "max-sm:hidden" : ""}`}>
               <ProjectMedia
                 project={p}
                 variant="row"

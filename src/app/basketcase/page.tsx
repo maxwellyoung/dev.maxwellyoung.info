@@ -89,7 +89,7 @@ export default function BasketcasePage() {
             <Link className="inline-flex min-h-11 items-center transition-colors hover:text-[#071321]" href="/basketcase/privacy">
               Privacy
             </Link>
-            <Link className="-mx-1.5 inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-[#071321]" href="/basketcase/terms">
+            <Link className="hit-x inline-flex min-h-11 items-center transition-colors hover:text-[#071321]" href="/basketcase/terms">
               Terms
             </Link>
             <Link className="inline-flex min-h-11 items-center transition-colors hover:text-[#071321]" href="/basketcase/support">
@@ -219,7 +219,7 @@ export default function BasketcasePage() {
             <Link className="inline-flex min-h-11 items-center transition-colors hover:text-[#071321]" href="/basketcase/privacy">
               Privacy
             </Link>
-            <Link className="-mx-1.5 inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-[#071321]" href="/basketcase/terms">
+            <Link className="hit-x inline-flex min-h-11 items-center transition-colors hover:text-[#071321]" href="/basketcase/terms">
               Terms
             </Link>
             <Link className="inline-flex min-h-11 items-center transition-colors hover:text-[#071321]" href="/basketcase/support">

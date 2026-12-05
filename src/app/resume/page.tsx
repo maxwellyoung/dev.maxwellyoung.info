@@ -82,17 +82,19 @@ export default function Resume() {
           {resumeData.profile}
         </p>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-0 text-xs text-muted-foreground [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-0 text-xs text-muted-foreground [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
           <span className="inline-flex min-h-11 items-center">{resumeData.contact.location}</span>
           <AnimatedLink
             href={`mailto:${resumeData.contact.email}`}
             external
+            className="hit-x"
           >
             Email
           </AnimatedLink>
           <AnimatedLink
             href={`https://${resumeData.contact.github}`}
             external
+            className="hit-x"
           >
             GitHub
           </AnimatedLink>
@@ -139,7 +141,11 @@ export default function Resume() {
             <article key={work.href} className="py-4">
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
                 <h3 className="text-sm font-medium text-foreground">
-                  <AnimatedLink href={work.href} external>
+                  <AnimatedLink
+                    href={work.href}
+                    external
+                    className="-my-2.5 inline-flex min-h-11 items-center print:my-0 print:min-h-0"
+                  >
                     {work.name}
                   </AnimatedLink>
                   <span className="font-normal text-muted-foreground">

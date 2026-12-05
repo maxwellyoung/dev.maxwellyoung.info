@@ -16,38 +16,38 @@ export function BasketcaseLegalLayout({
   children,
 }: BasketcaseLegalLayoutProps) {
   return (
-    <main id="main-content" className="min-h-screen bg-background text-foreground">
+    <main id="main-content" className="min-h-screen bg-[#f7f1e6] text-[#071321]">
       <PreloadDisplayFont />
       <div className="mx-auto w-full max-w-3xl px-6 py-14">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/basketcase"
-            className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-sm text-[#071321]/65 transition-colors hover:text-[#071321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6]"
           >
             Basketcase
           </Link>
           <BasketcaseLegalNav />
         </div>
 
-        <header className="mt-12 border-b border-border pb-8">
-          <p className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
+        <header className="mt-12 border-b border-[#071321]/[0.12] pb-8">
+          <p className="text-xs uppercase tracking-[0.12em] text-[#071321]/65">
             {eyebrow}
           </p>
           <h1 className="mt-3 font-display text-4xl font-light tracking-tight md:text-5xl">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#071321]/[0.72]">
             {intro}
           </p>
         </header>
 
-        <div className="mt-10 space-y-8 text-sm leading-7 text-muted-foreground">
+        <div className="mt-10 space-y-8 text-sm leading-7 text-[#071321]/[0.72]">
           {children}
         </div>
 
-        <footer className="mt-16 flex flex-col gap-2 border-t border-border/50 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <footer className="mt-16 flex flex-col gap-2 border-t border-[#071321]/[0.12] pt-6 text-sm text-[#071321]/65 sm:flex-row sm:items-center sm:justify-between">
           <p>Basketcase is built by Maxwell Young through ninetynine.digital.</p>
-          <Link className="inline-flex min-h-11 items-center transition-colors hover:text-foreground" href="/#projects">
+          <Link className="inline-flex min-h-11 items-center transition-colors hover:text-[#071321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6]" href="/#projects">
             Back to work
           </Link>
         </footer>
@@ -65,7 +65,7 @@ export function LegalSection({
 }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-medium text-foreground">{title}</h2>
+      <h2 className="text-lg font-medium text-[#071321]">{title}</h2>
       <div className="space-y-3">{children}</div>
     </section>
   );
