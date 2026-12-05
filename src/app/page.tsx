@@ -87,7 +87,7 @@ export default function Home() {
               <AnimatedLink href="/privacy" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 Privacy
               </AnimatedLink>
-              <AnimatedLink href="https://x.com/ninetyninedigi" external className="hit-x inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
+              <AnimatedLink href="https://x.com/ninetyninedigi" external className="hit-x-end inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 X
               </AnimatedLink>
             </nav>

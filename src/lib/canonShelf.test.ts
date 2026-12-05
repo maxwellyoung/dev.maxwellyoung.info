@@ -32,6 +32,10 @@ test("known dated history survives a failed import; unknown dates remain unknown
   assert.equal(canonShelfItems([{ ...item, verb: "watched", activityAt: "1969-12-31T23:59:59Z" }], now).length, 0);
   assert.equal(canonSyncState({ ...item, syncedAt: undefined }, now), "Import date unknown");
 });
+test("upstream Canon notes normalize em dashes before display", () => {
+  const [row] = canonShelfItems([{ ...item, note: "Recent watching activity \u2014 52% through." }], now);
+  assert.equal(row.note, "Recent watching activity, 52% through.");
+});
 test("Auckland offsets follow summer, winter, and the September transition", () => {
   assert.equal(aucklandZoneLabel(new Date("2026-01-01T00:00:00Z")), "NZDT (UTC+13)");
   assert.equal(aucklandZoneLabel(new Date("2026-07-01T00:00:00Z")), "NZST (UTC+12)");

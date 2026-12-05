@@ -91,6 +91,17 @@
     inset-block: 0;
     inset-inline: min(-7px, calc((100% - 44px) / 2));
   }
+  /* Right-biased variant for a trailing single-character link so wrapping onto a new row never clips left padding. */
+  .hit-x-end {
+    position: relative;
+  }
+  .hit-x-end::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -13px;
+    inset-inline-end: -22px;
+  }
   h1 {
     font-weight: 500;
     letter-spacing: 0.02em;
