@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-05",
-  "sourceSyncedAt": "2026-12-05T03:33:39.160Z",
+  "sourceSyncedAt": "2026-12-05T04:04:42.186Z",
   "totalWorks": 6055,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-05T03:33:41.105Z",
-      "importAttemptAt": "2026-12-05T03:33:41.105Z",
+      "syncedAt": "2026-12-05T04:04:44.142Z",
+      "importAttemptAt": "2026-12-05T04:04:44.142Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-05T01:53:47.000Z",
-      "syncedAt": "2026-12-05T03:33:40.533Z",
-      "importAttemptAt": "2026-12-05T03:33:40.533Z",
+      "syncedAt": "2026-12-05T04:04:42.720Z",
+      "importAttemptAt": "2026-12-05T04:04:42.720Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-05T03:33:39.160Z",
-      "importAttemptAt": "2026-12-05T03:33:39.160Z",
+      "syncedAt": "2026-12-05T04:04:42.186Z",
+      "importAttemptAt": "2026-12-05T04:04:42.186Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:usher--my-way-25th-anniversary-edition",
+      "id": "applemusic:drake--maid-of-honour",
       "verb": "in rotation",
       "medium": "music",
-      "title": "My Way (25th Anniversary Edition)",
-      "creator": "USHER",
+      "title": "MAID OF HONOUR",
+      "creator": "Drake",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-05T03:33:40.540Z",
-      "syncedAt": "2026-12-05T03:33:40.549Z",
-      "importAttemptAt": "2026-12-05T03:33:40.549Z",
+      "activityAt": "2026-12-05T04:04:42.622Z",
+      "syncedAt": "2026-12-05T04:04:42.657Z",
+      "importAttemptAt": "2026-12-05T04:04:42.657Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=My%20Way%20(25th%20Anniversary%20Edition)%20USHER%201997",
+      "href": "https://music.apple.com/nz/search?term=MAID%20OF%20HONOUR%20Drake%202025",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
