@@ -49,7 +49,7 @@ export default function Home() {
             >
               <AnimatedLink href="/case-study/silk" className="inline-flex min-h-11 items-center text-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground">Silk case study</AnimatedLink>
               <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Resume</AnimatedLink>
-              <AnimatedLink href="#projects" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Work</AnimatedLink>
+              <AnimatedLink href="#projects" className="-mx-1.5 inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 text-muted-foreground hover:text-foreground">Work</AnimatedLink>
               <AnimatedLink href="#open-source" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Open source</AnimatedLink>
               <AnimatedLink href="https://github.com/maxwellyoung" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">GitHub</AnimatedLink>
               <AnimatedLink href="/contact" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Contact</AnimatedLink>
@@ -61,35 +61,28 @@ export default function Home() {
           <ProjectsShowcase embedded />
         </section>
 
-        <CompanyLogoStudy className="mt-6 mb-10 px-4 md:px-8" />
+        <CompanyLogoStudy className="mt-6 mb-4 border-b-0 pb-2 px-4 md:px-8" />
 
-        <footer className="mt-12 border-t border-[hsl(var(--border))] pt-6">
-          <div className="flex flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between md:px-8">
-            <p className="text-sm text-muted-foreground">
-              <TrackedActionLink
-                href="https://www.ninetynine.digital?utm_source=dev.maxwellyoung.info&utm_medium=referral&utm_campaign=ecosystem_footer"
-                external
-                eventName="ninetynine_outbound_clicked"
-                eventProps={{ placement: "home_footer", source: "devfolio" }}
-                className="relative inline-block text-muted-foreground transition-colors duration-150 underline decoration-muted-foreground/30 underline-offset-2 hover:text-foreground hover:decoration-accent/60"
-              >
-                ninetynine.digital
-              </TrackedActionLink>
-              {" - "}independent studio
-            </p>
+        <footer className="mt-6 border-t border-[hsl(var(--border))] pt-6 pb-4">
+          <div className="flex flex-col gap-2 px-4 md:px-8">
             {/* -mx-2 cancels the links' own padding so their text sits on the page's text edge. */}
-            <div className="-mx-2 flex flex-wrap items-center gap-1">
-              <BossKeyTrigger />
-              <AnimatedLink href="/apps" className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
+            <div className="-mx-2 flex flex-wrap items-center gap-x-1 gap-y-0">
+              <AnimatedLink href="/about" className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
+                About
+              </AnimatedLink>
+              <AnimatedLink href="/craft" className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
+                Craft
+              </AnimatedLink>
+              <AnimatedLink href="/apps" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
                 Apps
               </AnimatedLink>
               <AnimatedLink href="/os" className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
                 Maxwell OS
               </AnimatedLink>
-              <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
+              <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
                 Silk
               </AnimatedLink>
-              <AnimatedLink href="https://x.com/ninetyninedigi" external className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
+              <AnimatedLink href="https://x.com/ninetyninedigi" external className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
                 X
               </AnimatedLink>
               <AnimatedLink href="/contact" className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
@@ -98,6 +91,21 @@ export default function Home() {
               <AnimatedLink href="/privacy" className="inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-muted-foreground hover:bg-muted/30 hover:text-foreground">
                 Privacy
               </AnimatedLink>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="whitespace-nowrap text-sm text-muted-foreground">
+                <TrackedActionLink
+                  href="https://www.ninetynine.digital?utm_source=dev.maxwellyoung.info&utm_medium=referral&utm_campaign=ecosystem_footer"
+                  external
+                  eventName="ninetynine_outbound_clicked"
+                  eventProps={{ placement: "home_footer", source: "devfolio" }}
+                  className="relative inline-flex min-h-11 items-center text-muted-foreground transition-colors duration-150 underline decoration-muted-foreground/30 underline-offset-4 hover:text-foreground hover:decoration-accent/60"
+                >
+                  ninetynine.digital
+                </TrackedActionLink>
+                {" - "}independent studio
+              </p>
+              <BossKeyTrigger />
             </div>
           </div>
         </footer>

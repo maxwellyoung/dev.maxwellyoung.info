@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 export default function CraftPage() {
   return (
     <main id="main-content" className="min-h-screen bg-background">
-      <div className="max-w-2xl mx-auto px-6 py-16">
+      <div className="max-w-2xl mx-auto px-6 py-12 sm:py-16">
         <CraftHeader />
 
         <div className="space-y-20 mt-16">

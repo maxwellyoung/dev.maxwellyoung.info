@@ -6,6 +6,7 @@ import { resumeData } from "@/lib/resumeData";
 import { ExperienceItem } from "@/components/ExperienceItem";
 import { EducationItem } from "@/components/EducationItem";
 import { AnimatedLink } from "@/components/ui/animated-link";
+import { BackLink } from "@/components/BackLink";
 import { SiteFooter } from "@/components/SiteFooter";
 
 function renderSummaryWithLinks(
@@ -45,11 +46,23 @@ export default function Resume() {
   };
 
   return (
-    <main id="main-content" className="relative w-full max-w-2xl mx-auto p-6">
-      <header className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row">
-        <div className="flex min-w-0 items-start gap-4">
+    <main id="main-content" className="relative mx-auto w-full max-w-2xl px-6 py-12 sm:py-16">
+      <div className="hide-print mb-8 flex items-center justify-between gap-4">
+        <BackLink href="/" label="Back" />
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={isDownloading}
+          className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
+        >
+          {isDownloading ? "Generating…" : "Download PDF"}
+        </button>
+      </div>
+
+      <header className="mb-10">
+        <div className="flex items-center gap-4">
           <Image
-            className="flex-shrink-0 rounded-full"
+            className="h-14 w-14 flex-shrink-0 rounded-full object-cover ring-1 ring-inset ring-border"
             src="/profile_work.webp"
             alt="Portrait of Maxwell Young"
             width={56}
@@ -58,45 +71,38 @@ export default function Resume() {
             priority
           />
           <div className="min-w-0">
-            <h1 className="text-xl font-medium text-foreground">
+            <h1 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
               {resumeData.name}
             </h1>
             <p className="text-sm text-muted-foreground">{resumeData.title}</p>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              {resumeData.profile}
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center">
-              <span>{resumeData.contact.location}</span>
-              <AnimatedLink
-                href={`mailto:${resumeData.contact.email}`}
-                external
-              >
-                Email
-              </AnimatedLink>
-              <AnimatedLink
-                href={`https://${resumeData.contact.github}`}
-                external
-              >
-                GitHub
-              </AnimatedLink>
-              <AnimatedLink
-                href={`https://${resumeData.contact.linkedin}`}
-                external
-              >
-                LinkedIn
-              </AnimatedLink>
-            </div>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleDownload}
-          disabled={isDownloading}
-          className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm text-xs text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
-        >
-          {isDownloading ? "Generating…" : "Download PDF"}
-        </button>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+          {resumeData.profile}
+        </p>
+
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-0 text-xs text-muted-foreground [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center">
+          <span className="inline-flex min-h-11 items-center">{resumeData.contact.location}</span>
+          <AnimatedLink
+            href={`mailto:${resumeData.contact.email}`}
+            external
+          >
+            Email
+          </AnimatedLink>
+          <AnimatedLink
+            href={`https://${resumeData.contact.github}`}
+            external
+          >
+            GitHub
+          </AnimatedLink>
+          <AnimatedLink
+            href={`https://${resumeData.contact.linkedin}`}
+            external
+          >
+            LinkedIn
+          </AnimatedLink>
+        </div>
       </header>
 
       <section className="mb-10" aria-labelledby="experience-heading">

@@ -1,6 +1,7 @@
 import { AucklandTimeZone } from "@/components/AucklandTimeZone";
 import { Metadata } from "next";
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TrackedActionLink } from "@/components/TrackedActionLink";
 
@@ -37,13 +38,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main id="main-content" className="min-h-screen bg-background text-foreground">
-      <div className="max-w-2xl mx-auto px-6 py-16">
-      <Link
-        href="/"
-        className="mb-8 inline-flex min-h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-      >
-        ← Back
-      </Link>
+      <div className="max-w-2xl mx-auto px-6 py-12 sm:py-16">
+      <BackLink href="/" label="Back" className="mb-8" />
 
       <h1 className="text-3xl font-medium mb-6">Contact</h1>
 
@@ -53,7 +49,7 @@ export default function ContactPage() {
         </p>
 
         <div>
-          <h2 className="text-sm font-medium text-foreground mb-2">Email</h2>
+          <h2 className="text-sm font-medium text-foreground mb-0.5">Email</h2>
           <TrackedActionLink
             href="mailto:maxwell@ninetynine.digital?subject=Project%20Inquiry"
             external
@@ -66,8 +62,8 @@ export default function ContactPage() {
         </div>
 
         <div>
-          <h2 className="text-sm font-medium text-foreground mb-2">Elsewhere</h2>
-          <ul className="space-y-1">
+          <h2 className="text-sm font-medium text-foreground mb-0.5">Elsewhere</h2>
+          <ul className="space-y-0">
             <li>
               <a
                 href="https://github.com/maxwellyoung"
@@ -93,7 +89,7 @@ export default function ContactPage() {
                 href="https://maxwell.silk.cx/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center rounded-sm underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 underline underline-offset-2 hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 Silk
               </a>

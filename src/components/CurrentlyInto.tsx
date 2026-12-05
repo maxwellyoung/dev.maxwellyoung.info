@@ -23,7 +23,6 @@ import { GitHubPulse } from "@/components/GitHubPulse";
  */
 
 const SHELF_H = 104; // display height of the tallest cover, px
-const CAPTION_H = 64; // reserved caption height — equal figure heights keep the shelf baseline true
 
 function destinationLabel(href: string) {
   const host = new URL(href).hostname;
@@ -94,7 +93,7 @@ export function CurrentlyInto() {
   return (
     <div
       ref={cardRef}
-      className="relative overflow-hidden p-4 md:px-8"
+      className="relative py-4"
     >
 
       <button
@@ -106,7 +105,7 @@ export function CurrentlyInto() {
           setInstant(event.detail === 0);
           setExpanded((current) => !current);
         }}
-        className="-m-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-sm p-2 text-left outline-none transition-transform active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
+        className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-sm px-2 py-2 text-left outline-none transition-transform active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
         style={{
           transitionDuration: instant ? "0ms" : "150ms",
           transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -131,15 +130,19 @@ export function CurrentlyInto() {
         </span>
       </button>
 
-      <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-stretch">
-        {/* the shelf — covers share a true baseline, each at natural aspect */}
-        <div className="flex items-end gap-3" aria-label="Canon media shelf">
+      <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-stretch">
+        {/* the shelf — 2x2 grid on phone for full captions, shared baseline on desktop */}
+        <div className="grid grid-cols-2 gap-4 sm:flex sm:items-end sm:gap-2.5" aria-label="Canon media shelf">
           {now.map((item, index) => {
             const coverW = item.art ? Math.round((SHELF_H * item.art.w) / item.art.h) : 88;
             const colW = Math.max(coverW, 76);
             const selected = expanded && effectiveSelectedIndex === index;
             return (
-              <figure key={`${item.verb}-${item.title}`} className="min-w-0" style={{ width: colW }}>
+              <figure
+                key={`${item.verb}-${item.title}`}
+                className="min-w-0 sm:w-[var(--col-w)]"
+                style={{ ["--col-w" as string]: `${colW}px` }}
+              >
                 <div className="flex items-end" style={{ height: SHELF_H }}>
                   <button
                     type="button"
@@ -190,7 +193,7 @@ export function CurrentlyInto() {
                         className="rounded-[3px] border border-border/60 object-cover"
                       />
                     ) : (
-                      <span className="flex h-full items-center justify-center rounded-[3px] border border-border/60 bg-[hsl(var(--muted))] p-1 text-center text-[10px] leading-tight text-muted-foreground">
+                      <span className="flex h-full items-center justify-center rounded-[3px] border border-border/60 bg-[hsl(var(--muted))] p-1 text-center text-xs leading-tight text-muted-foreground">
                         {item.title}
                       </span>
                     )}
@@ -199,15 +202,15 @@ export function CurrentlyInto() {
                     ) : null}
                   </button>
                 </div>
-                <figcaption className="mt-2 overflow-hidden" style={{ height: CAPTION_H }}>
-                  <p className="truncate text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+                <figcaption className="mt-2 sm:h-16 sm:overflow-hidden">
+                  <p className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
                     {item.verb}
                   </p>
-                  <p className="line-clamp-2 text-xs font-medium leading-snug text-foreground" title={item.title}>
+                  <p className="text-xs font-medium leading-snug text-foreground sm:line-clamp-2" title={item.title}>
                     {item.title}
                   </p>
                   {item.creator ? (
-                    <p className="truncate text-[11px] text-muted-foreground">{item.creator}</p>
+                    <p className="text-xs text-muted-foreground sm:truncate">{item.creator}</p>
                   ) : null}
                 </figcaption>
               </figure>
@@ -216,11 +219,11 @@ export function CurrentlyInto() {
         </div>
 
         {/* right rail — the taste line up top, the code pulse at the bottom */}
-        <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 sm:min-w-[200px] sm:border-l sm:border-border/50 sm:pl-6">
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 sm:min-w-[210px] sm:border-l sm:border-border/50 sm:pl-4">
           {regions.length >= 2 ? (
             <p className="max-w-[26rem] text-[13px] leading-relaxed text-muted-foreground">
               <span className="text-foreground">{totalWorks.toLocaleString()} works catalogued</span>{" "}
-              across film, games, books and music — somewhere between{" "}
+              across film, games, books and music, somewhere between{" "}
               {regions[0].toLowerCase()} and {regions[1].toLowerCase()}.
             </p>
           ) : null}
@@ -262,10 +265,10 @@ export function CurrentlyInto() {
             <div className="flex min-w-0 flex-col justify-between gap-5">
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[hsl(var(--accent))]">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-[hsl(var(--accent))]">
                     {selectedItem.verb}
                   </p>
-                  <p className="font-mono text-[10px] tabular-nums text-muted-foreground">
+                  <p className="font-mono text-xs tabular-nums text-muted-foreground">
                     {selectedPosition}
                   </p>
                 </div>
@@ -292,19 +295,19 @@ export function CurrentlyInto() {
 
                 <dl className="mt-4 grid max-w-sm grid-cols-3 gap-2 border-t border-border/40 pt-3">
                   <div className="min-w-0">
-                    <dt className="text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                    <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       Medium
                     </dt>
                     <dd className="mt-1 truncate text-xs text-foreground">{selectedMedium}</dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                    <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       Source
                     </dt>
                     <dd className="mt-1 break-words text-xs text-foreground">{selectedSource}</dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                    <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       Activity
                     </dt>
                     <dd className="mt-1 truncate text-xs text-foreground">{activityDate}</dd>
@@ -324,7 +327,7 @@ export function CurrentlyInto() {
                 ) : null}
               </div>
 
-              <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+              <p className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
                 {importState} · {importDate}
               </p>
             </div>
@@ -333,7 +336,7 @@ export function CurrentlyInto() {
           <section aria-labelledby={`${detailsId}-shelf-list`} className="min-w-0 sm:py-1">
             <p
               id={`${detailsId}-shelf-list`}
-              className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground"
+              className="text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground"
             >
               Catalog shelf
             </p>
@@ -357,11 +360,11 @@ export function CurrentlyInto() {
                   >
                     <span className="min-w-0">
                       <span className="block truncate text-xs font-medium">{item.title}</span>
-                      <span className="block truncate text-[10px] uppercase tracking-[0.1em]">
+                      <span className="block truncate text-xs text-muted-foreground">
                         {canonMediumName(item)}
                       </span>
                     </span>
-                    <span className="font-mono text-[10px] tabular-nums">
+                    <span className="font-mono text-xs tabular-nums">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                   </button>
@@ -369,7 +372,7 @@ export function CurrentlyInto() {
               })}
             </div>
 
-            <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="mt-5 text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
               Rated favourites
             </p>
             <ol className="mt-2 space-y-2.5">
@@ -381,10 +384,10 @@ export function CurrentlyInto() {
                   <span className="min-w-0">
                     <span className="block truncate font-medium text-foreground">{love.title}</span>
                     {love.creator ? (
-                      <span className="block truncate text-[11px] text-muted-foreground">{love.creator}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{love.creator}</span>
                     ) : null}
                   </span>
-                  <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
                     {love.rating}/10
                   </span>
                 </li>
@@ -399,7 +402,7 @@ export function CurrentlyInto() {
             <div>
               <p
                 id={`${detailsId}-taste-map`}
-                className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground"
+                className="text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground"
               >
                 The wider canon
               </p>
@@ -412,7 +415,7 @@ export function CurrentlyInto() {
               {regions.map((region) => (
                 <li
                   key={region}
-                  className="rounded-full border border-border/60 bg-[hsl(var(--muted))]/30 px-2.5 py-1 text-[10px] leading-tight text-muted-foreground"
+                  className="rounded-full border border-border/60 bg-[hsl(var(--muted))]/30 px-2.5 py-1 text-xs leading-tight text-muted-foreground"
                 >
                   {region}
                 </li>

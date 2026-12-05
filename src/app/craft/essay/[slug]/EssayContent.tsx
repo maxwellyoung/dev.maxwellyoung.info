@@ -2,6 +2,7 @@
 
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { type Essay, essays, splitEssayBlocks } from "@/lib/essays";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -12,16 +13,10 @@ interface EssayContentProps {
 export function EssayContent({ essay }: EssayContentProps) {
   return (
     <main id="main-content" className="min-h-screen bg-background">
-      <article className="max-w-3xl mx-auto px-6 py-12">
+      <article className="max-w-3xl mx-auto px-6 py-12 sm:py-16">
         {/* A CSS entrance, so the essay is visible without JS and honours reduced motion. */}
         <div className="animate-in fade-in slide-in-from-bottom-5 duration-500 ease-brand">
-          <Link
-            href="/craft"
-            className="inline-flex min-h-11 items-center space-x-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8 group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            <span>Back to Craft</span>
-          </Link>
+          <BackLink href="/craft" label="Back to Craft" className="mb-8" />
 
           <header className="mb-12">
             <div className="flex items-center space-x-3 mb-4">

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { independentApps } from "@/lib/projects";
 import { SiteFooter } from "@/components/SiteFooter";
+import { BackLink } from "@/components/BackLink";
 
 export const metadata: Metadata = {
   title: "Independent apps",
@@ -61,11 +62,11 @@ const appIntroductions: Record<string, {
 export default function AppsPage() {
   return (
     <main id="main-content" className="min-h-screen text-foreground">
-      <div className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-16">
-        <Link href="/" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">← All work</Link>
+      <div className="mx-auto max-w-3xl px-6 py-12 sm:py-16">
+        <BackLink href="/" label="All work" />
         <header className="mb-12 mt-8 max-w-xl">
           <p className="mb-3 text-xs uppercase tracking-[0.18em] text-muted-foreground">Independent products · iPhone</p>
-          <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">Small apps.<br />Considered decisions.</h1>
+          <h1 className="text-3xl font-medium tracking-tight sm:text-4xl">Small apps.<br />Considered decisions.</h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">Five apps I designed, built, and published. Each starts with an everyday moment and a specific way to make it easier.</p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Current screenshots and release notes are on each App Store page.</p>
         </header>
@@ -101,8 +102,8 @@ export default function AppsPage() {
           })}
         </div>
         <aside className="mt-16 border-t border-border pt-7 text-sm leading-relaxed text-muted-foreground">React Native and Expo support four of these apps; Holdspace uses native SwiftUI.</aside>
+        <SiteFooter />
       </div>
-      <SiteFooter />
     </main>
   );
 }

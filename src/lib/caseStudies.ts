@@ -130,6 +130,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         description:
           "Built Silk's React Native and Expo app from first build through live iOS App Store and Google Play launches, pairing ART baseline profiles, merged Android FrameMetrics diagnostics, first-party canonical-session crash-free rates, and Play Console crash/ANR release gates.",
         image: "/projectImages/silk-mobile-webs.png",
+        imageRatio: 1080 / 2160,
       },
       {
         title: "Turn security and billing bugs into structural guards",

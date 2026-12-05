@@ -158,26 +158,11 @@ hr {
   color: hsl(var(--muted-foreground));
   font-family: var(--font-general-sans), ui-sans-serif, system-ui, -apple-system,
     Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 10px;
-  font-weight: 400;
+  font-size: 12px;
+  font-weight: 500;
   line-height: 16px;
-  letter-spacing: 1.6px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-@media (max-width: 640px) {
-  .resume-label {
-    font-size: 10px;
-    letter-spacing: 1.4px;
-    line-height: 14px;
-  }
-}
-@media (min-width: 1280px) {
-  .resume-label {
-    font-size: 10px;
-    letter-spacing: 1.8px;
-    line-height: 18px;
-  }
 }
 
 /* Print styles for resume */

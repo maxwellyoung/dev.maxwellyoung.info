@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AnimatedLink } from "@/components/ui/animated-link";
 
@@ -29,17 +29,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main id="main-content" className="min-h-screen bg-background text-foreground">
-      <div className="max-w-2xl mx-auto px-6 py-16 space-y-12">
+      <div className="max-w-2xl mx-auto px-6 py-12 sm:py-16 space-y-12">
         <header>
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-          >
-            &larr; Back
-          </Link>
+          <BackLink href="/" label="Back" />
           <div className="mt-8 flex items-end justify-between gap-6">
             <div>
-              <p className="mb-2 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 Auckland, Aotearoa
               </p>
               <h1 className="text-3xl font-medium">About</h1>
@@ -160,7 +155,7 @@ export default function AboutPage() {
             <AnimatedLink href="https://www.linkedin.com/in/maxwell-young-a55032125/" external className="inline-flex min-h-11 items-center">
               LinkedIn
             </AnimatedLink>
-            <AnimatedLink href="https://maxwell.silk.cx/" external className="inline-flex min-h-11 items-center">
+            <AnimatedLink href="https://maxwell.silk.cx/" external className="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2">
               Silk
             </AnimatedLink>
           </div>
@@ -171,7 +166,7 @@ export default function AboutPage() {
           <div className="flex flex-wrap gap-4 text-sm">
             <AnimatedLink href="/#projects" className="inline-flex min-h-11 items-center">Projects</AnimatedLink>
             <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center">Resume</AnimatedLink>
-            <AnimatedLink href="/apps" className="inline-flex min-h-11 items-center">Apps</AnimatedLink>
+            <AnimatedLink href="/apps" className="-mx-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2">Apps</AnimatedLink>
           </div>
         </section>
 

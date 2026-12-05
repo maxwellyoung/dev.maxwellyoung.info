@@ -62,14 +62,14 @@ export function OpenSourceProof() {
             </a>
 
             {contribution.highlightedPrs && contribution.highlightedPrs.length > 0 && (
-              <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0 text-xs">
                 {contribution.highlightedPrs.map((pr) => (
                   <a
                     key={pr.number}
                     href={pr.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-2 transition-colors hover:text-foreground hover:decoration-foreground/60"
+                    className="inline-flex min-h-11 items-center text-muted-foreground underline decoration-muted-foreground/30 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     {pr.label}
                     <span aria-hidden="true" className="ml-0.5">

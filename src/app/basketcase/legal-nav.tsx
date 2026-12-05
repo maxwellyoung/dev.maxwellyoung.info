@@ -21,7 +21,7 @@ export function BasketcaseLegalNav() {
             key={link.href}
             href={link.href}
             aria-current={current ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center transition-colors hover:text-foreground ${current ? "text-foreground" : ""}`}
+            className={`-mx-1.5 inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 transition-colors hover:text-foreground ${current ? "text-foreground" : ""}`}
           >
             {link.label}
           </Link>
