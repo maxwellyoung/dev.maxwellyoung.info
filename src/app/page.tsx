@@ -66,10 +66,10 @@ export default function Home() {
         <footer className="mt-6 border-t border-[hsl(var(--border))] pt-6 pb-4">
           <div className="flex flex-col gap-1 px-4 md:px-8">
             <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-0">
-              <AnimatedLink href="/about" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
+              <AnimatedLink href="/about" className="hit-x inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 About
               </AnimatedLink>
-              <AnimatedLink href="/craft" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
+              <AnimatedLink href="/craft" className="hit-x inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 Craft
               </AnimatedLink>
               <AnimatedLink href="/apps" className="hit-x inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">

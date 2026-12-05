@@ -16,12 +16,13 @@ export function BasketcaseLegalNav() {
     <nav className="flex items-center gap-4 text-sm text-[#071321]/60">
       {LINKS.map((link) => {
         const current = pathname === link.href;
+        const needsHitExpand = link.label === "Terms";
         return (
           <Link
             key={link.href}
             href={link.href}
             aria-current={current ? "page" : undefined}
-            className={`hit-x inline-flex min-h-11 items-center transition-colors hover:text-[#071321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6] ${current ? "font-medium text-[#071321]" : ""}`}
+            className={`${needsHitExpand ? "hit-x " : ""}inline-flex min-h-11 items-center transition-colors hover:text-[#071321] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6] ${current ? "font-medium text-[#071321]" : ""}`}
           >
             {link.label}
           </Link>

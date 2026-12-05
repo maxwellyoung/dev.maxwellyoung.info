@@ -81,14 +81,15 @@
   .text-text {
     color: hsl(var(--foreground));
   }
-  /* Expands horizontal touch area on short text links without shifting visual alignment or gaps. */
+  /* Expands horizontal touch area to >= 44px without shifting visual alignment or overlapping 16px gaps. */
   .hit-x {
     position: relative;
   }
   .hit-x::after {
     content: "";
     position: absolute;
-    inset: 0 -10px;
+    inset-block: 0;
+    inset-inline: min(-7px, calc((100% - 44px) / 2));
   }
   h1 {
     font-weight: 500;

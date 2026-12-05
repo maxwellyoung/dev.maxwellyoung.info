@@ -89,7 +89,6 @@ export function ProjectDetails({
                       className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-sm border border-white/15 bg-black/70 px-2 py-1 text-xs font-medium text-white backdrop-blur-sm"
                     >
                       <Maximize2 className="h-3 w-3" />
-                      <span className="sr-only">Expand screenshots</span>
                     </span>
                   </div>
                 </button>
