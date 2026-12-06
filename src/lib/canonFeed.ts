@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-05",
-  "sourceSyncedAt": "2026-12-05T23:43:57.988Z",
+  "generatedAt": "2026-12-06",
+  "sourceSyncedAt": "2026-12-06T00:14:54.922Z",
   "totalWorks": 6055,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-05T23:43:59.976Z",
-      "importAttemptAt": "2026-12-05T23:43:59.976Z",
+      "syncedAt": "2026-12-06T00:14:56.921Z",
+      "importAttemptAt": "2026-12-06T00:14:56.921Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-05T23:11:43.000Z",
-      "syncedAt": "2026-12-05T23:43:59.096Z",
-      "importAttemptAt": "2026-12-05T23:43:59.096Z",
+      "activityAt": "2026-12-05T23:52:07.000Z",
+      "syncedAt": "2026-12-06T00:14:55.940Z",
+      "importAttemptAt": "2026-12-06T00:14:55.940Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-05T23:43:57.988Z",
-      "importAttemptAt": "2026-12-05T23:43:57.988Z",
+      "syncedAt": "2026-12-06T00:14:54.922Z",
+      "importAttemptAt": "2026-12-06T00:14:54.922Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Don Toliver",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-05T23:43:58.417Z",
-      "syncedAt": "2026-12-05T23:43:58.452Z",
-      "importAttemptAt": "2026-12-05T23:43:58.452Z",
+      "activityAt": "2026-12-06T00:14:55.391Z",
+      "syncedAt": "2026-12-06T00:14:55.414Z",
+      "importAttemptAt": "2026-12-06T00:14:55.414Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=NITROUS%20Don%20Toliver%202026",
       "art": {
