@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-07",
-  "sourceSyncedAt": "2026-12-07T06:44:39.299Z",
+  "sourceSyncedAt": "2026-12-07T07:15:39.388Z",
   "totalWorks": 6059,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-07T06:44:41.216Z",
-      "importAttemptAt": "2026-12-07T06:44:41.216Z",
+      "syncedAt": "2026-12-07T07:15:41.298Z",
+      "importAttemptAt": "2026-12-07T07:15:41.298Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-07T06:35:33.000Z",
-      "syncedAt": "2026-12-07T06:44:40.391Z",
-      "importAttemptAt": "2026-12-07T06:44:40.391Z",
+      "activityAt": "2026-12-07T07:05:33.000Z",
+      "syncedAt": "2026-12-07T07:15:40.425Z",
+      "importAttemptAt": "2026-12-07T07:15:40.425Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-07T06:44:39.299Z",
-      "importAttemptAt": "2026-12-07T06:44:39.299Z",
+      "syncedAt": "2026-12-07T07:15:39.388Z",
+      "importAttemptAt": "2026-12-07T07:15:39.388Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Esther Kohl",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-07T06:44:39.728Z",
-      "syncedAt": "2026-12-07T06:44:39.750Z",
-      "importAttemptAt": "2026-12-07T06:44:39.750Z",
+      "activityAt": "2026-12-07T07:15:40.154Z",
+      "syncedAt": "2026-12-07T07:15:40.176Z",
+      "importAttemptAt": "2026-12-07T07:15:40.176Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Godziller%20-%20EP%20Esther%20Kohl%202026",
       "art": {
