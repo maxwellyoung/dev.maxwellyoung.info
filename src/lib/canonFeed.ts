@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-07",
-  "sourceSyncedAt": "2026-12-07T10:22:01.488Z",
+  "sourceSyncedAt": "2026-12-07T10:53:19.575Z",
   "totalWorks": 6061,
   "regionCount": 22,
   "regions": [
-    "Modern Alternative Sounds",
-    "Alternative Rock Essentials",
-    "Eclectic Pop & Electronic",
-    "Comedic Sci-Fi & Fantasy"
+    "Eclectic Pop & Hip-Hop",
+    "Mainstream Pop & Rock",
+    "Dramatic Musical Narratives",
+    "Alternative Rock Classics"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity — 52% through.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-03T13:51:15.259Z",
-      "syncedAt": "2026-12-07T10:22:03.454Z",
-      "importAttemptAt": "2026-12-07T10:22:03.454Z",
+      "syncedAt": "2026-12-07T10:53:21.540Z",
+      "importAttemptAt": "2026-12-07T10:53:21.540Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/688",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-07T07:41:31.000Z",
-      "syncedAt": "2026-12-07T10:22:02.488Z",
-      "importAttemptAt": "2026-12-07T10:22:02.488Z",
+      "syncedAt": "2026-12-07T10:53:20.785Z",
+      "importAttemptAt": "2026-12-07T10:53:20.785Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-07T10:22:01.488Z",
-      "importAttemptAt": "2026-12-07T10:22:01.488Z",
+      "syncedAt": "2026-12-07T10:53:19.575Z",
+      "importAttemptAt": "2026-12-07T10:53:19.575Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Esther Kohl",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-07T10:22:02.080Z",
-      "syncedAt": "2026-12-07T10:22:02.104Z",
-      "importAttemptAt": "2026-12-07T10:22:02.104Z",
+      "activityAt": "2026-12-07T10:53:20.722Z",
+      "syncedAt": "2026-12-07T10:53:20.746Z",
+      "importAttemptAt": "2026-12-07T10:53:20.746Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Godziller%20-%20EP%20Esther%20Kohl%202026",
       "art": {
