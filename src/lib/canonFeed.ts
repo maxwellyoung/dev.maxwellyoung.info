@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-08",
-  "sourceSyncedAt": "2026-12-08T21:33:02.251Z",
+  "sourceSyncedAt": "2026-12-08T22:04:02.260Z",
   "totalWorks": 6064,
   "regionCount": 22,
   "regions": [
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-08T21:33:09.924Z",
-      "importAttemptAt": "2026-12-08T21:33:09.924Z",
+      "syncedAt": "2026-12-08T22:04:23.802Z",
+      "importAttemptAt": "2026-12-08T22:04:23.802Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-08T18:22:31.000Z",
-      "syncedAt": "2026-12-08T21:33:03.418Z",
-      "importAttemptAt": "2026-12-08T21:33:03.418Z",
+      "syncedAt": "2026-12-08T22:04:03.502Z",
+      "importAttemptAt": "2026-12-08T22:04:03.502Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-08T09:10:48.007Z",
-      "syncedAt": "2026-12-08T21:33:02.251Z",
-      "importAttemptAt": "2026-12-08T21:33:02.251Z",
+      "syncedAt": "2026-12-08T22:04:02.260Z",
+      "importAttemptAt": "2026-12-08T22:04:02.260Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Junior Mesa",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-08T21:33:02.698Z",
-      "syncedAt": "2026-12-08T21:33:02.714Z",
-      "importAttemptAt": "2026-12-08T21:33:02.714Z",
+      "activityAt": "2026-12-08T22:04:03.069Z",
+      "syncedAt": "2026-12-08T22:04:03.090Z",
+      "importAttemptAt": "2026-12-08T22:04:03.090Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=eye%2Fspy%2Fskinwalker%20Junior%20Mesa%202026",
       "art": {
