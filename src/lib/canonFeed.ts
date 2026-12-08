@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-08",
-  "sourceSyncedAt": "2026-12-08T02:25:05.159Z",
+  "sourceSyncedAt": "2026-12-08T02:56:04.235Z",
   "totalWorks": 6063,
   "regionCount": 22,
   "regions": [
@@ -48,21 +48,22 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "jellyfin:c60cd96f86c8f5451cca1f6b40140015",
-      "verb": "watching",
-      "medium": "show",
-      "title": "Widow's Bay",
-      "creator": "Apple TV",
-      "note": "Recent watching activity — 78% through.",
-      "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-08T01:07:39.583Z",
-      "syncedAt": "2026-12-08T02:25:07.178Z",
-      "importAttemptAt": "2026-12-08T02:25:07.178Z",
+      "id": "letterboxd:primetime-2026",
+      "verb": "watched",
+      "medium": "movie",
+      "title": "Primetime",
+      "creator": "Lance Oppenheim",
+      "year": 2026,
+      "note": "A dated finish recorded in Canon.",
+      "evidenceSource": "letterboxd",
+      "activityAt": "2026-11-19T00:00:00.000Z",
+      "syncedAt": "2026-12-08T02:56:12.270Z",
+      "importAttemptAt": "2026-12-08T02:56:12.270Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/tv/270476",
+      "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
         "src": "/canon/watched.jpg",
-        "w": 245,
+        "w": 240,
         "h": 360
       }
     },
@@ -75,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-07T12:48:24.000Z",
-      "syncedAt": "2026-12-08T02:25:06.364Z",
-      "importAttemptAt": "2026-12-08T02:25:06.364Z",
+      "syncedAt": "2026-12-08T02:56:05.366Z",
+      "importAttemptAt": "2026-12-08T02:56:05.366Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-11-30T09:48:28.936Z",
-      "syncedAt": "2026-12-08T02:25:05.159Z",
-      "importAttemptAt": "2026-12-08T02:25:05.159Z",
+      "syncedAt": "2026-12-08T02:56:04.235Z",
+      "importAttemptAt": "2026-12-08T02:56:04.235Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Junior Mesa",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-08T02:25:05.928Z",
-      "syncedAt": "2026-12-08T02:25:05.950Z",
-      "importAttemptAt": "2026-12-08T02:25:05.950Z",
+      "activityAt": "2026-12-08T02:56:04.744Z",
+      "syncedAt": "2026-12-08T02:56:04.771Z",
+      "importAttemptAt": "2026-12-08T02:56:04.771Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=eye%2Fspy%2Fskinwalker%20Junior%20Mesa%202026",
       "art": {
