@@ -68,7 +68,7 @@ function createPdfContext(format: ResumePaperFormat = "a4"): PdfContext {
   return {
     pdf,
     format,
-    spacingScale: isLetter ? 0.92 : 1,
+    spacingScale: isLetter ? 0.945 : 1,
     pageWidth,
     pageHeight,
     marginLeft,
@@ -133,7 +133,7 @@ function writeWrappedText(
   for (const line of lines) {
     if (!pattern || !linkMap) {
       context.pdf.text(line, x, context.y);
-      context.y += lineHeight;
+      advance(context, lineHeight);
       continue;
     }
 
@@ -148,7 +148,7 @@ function writeWrappedText(
         cursor += context.pdf.getTextWidth(part);
       }
     }
-    context.y += lineHeight;
+    advance(context, lineHeight);
   }
 }
 
@@ -223,7 +223,7 @@ function writeHeader(context: PdfContext) {
     context.pageWidth - context.marginRight - titleWidth,
     context.y
   );
-  context.y += 15;
+  advance(context, 15);
 
   setFont(context, 8.6, "normal", context.colors.gray);
   writeLinkedLine(
@@ -238,7 +238,7 @@ function writeHeader(context: PdfContext) {
     context.marginLeft,
     context.y
   );
-  context.y += 14.5;
+  advance(context, 14.5);
 
   setFont(context, 9.2, "normal", context.colors.black);
   writeWrappedText(
@@ -248,7 +248,7 @@ function writeHeader(context: PdfContext) {
     context.contentWidth,
     12
   );
-  context.y += 4;
+  advance(context, 4);
 }
 
 function writeExperience(context: PdfContext) {
@@ -303,7 +303,7 @@ function writeExperience(context: PdfContext) {
       context.pageWidth - context.marginRight - dateWidth,
       context.y
     );
-    context.y += 11;
+    advance(context, 11);
 
     if (experience.summary) {
       setFont(context, 8.3, "normal", context.colors.gray);
@@ -314,7 +314,7 @@ function writeExperience(context: PdfContext) {
         context.contentWidth,
         10.2
       );
-      context.y += 1.5;
+      advance(context, 1.5);
     }
 
     setFont(context, 9, "normal", context.colors.black);
@@ -364,7 +364,7 @@ function writeSelectedWork(context: PdfContext) {
       context.pageWidth - context.marginRight - dateWidth,
       context.y
     );
-    context.y += 12.2;
+    advance(context, 12.2);
 
     setFont(context, 9, "normal", context.colors.black);
     writeWrappedText(
@@ -372,7 +372,7 @@ function writeSelectedWork(context: PdfContext) {
       work.summary,
       context.marginLeft,
       context.contentWidth,
-      11.1 * context.spacingScale,
+      11.1,
       work.inlineLinks
     );
     advance(context, 7);
@@ -385,7 +385,7 @@ function writeEducation(context: PdfContext) {
   for (const education of resumeData.education) {
     setFont(context, 9.4, "bold", context.colors.black);
     context.pdf.text(sanitizeForPDF(education.degree), context.marginLeft, context.y);
-    context.y += 11.5;
+    advance(context, 11.5);
 
     // Keep institution and graduation date inline on one left-aligned line so
     // ATS / Poppler pdftotext extraction preserves exact reading order before SKILLS.
@@ -400,7 +400,7 @@ function writeEducation(context: PdfContext) {
       context.marginLeft + institutionWidth,
       context.y
     );
-    context.y += 11;
+    advance(context, 11);
   }
 }
 
@@ -424,7 +424,7 @@ function writeSkillLine(
 
   lines.forEach((line, index) => {
     if (index > 0) {
-      context.y += lineHeight;
+      advance(context, lineHeight);
     }
     context.pdf.text(line, context.marginLeft + bodyOffset, context.y);
   });
@@ -435,7 +435,7 @@ function writeSkills(context: PdfContext) {
 
   for (const skillGroup of resumeData.skills) {
     writeSkillLine(context, `${skillGroup.category}: `, skillGroup.items, 11.5);
-    context.y += 12.5;
+    advance(context, 12.5);
   }
 }
 
@@ -482,5 +482,5 @@ export async function downloadResumePDF(
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

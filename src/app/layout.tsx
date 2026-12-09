@@ -114,7 +114,7 @@ export default function RootLayout({
       "https://www.ninetynine.digital",
       "https://maxwell.silk.cx/",
       "https://www.maxwellyoung.info",
-      "https://2026.maxwellyoung.info",
+      "https://x.com/ninetyninedigi",
     ],
     worksFor: [
       { "@type": "Organization", name: "Silk", url: "https://www.silk.cx" },

@@ -141,8 +141,8 @@ function ProjectRow({
 
             <div className="min-w-0 flex-1">
               <ProjectHoverPreview project={p}>
-                <div className="flex min-w-0 cursor-pointer items-baseline gap-3">
-                  <h3 className="flex-shrink-0 text-sm font-medium leading-tight text-foreground">
+                <div className="flex min-w-0 cursor-pointer flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                  <h3 className="min-w-0 break-words text-sm font-medium leading-tight text-foreground">
                     {p.name}
                   </h3>
                   <span className="text-xs text-muted-foreground sm:hidden">{p.launchStage}</span>

@@ -9,7 +9,7 @@ test("the homepage shows a curated selection of work and apps", () => {
   ]);
   assert.deepEqual(homepageApps.map((project) => project.slug), ["afterlight", "holdspace"]);
   assert.deepEqual(supportingProjects.map((project) => project.slug), [
-    "medicines-safety", "nova-shell", "default-index",
+    "medicines-safety", "default-index",
   ]);
 });
 

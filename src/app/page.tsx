@@ -23,7 +23,7 @@ export default function Home() {
               Maxwell Young
             </h1>
             <p className="mt-1 max-w-xl text-lg font-light leading-snug tracking-tight text-muted-foreground md:text-xl">
-              Product and design engineer across mobile, web, and backend systems.
+              Software and design engineer across mobile, web, and backend systems.
             </p>
           </motion.header>
 
@@ -32,8 +32,8 @@ export default function Home() {
               className="max-w-xl text-foreground"
               variants={item.fadeUp}
             >
-              Auckland-based software engineer shipping across mobile, web,
-              APIs, and background workers at{" "}
+              Auckland-based engineer shipping consumer apps, APIs, and
+              background workers at{" "}
               <AnimatedLink href="/case-study/silk">Silk</AnimatedLink> and the
               University of Auckland. Also an upstream contributor to{" "}
               <AnimatedLink href="#open-source">T3 Code</AnimatedLink> (15

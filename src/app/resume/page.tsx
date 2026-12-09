@@ -8,6 +8,7 @@ import { EducationItem } from "@/components/EducationItem";
 import { AnimatedLink } from "@/components/ui/animated-link";
 import { BackLink } from "@/components/BackLink";
 import { SiteFooter } from "@/components/SiteFooter";
+import type { ResumePaperFormat } from "@/lib/generateResumePDF";
 
 function renderSummaryWithLinks(
   text: string,
@@ -31,15 +32,18 @@ function renderSummaryWithLinks(
 }
 
 export default function Resume() {
-  const [downloadingFormat, setDownloadingFormat] = useState<"a4" | "letter" | null>(null);
+  const [downloadingFormat, setDownloadingFormat] = useState<ResumePaperFormat | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
 
-  const handleDownload = async (format: "a4" | "letter") => {
+  const handleDownload = async (format: ResumePaperFormat) => {
     setDownloadingFormat(format);
+    setDownloadError(null);
     try {
       const { downloadResumePDF } = await import("@/lib/generateResumePDF");
       await downloadResumePDF(format);
     } catch (error) {
       console.error("Failed to generate PDF:", error);
+      setDownloadError("Could not generate the PDF right now. Try again or use browser print.");
     } finally {
       setDownloadingFormat(null);
     }
@@ -49,11 +53,12 @@ export default function Resume() {
     <main id="main-content" className="relative mx-auto w-full max-w-2xl px-6 py-12 sm:py-16">
       <div className="hide-print mb-8 flex flex-wrap items-center justify-between gap-4">
         <BackLink href="/" label="Back" />
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => handleDownload("a4")}
             disabled={downloadingFormat !== null}
+            aria-busy={downloadingFormat === "a4"}
             className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
           >
             {downloadingFormat === "a4" ? "Generating…" : "Download PDF (A4)"}
@@ -62,12 +67,19 @@ export default function Resume() {
             type="button"
             onClick={() => handleDownload("letter")}
             disabled={downloadingFormat !== null}
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
+            aria-busy={downloadingFormat === "letter"}
+            aria-label="Download PDF (US Letter)"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
           >
-            {downloadingFormat === "letter" ? "Generating…" : "US Letter"}
+            {downloadingFormat === "letter" ? "Generating…" : "Download PDF (US Letter)"}
           </button>
         </div>
       </div>
+      {downloadError && (
+        <p role="alert" className="hide-print mb-6 text-xs text-muted-foreground">
+          {downloadError}
+        </p>
+      )}
 
       <header className="mb-10">
         <div className="flex items-center gap-4">

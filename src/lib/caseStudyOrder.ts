@@ -3,8 +3,9 @@ import { rankedProjects, selectedWorkProjects } from "./projects";
 
 /**
  * Case studies ordered with flagship selected work first (Silk -> Margin ->
- * SkillScan), followed by the rest of the owner's public ranked projects so
- * "Next project" leads a reader through the strongest work in sequence.
+ * Liner -> SkillScan), followed by the rest of the owner's public ranked
+ * projects so "Next project" leads a reader through the strongest work in
+ * sequence.
  */
 const prioritizedProjects = [
   ...selectedWorkProjects,

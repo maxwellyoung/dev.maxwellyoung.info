@@ -1052,7 +1052,7 @@ export const selectedWorkProjects = [
 export const homepageApps = independentApps.filter(
   (project) => project.slug === "afterlight" || project.slug === "holdspace",
 );
-export const supportingProjects = ["medicines-safety", "nova-shell", "default-index"]
+export const supportingProjects = ["medicines-safety", "default-index"]
   .map((slug) => rankedProjects.find((project) => project.slug === slug))
   .filter((project) => project !== undefined);
 
