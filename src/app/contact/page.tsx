@@ -49,6 +49,15 @@ export default function ContactPage() {
         </p>
 
         <div>
+          <h2 className="text-sm font-medium text-foreground mb-1">Availability</h2>
+          <p className="leading-relaxed">
+            Graduating in Computer Science (Dec 2026). Open to January 2027 product,
+            mobile, and web contract sprints (US Eastern time overlap) and full-time
+            NYC or US-remote product and design engineering roles.
+          </p>
+        </div>
+
+        <div>
           <h2 className="text-sm font-medium text-foreground mb-0.5">Email</h2>
           <TrackedActionLink
             href="mailto:maxwell@ninetynine.digital?subject=Project%20Inquiry"

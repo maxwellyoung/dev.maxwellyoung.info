@@ -31,32 +31,42 @@ function renderSummaryWithLinks(
 }
 
 export default function Resume() {
-  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadingFormat, setDownloadingFormat] = useState<"a4" | "letter" | null>(null);
 
-  const handleDownload = async () => {
-    setIsDownloading(true);
+  const handleDownload = async (format: "a4" | "letter") => {
+    setDownloadingFormat(format);
     try {
       const { downloadResumePDF } = await import("@/lib/generateResumePDF");
-      await downloadResumePDF();
+      await downloadResumePDF(format);
     } catch (error) {
       console.error("Failed to generate PDF:", error);
     } finally {
-      setIsDownloading(false);
+      setDownloadingFormat(null);
     }
   };
 
   return (
     <main id="main-content" className="relative mx-auto w-full max-w-2xl px-6 py-12 sm:py-16">
-      <div className="hide-print mb-8 flex items-center justify-between gap-4">
+      <div className="hide-print mb-8 flex flex-wrap items-center justify-between gap-4">
         <BackLink href="/" label="Back" />
-        <button
-          type="button"
-          onClick={handleDownload}
-          disabled={isDownloading}
-          className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
-        >
-          {isDownloading ? "Generating…" : "Download PDF"}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleDownload("a4")}
+            disabled={downloadingFormat !== null}
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
+          >
+            {downloadingFormat === "a4" ? "Generating…" : "Download PDF (A4)"}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleDownload("letter")}
+            disabled={downloadingFormat !== null}
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-sm border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:opacity-50"
+          >
+            {downloadingFormat === "letter" ? "Generating…" : "US Letter"}
+          </button>
+        </div>
       </div>
 
       <header className="mb-10">
