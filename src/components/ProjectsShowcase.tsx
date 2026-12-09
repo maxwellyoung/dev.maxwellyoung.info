@@ -14,6 +14,7 @@ import {
   supportingProjects,
 } from "@/lib/projects";
 import { OpenSourceProof } from "@/components/OpenSourceProof";
+import { appStoreRecordLine } from "@/lib/appStoreRecord";
 import { ProjectDetails } from "@/components/ProjectDetails";
 import { ChevronDown } from "lucide-react";
 import { container, item, spring } from "@/lib/motion";
@@ -383,6 +384,9 @@ export function ProjectsShowcase({ embedded = false }: ProjectsShowcaseProps) {
               emphasis="supporting"
             />
             <div className="px-2 md:px-3">
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {appStoreRecordLine()}
+              </p>
               <Link href="/apps" className={proofLinkClass}>
                 View all independent apps
               </Link>
