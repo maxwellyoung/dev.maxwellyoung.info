@@ -11,7 +11,7 @@ export interface AppStoreRecord {
 }
 
 export const appStoreRecord: AppStoreRecord = {
-  releases: 27,
+  releases: 28,
   liveApps: 5,
   since: "Nov 2025",
   fastestLaunch: { app: "doomscroll", days: 1 },
