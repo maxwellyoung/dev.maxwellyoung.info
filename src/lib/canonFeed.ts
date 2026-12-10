@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-10",
-  "sourceSyncedAt": "2026-12-10T17:37:29.368Z",
+  "sourceSyncedAt": "2026-12-10T18:08:39.159Z",
   "totalWorks": 6068,
   "regionCount": 22,
   "regions": [
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-10T17:37:38.891Z",
-      "importAttemptAt": "2026-12-10T17:37:38.891Z",
+      "syncedAt": "2026-12-10T18:08:48.799Z",
+      "importAttemptAt": "2026-12-10T18:08:48.799Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-10T01:56:55.000Z",
-      "syncedAt": "2026-12-10T17:37:30.407Z",
-      "importAttemptAt": "2026-12-10T17:37:30.407Z",
+      "syncedAt": "2026-12-10T18:08:39.786Z",
+      "importAttemptAt": "2026-12-10T18:08:39.786Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -90,8 +90,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-09T00:44:30.330Z",
-      "syncedAt": "2026-12-10T17:37:29.368Z",
-      "importAttemptAt": "2026-12-10T17:37:29.368Z",
+      "syncedAt": "2026-12-10T18:08:39.159Z",
+      "importAttemptAt": "2026-12-10T18:08:39.159Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -108,9 +108,9 @@ export const canonFeed: CanonFeed = {
       "creator": "@WAR",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-10T17:37:29.846Z",
-      "syncedAt": "2026-12-10T17:37:29.880Z",
-      "importAttemptAt": "2026-12-10T17:37:29.880Z",
+      "activityAt": "2026-12-10T18:08:39.628Z",
+      "syncedAt": "2026-12-10T18:08:39.704Z",
+      "importAttemptAt": "2026-12-10T18:08:39.704Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Cruelwrld%20%40WAR%202026",
       "art": {
