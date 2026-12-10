@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-10",
-  "sourceSyncedAt": "2026-12-10T01:33:58.835Z",
+  "sourceSyncedAt": "2026-12-10T02:05:16.872Z",
   "totalWorks": 6066,
   "regionCount": 22,
   "regions": [
-    "Contemporary Alternative",
-    "Diverse Music Styles",
-    "Classic Rock Essentials",
-    "Emotional Dramas & Horror"
+    "Eclectic Pop & Alternative",
+    "Classic Rock & Soul",
+    "Experimental Hip-Hop & Pop",
+    "Musical Dramas & Comedies"
   ],
   "now": [
     {
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-10T01:34:05.886Z",
-      "importAttemptAt": "2026-12-10T01:34:05.886Z",
+      "syncedAt": "2026-12-10T02:05:24.789Z",
+      "importAttemptAt": "2026-12-10T02:05:24.789Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -75,9 +75,9 @@ export const canonFeed: CanonFeed = {
       "creator": "KONAMI",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-10T01:33:36.000Z",
-      "syncedAt": "2026-12-10T01:33:59.532Z",
-      "importAttemptAt": "2026-12-10T01:33:59.532Z",
+      "activityAt": "2026-12-10T01:56:55.000Z",
+      "syncedAt": "2026-12-10T02:05:17.472Z",
+      "importAttemptAt": "2026-12-10T02:05:17.472Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -90,8 +90,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-09T00:44:30.330Z",
-      "syncedAt": "2026-12-10T01:33:58.835Z",
-      "importAttemptAt": "2026-12-10T01:33:58.835Z",
+      "syncedAt": "2026-12-10T02:05:16.872Z",
+      "importAttemptAt": "2026-12-10T02:05:16.872Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -108,9 +108,9 @@ export const canonFeed: CanonFeed = {
       "creator": "@WAR",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-10T01:33:59.752Z",
-      "syncedAt": "2026-12-10T01:33:59.782Z",
-      "importAttemptAt": "2026-12-10T01:33:59.782Z",
+      "activityAt": "2026-12-10T02:05:17.333Z",
+      "syncedAt": "2026-12-10T02:05:17.358Z",
+      "importAttemptAt": "2026-12-10T02:05:17.358Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Cruelwrld%20%40WAR%202026",
       "art": {
