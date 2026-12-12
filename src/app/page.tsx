@@ -23,7 +23,7 @@ export default function Home() {
               Maxwell Young
             </h1>
             <p className="mt-1 max-w-xl text-lg font-light leading-snug tracking-tight text-muted-foreground md:text-xl">
-              Software engineer across mobile, web, and backend systems.
+              Software and design engineer across mobile, web, and backend systems.
             </p>
           </motion.header>
 
@@ -32,8 +32,8 @@ export default function Home() {
               className="max-w-xl text-foreground"
               variants={item.fadeUp}
             >
-              Auckland-based software engineer shipping across mobile, web,
-              APIs, and background workers at{" "}
+              Auckland-based engineer shipping consumer apps, APIs, and
+              background workers at{" "}
               <AnimatedLink href="/case-study/silk">Silk</AnimatedLink> and the
               University of Auckland. Also an upstream contributor to{" "}
               <AnimatedLink href="#open-source">T3 Code</AnimatedLink> (15
@@ -49,6 +49,7 @@ export default function Home() {
             >
               <AnimatedLink href="/case-study/silk" className="inline-flex min-h-11 items-center text-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:decoration-foreground">Silk case study</AnimatedLink>
               <AnimatedLink href="/resume" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Resume</AnimatedLink>
+              <AnimatedLink href="/craft" className="hit-x inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Craft</AnimatedLink>
               <AnimatedLink href="#projects" className="hit-x inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Work</AnimatedLink>
               <AnimatedLink href="#open-source" className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">Open source</AnimatedLink>
               <AnimatedLink href="https://github.com/maxwellyoung" external className="inline-flex min-h-11 items-center text-muted-foreground hover:text-foreground">GitHub</AnimatedLink>
@@ -80,6 +81,9 @@ export default function Home() {
               </AnimatedLink>
               <AnimatedLink href="https://maxwell.silk.cx/" external className="hit-x inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 Silk
+              </AnimatedLink>
+              <AnimatedLink href="https://2026.maxwellyoung.info" external className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
+                2026 Ledger
               </AnimatedLink>
               <AnimatedLink href="/contact" className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
                 Contact

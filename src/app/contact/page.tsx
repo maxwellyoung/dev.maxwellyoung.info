@@ -49,6 +49,16 @@ export default function ContactPage() {
         </p>
 
         <div>
+          <h2 className="text-sm font-medium text-foreground mb-2">Availability</h2>
+          <p className="leading-relaxed">
+            Open to January 2027 product, mobile, and web contract sprints (US Eastern
+            overlap) and full-time NYC or US-remote software and design engineering
+            roles. Completed a BCIS (Software Development and Data Science) at AUT in
+            Nov 2026.
+          </p>
+        </div>
+
+        <div>
           <h2 className="text-sm font-medium text-foreground mb-0.5">Email</h2>
           <TrackedActionLink
             href="mailto:maxwell@ninetynine.digital?subject=Project%20Inquiry"
