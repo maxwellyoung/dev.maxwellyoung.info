@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-12",
-  "sourceSyncedAt": "2026-12-12T06:53:58.878Z",
+  "sourceSyncedAt": "2026-12-12T07:25:18.980Z",
   "totalWorks": 6089,
   "regionCount": 22,
   "regions": [
-    "Modern Alternative Hits",
-    "Eclectic Genre Fusion",
-    "Dramatic Romantic Tales",
-    "Emotional Rock Ballads"
+    "Contemporary Hip-Hop Fusion",
+    "Literary Fiction & Memoirs",
+    "Emotional Rock & Pop",
+    "Indie Adventure"
   ],
   "now": [
     {
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-12T06:54:06.776Z",
-      "importAttemptAt": "2026-12-12T06:54:06.776Z",
+      "syncedAt": "2026-12-12T07:25:26.373Z",
+      "importAttemptAt": "2026-12-12T07:25:26.373Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-10T01:56:55.000Z",
-      "syncedAt": "2026-12-12T06:54:00.355Z",
-      "importAttemptAt": "2026-12-12T06:54:00.355Z",
+      "syncedAt": "2026-12-12T07:25:20.178Z",
+      "importAttemptAt": "2026-12-12T07:25:20.178Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -90,8 +90,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-09T00:44:30.330Z",
-      "syncedAt": "2026-12-12T06:53:58.878Z",
-      "importAttemptAt": "2026-12-12T06:53:58.878Z",
+      "syncedAt": "2026-12-12T07:25:18.980Z",
+      "importAttemptAt": "2026-12-12T07:25:18.980Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -108,9 +108,9 @@ export const canonFeed: CanonFeed = {
       "creator": "George Barney Roberts",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-12T06:53:59.455Z",
-      "syncedAt": "2026-12-12T06:53:59.481Z",
-      "importAttemptAt": "2026-12-12T06:53:59.481Z",
+      "activityAt": "2026-12-12T07:25:19.446Z",
+      "syncedAt": "2026-12-12T07:25:19.479Z",
+      "importAttemptAt": "2026-12-12T07:25:19.479Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=gbr%2B%20-%20EP%20George%20Barney%20Roberts%202026",
       "art": {
