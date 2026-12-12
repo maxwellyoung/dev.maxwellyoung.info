@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-12",
-  "sourceSyncedAt": "2026-12-12T14:38:58.340Z",
+  "sourceSyncedAt": "2026-12-12T15:09:57.052Z",
   "totalWorks": 6089,
   "regionCount": 22,
   "regions": [
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-12T14:39:04.778Z",
-      "importAttemptAt": "2026-12-12T14:39:04.778Z",
+      "syncedAt": "2026-12-12T15:10:05.057Z",
+      "importAttemptAt": "2026-12-12T15:10:05.057Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-10T01:56:55.000Z",
-      "syncedAt": "2026-12-12T14:38:59.686Z",
-      "importAttemptAt": "2026-12-12T14:38:59.686Z",
+      "syncedAt": "2026-12-12T15:09:58.431Z",
+      "importAttemptAt": "2026-12-12T15:09:58.431Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2492670/"
     },
@@ -90,8 +90,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-09T00:44:30.330Z",
-      "syncedAt": "2026-12-12T14:38:58.340Z",
-      "importAttemptAt": "2026-12-12T14:38:58.340Z",
+      "syncedAt": "2026-12-12T15:09:57.052Z",
+      "importAttemptAt": "2026-12-12T15:09:57.052Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -101,18 +101,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:war--cruelwrld",
+      "id": "applemusic:george-barney-roberts--gbr-ep",
       "verb": "in rotation",
       "medium": "music",
-      "title": "Cruelwrld",
-      "creator": "@WAR",
+      "title": "gbr+",
+      "creator": "George Barney Roberts",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-12T14:38:58.785Z",
-      "syncedAt": "2026-12-12T14:38:58.816Z",
-      "importAttemptAt": "2026-12-12T14:38:58.816Z",
+      "activityAt": "2026-12-12T15:09:57.776Z",
+      "syncedAt": "2026-12-12T15:09:57.810Z",
+      "importAttemptAt": "2026-12-12T15:09:57.810Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=Cruelwrld%20%40WAR%202026",
+      "href": "https://music.apple.com/nz/search?term=gbr%2B%20-%20EP%20George%20Barney%20Roberts%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
