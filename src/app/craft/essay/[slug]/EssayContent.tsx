@@ -150,7 +150,7 @@ export function EssayContent({ essay }: EssayContentProps) {
               href="/craft#essays"
               className="inline-flex min-h-11 items-center space-x-2 text-sm text-accent underline-offset-4 hover:underline transition-colors group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4 motion-safe:group-hover:-translate-x-1 transition-transform" />
               <span>Back to all essays</span>
             </Link>
           </footer>

@@ -525,7 +525,7 @@ export function CaseStudyContent({ slug, study }: CaseStudyContentProps) {
               className="group inline-flex min-h-11 items-center gap-2 text-lg font-medium hover:text-accent transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
             >
               {next.title}
-              <ArrowLeft className="w-4 h-4 rotate-180 group-hover:translate-x-1 transition-transform" />
+              <ArrowLeft className="w-4 h-4 rotate-180 motion-safe:group-hover:translate-x-1 transition-transform" />
             </Link>
           </motion.div>
         )}

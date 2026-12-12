@@ -4,7 +4,7 @@ const springRows = [
 
 const timingRows = [
   { tier: "Feedback", range: "100-180ms", examples: "press states, hover color, icon changes" },
-  { tier: "State change", range: "220-320ms", examples: "project rows opening and closing" },
+  { tier: "State change", range: "220-320ms", examples: "project rows and the media shelf opening and closing" },
   { tier: "Context shift", range: "350-500ms", examples: "case study and essay entrances, logo reveals" },
 ];
 

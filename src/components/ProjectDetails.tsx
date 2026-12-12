@@ -195,7 +195,7 @@ export function ProjectDetails({
                 >
                   <Play className="mr-1.5 h-3.5 w-3.5" />
                   Watch feature
-                  <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                  <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 motion-safe:group-hover/cta:translate-x-0.5 motion-safe:group-hover/cta:-translate-y-0.5" />
                 </a>
               )}
               {showCaseStudyButton && project.caseStudySlug && (
@@ -215,7 +215,7 @@ export function ProjectDetails({
                   className="group/cta inline-flex min-h-11 items-center justify-center rounded-sm border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:justify-start"
                 >
                   App Store
-                  <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                  <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 motion-safe:group-hover/cta:translate-x-0.5 motion-safe:group-hover/cta:-translate-y-0.5" />
                 </a>
               )}
               {showAndroidButton && project.links?.android && (
@@ -226,7 +226,7 @@ export function ProjectDetails({
                   className="group/cta inline-flex min-h-11 items-center justify-center rounded-sm border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:justify-start"
                 >
                   Google Play
-                  <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                  <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 motion-safe:group-hover/cta:translate-x-0.5 motion-safe:group-hover/cta:-translate-y-0.5" />
                 </a>
               )}
               {showPrimaryLink && project.link &&
@@ -236,7 +236,7 @@ export function ProjectDetails({
                     className="group/cta inline-flex min-h-11 items-center justify-center rounded-sm border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:justify-start"
                   >
                     {linkLabel(project.link, project.launchStage)}
-                    <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                    <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 motion-safe:group-hover/cta:translate-x-0.5 motion-safe:group-hover/cta:-translate-y-0.5" />
                   </Link>
                 ) : (
                   <a
@@ -246,7 +246,7 @@ export function ProjectDetails({
                     className="group/cta inline-flex min-h-11 items-center justify-center rounded-sm border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:justify-start"
                   >
                     {linkLabel(project.link, project.launchStage)}
-                    <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+                    <ArrowUpRight className="ml-1 h-3 w-3 transition-transform duration-150 motion-safe:group-hover/cta:translate-x-0.5 motion-safe:group-hover/cta:-translate-y-0.5" />
                   </a>
                 ))}
               {showCodeButton && project.codeLink && (
@@ -257,7 +257,7 @@ export function ProjectDetails({
                   className="group/cta inline-flex min-h-11 items-center justify-center rounded-sm border border-[hsl(var(--border))] px-3 text-sm text-muted-foreground transition-colors duration-150 hover:border-accent/30 hover:bg-accent/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:justify-start"
                 >
                   Source
-                  <Github className="ml-1 h-3 w-3 transition-transform duration-150 group-hover/cta:translate-x-0.5" />
+                  <Github className="ml-1 h-3 w-3 transition-transform duration-150 motion-safe:group-hover/cta:translate-x-0.5" />
                 </a>
               )}
               {!project.link && (project.status === "WIP" || project.status === "Planned") && (

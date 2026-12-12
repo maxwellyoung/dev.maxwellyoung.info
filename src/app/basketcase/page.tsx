@@ -115,7 +115,7 @@ export default function BasketcasePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="mailto:maxwell@ninetynine.digital?subject=Basketcase%20early%20access"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#071321] px-4 text-sm font-medium text-[#f7f1e6] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#071321] px-4 text-sm font-medium text-[#f7f1e6] transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6]"
               >
                 Request early access
                 <ArrowUpRight className="h-4 w-4" />

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { canonFeed } from "@/lib/canonFeed";
 import {
@@ -55,6 +56,7 @@ export function CurrentlyInto() {
   const detailsId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const effectiveSelectedIndex = Math.min(selectedNowIndex, Math.max(0, now.length - 1));
   const selectedItem = now[effectiveSelectedIndex];
   const selectedSource = canonSourceName(selectedItem);
@@ -99,6 +101,7 @@ export function CurrentlyInto() {
       className="relative py-4"
     >
 
+      <h2 className="text-base font-normal">
       <button
         ref={toggleRef}
         type="button"
@@ -108,7 +111,7 @@ export function CurrentlyInto() {
           setInstant(event.detail === 0);
           setExpanded((current) => !current);
         }}
-        className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-sm px-2 py-2 text-left outline-none transition-transform active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
+        className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-sm px-2 py-2 text-left outline-none transition-transform motion-safe:active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
         style={{
           transitionDuration: instant ? "0ms" : "150ms",
           transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -132,6 +135,7 @@ export function CurrentlyInto() {
           />
         </span>
       </button>
+      </h2>
 
       <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-stretch">
         {/* the shelf — 2x2 grid on phone for full captions, shared baseline on desktop */}
@@ -172,7 +176,7 @@ export function CurrentlyInto() {
                         selectAndFocus(now.length - 1, event.currentTarget);
                       }
                     }}
-                    className={`relative rounded-[4px] outline-none transition-transform active:scale-[0.975] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:active:scale-100 ${
+                    className={`relative rounded-[4px] outline-none transition-transform motion-safe:active:scale-[0.975] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transform-none motion-reduce:transition-none ${
                       selected ? "-translate-y-1 shadow-[0_7px_18px_-9px_hsl(var(--foreground)/0.5)] ring-1 ring-[hsl(var(--accent))]/60 motion-reduce:translate-y-0" : ""
                     }`}
                     style={{
@@ -230,10 +234,11 @@ export function CurrentlyInto() {
         </div>
       </div>
 
-      {expanded ? (
+      <AnimatePresence initial={false}>
+        {expanded ? (
+        <ShelfPanel id={detailsId} instant={instant || shouldReduceMotion}>
         <div
-          id={detailsId}
-          className="mt-5 grid gap-5 border-t border-border/50 pt-5 sm:grid-cols-[minmax(0,1.35fr)_minmax(12rem,0.65fr)]"
+          className="grid gap-5 border-t border-border/50 pt-5 sm:grid-cols-[minmax(0,1.35fr)_minmax(12rem,0.65fr)]"
         >
           <section
             aria-labelledby={`${detailsId}-spotlight-title`}
@@ -297,7 +302,7 @@ export function CurrentlyInto() {
                     <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       Medium
                     </dt>
-                    <dd className="mt-1 truncate text-xs text-foreground">{selectedMedium}</dd>
+                    <dd className="mt-1 break-words text-xs text-foreground">{selectedMedium}</dd>
                   </div>
                   <div className="min-w-0">
                     <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
@@ -309,7 +314,7 @@ export function CurrentlyInto() {
                     <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       Activity
                     </dt>
-                    <dd className="mt-1 truncate text-xs text-foreground">{activityDate}</dd>
+                    <dd className="mt-1 break-words text-xs text-foreground">{activityDate}</dd>
                   </div>
                 </dl>
 
@@ -318,7 +323,7 @@ export function CurrentlyInto() {
                     href={selectedItem.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-xs font-medium text-[hsl(var(--accent))] outline-none transition-[color,transform] duration-150 ease-out hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-xs font-medium text-[hsl(var(--accent))] outline-none transition-[color,transform] duration-150 ease-out hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
                   >
                     {destinationLabel(selectedItem.href)}
                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -351,7 +356,7 @@ export function CurrentlyInto() {
                       setInstant(event.detail === 0);
                       setSelectedNowIndex(index);
                     }}
-                    className={`-mx-2 grid min-h-11 w-[calc(100%+1rem)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-left outline-none transition-[background-color,transform] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none ${
+                    className={`-mx-2 grid min-h-11 w-[calc(100%+1rem)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-left outline-none transition-[background-color,transform] motion-safe:active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none ${
                       selected
                         ? "bg-[hsl(var(--accent))]/10 text-foreground"
                         : "text-muted-foreground hover:bg-[hsl(var(--muted))]/35 hover:text-foreground"
@@ -422,7 +427,50 @@ export function CurrentlyInto() {
             </ul>
           </section>
         </div>
-      ) : null}
+        </ShelfPanel>
+        ) : null}
+      </AnimatePresence>
     </div>
+  );
+}
+
+// Same drawer timing as the project rows: open settles, close is quicker.
+const shelfOpenTransition = {
+  height: { duration: 0.3, ease: [0.32, 0.72, 0, 1] as const },
+  opacity: { duration: 0.2, ease: [0, 0, 0.2, 1] as const },
+};
+const shelfCloseTransition = {
+  height: { duration: 0.22, ease: [0.32, 0.72, 0, 1] as const },
+  opacity: { duration: 0.12, ease: [0.4, 0, 1, 1] as const },
+};
+
+function ShelfPanel({ id, instant, children }: { id: string; instant: boolean; children: ReactNode }) {
+  const isPresent = useIsPresent();
+  const [settled, setSettled] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  // A closing panel must not take focus or clicks while it collapses.
+  useEffect(() => {
+    ref.current?.toggleAttribute("inert", !isPresent);
+  }, [isPresent]);
+
+  return (
+    <motion.div
+      ref={ref}
+      id={id}
+      // Clipped only while the height moves, so focus rings and the rows that
+      // bleed into the gutter are not cut off once the panel is open.
+      className={settled && isPresent ? undefined : "overflow-hidden"}
+      initial={{ opacity: 0, height: 0 }}
+      animate={{ opacity: 1, height: "auto" }}
+      onAnimationComplete={() => setSettled(true)}
+      exit={{
+        opacity: 0,
+        height: 0,
+        transition: instant ? { duration: 0 } : shelfCloseTransition,
+      }}
+      transition={instant ? { duration: 0 } : shelfOpenTransition}
+    >
+      <div className="pt-5">{children}</div>
+    </motion.div>
   );
 }
