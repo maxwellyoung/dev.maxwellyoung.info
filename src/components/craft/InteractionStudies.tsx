@@ -114,6 +114,8 @@ function DownloadProgressStudy() {
   const [progress, setProgress] = useState(0);
   const [isDownloading, setIsDownloading] = useState(false);
   const shouldReduceMotion = useReducedMotion() ?? false;
+  const frame = useRef(0);
+  const done = useRef<ReturnType<typeof setTimeout>>();
 
   const startDownload = () => {
     // aria-disabled, not disabled: a disabled button drops keyboard focus to the page body.
@@ -121,17 +123,36 @@ function DownloadProgressStudy() {
     setIsDownloading(true);
     setProgress(0);
 
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          setTimeout(() => setIsDownloading(false), 500);
-          return 100;
-        }
-        return Math.min(100, prev + Math.random() * 15);
-      });
-    }, 200);
+    // One value drives the number and the fill, so they cannot disagree.
+    // The speed changes every 200ms to read like a real transfer.
+    let value = 0;
+    let rate = 0;
+    let last = performance.now();
+    let nextRateChange = last;
+    const step = (now: number) => {
+      if (now >= nextRateChange) {
+        rate = (Math.random() * 15) / 200;
+        nextRateChange = now + 200;
+      }
+      value = Math.min(100, value + rate * (now - last));
+      last = now;
+      setProgress(value);
+      if (value < 100) {
+        frame.current = requestAnimationFrame(step);
+      } else {
+        done.current = setTimeout(() => setIsDownloading(false), 400);
+      }
+    };
+    frame.current = requestAnimationFrame(step);
   };
+
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(frame.current);
+      clearTimeout(done.current);
+    },
+    [],
+  );
 
   return (
     <Study
@@ -153,10 +174,7 @@ function DownloadProgressStudy() {
         }
       >
         <div
-          className={`absolute inset-0 origin-left bg-accent/20 ease-linear motion-reduce:transition-none ${
-            // A restart snaps back to empty; only forward progress animates.
-            progress === 0 ? "" : "transition-transform duration-200"
-          }`}
+          className="absolute inset-0 origin-left bg-accent/20"
           style={{ transform: `scaleX(${Math.min(progress, 100) / 100})` }}
         />
 

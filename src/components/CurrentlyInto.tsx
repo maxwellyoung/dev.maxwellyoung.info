@@ -234,7 +234,7 @@ export function CurrentlyInto() {
         </div>
       </div>
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence initial={false} custom={instant || shouldReduceMotion}>
         {expanded ? (
         <ShelfPanel id={detailsId} instant={instant || shouldReduceMotion}>
         <div
@@ -446,7 +446,6 @@ const shelfCloseTransition = {
 
 function ShelfPanel({ id, instant, children }: { id: string; instant: boolean; children: ReactNode }) {
   const isPresent = useIsPresent();
-  const [settled, setSettled] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   // A closing panel must not take focus or clicks while it collapses.
   useEffect(() => {
@@ -457,20 +456,24 @@ function ShelfPanel({ id, instant, children }: { id: string; instant: boolean; c
     <motion.div
       ref={ref}
       id={id}
-      // Clipped only while the height moves, so focus rings and the rows that
-      // bleed into the gutter are not cut off once the panel is open.
-      className={settled && isPresent ? undefined : "overflow-hidden"}
+      // Clipped on the vertical axis only, so rows that bleed into the gutter
+      // keep their full width; the bottom slack leaves room for focus rings.
+      className="-mb-1.5 [overflow-x:visible] [overflow-y:clip]"
       initial={{ opacity: 0, height: 0 }}
       animate={{ opacity: 1, height: "auto" }}
-      onAnimationComplete={() => setSettled(true)}
-      exit={{
-        opacity: 0,
-        height: 0,
-        transition: instant ? { duration: 0 } : shelfCloseTransition,
+      // AnimatePresence keeps a leaving panel's old props, so how it was closed
+      // (keyboard or pointer) arrives through `custom`, not `instant`.
+      variants={{
+        closed: (closeInstantly: boolean) => ({
+          opacity: 0,
+          height: 0,
+          transition: closeInstantly ? { duration: 0 } : shelfCloseTransition,
+        }),
       }}
+      exit="closed"
       transition={instant ? { duration: 0 } : shelfOpenTransition}
     >
-      <div className="pt-5">{children}</div>
+      <div className="pb-1.5 pt-5">{children}</div>
     </motion.div>
   );
 }

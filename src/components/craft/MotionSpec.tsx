@@ -1,5 +1,5 @@
 const springRows = [
-  { name: "snappy", use: "press states, project row chevrons, carousel slides", value: "stiffness 500 / damping 35" },
+  { name: "snappy", use: "study button presses, project row chevrons, carousel slides", value: "stiffness 500 / damping 35" },
 ];
 
 const timingRows = [
