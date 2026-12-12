@@ -71,10 +71,10 @@ const maskStyle = (src: string) => ({
 });
 
 const monoLogoClass =
-  "absolute inset-0 bg-foreground opacity-55 transition duration-500 ease-out group-hover:scale-[0.98] group-hover:opacity-0 motion-reduce:transition-none";
+  "absolute inset-0 bg-foreground opacity-55 transition duration-500 ease-out motion-safe:group-hover:scale-[0.98] group-hover:opacity-0 motion-reduce:transition-none";
 
 const colorLogoClass =
-  "absolute inset-0 h-full w-full opacity-0 scale-[0.98] object-contain transition duration-500 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none";
+  "absolute inset-0 h-full w-full opacity-0 scale-[0.98] object-contain transition duration-500 ease-out motion-safe:group-hover:scale-100 group-hover:opacity-100 motion-reduce:transition-none";
 
 type CompanyLogoStudyProps = {
   className?: string;
@@ -110,7 +110,7 @@ export function CompanyLogoStudy({
             rel="noopener noreferrer"
             data-logo-source={logo.sourceHref}
             className={cn(
-              "group flex min-h-[112px] items-center justify-center p-5 transition duration-500 ease-out focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-h-[116px]",
+              "group flex min-h-[112px] items-center justify-center p-5 transition-colors duration-150 ease-out focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:min-h-[116px]",
               "rounded-md",
               logo.hoverSurfaceClassName
             )}
@@ -119,7 +119,7 @@ export function CompanyLogoStudy({
             <span
               aria-hidden="true"
               className={cn(
-                "relative block shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none",
+                "relative block shrink-0 transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none",
                 logo.logoBoxClassName
               )}
             >

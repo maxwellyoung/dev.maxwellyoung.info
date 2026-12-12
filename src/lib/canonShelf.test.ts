@@ -19,12 +19,12 @@ test("dated current activity needs a healthy source and bounded recency", () => 
 });
 test("stale library material stays useful without a current activity claim", () => {
   const [row] = canonShelfItems([{ ...item, verb: "playing", syncStatus: "error" }], now);
-  assert.equal(row.verb, "catalogued"); assert.ok(!row.note?.includes("playing now"));
+  assert.equal(row.verb, "catalog"); assert.ok(!row.note?.includes("playing now"));
   assert.equal(canonSyncState(row, now), "Import failed");
 });
 test("static HTML stays neutral until the actual clock verifies current activity", () => {
   assert.equal(canonShelfItems([item], now, false).length, 0);
-  assert.equal(canonShelfItems([{ ...item, verb: "playing" }], now, false)[0].verb, "catalogued");
+  assert.equal(canonShelfItems([{ ...item, verb: "playing" }], now, false)[0].verb, "catalog");
   assert.equal(canonShelfItems([{ ...item, verb: "watched" }], now, false)[0].verb, "watched");
 });
 test("known dated history survives a failed import; unknown dates remain unknown", () => {

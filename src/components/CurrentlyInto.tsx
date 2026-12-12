@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { canonFeed } from "@/lib/canonFeed";
 import {
@@ -55,6 +56,7 @@ export function CurrentlyInto() {
   const detailsId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const effectiveSelectedIndex = Math.min(selectedNowIndex, Math.max(0, now.length - 1));
   const selectedItem = now[effectiveSelectedIndex];
   const selectedSource = canonSourceName(selectedItem);
@@ -67,10 +69,13 @@ export function CurrentlyInto() {
   const importState = selectedItem ? canonSyncState(selectedItem, asOf) : "Import date unknown";
   const artVersion = generatedAt;
 
-  const selectRelativeItem = (direction: -1 | 1, keyboard = false) => {
-    setInstant(keyboard);
-    setSelectedNowIndex((current) => (current + direction + now.length) % now.length);
+  // Keyboard selection always moves focus with it, so the next key starts from the cover just selected.
+  const selectAndFocus = (next: number, target: HTMLElement) => {
+    setInstant(true);
+    setSelectedNowIndex(next);
     setExpanded(true);
+    target.closest("[aria-label='Canon media shelf']")
+      ?.querySelectorAll<HTMLButtonElement>("figure button")[next]?.focus();
   };
 
   useEffect(() => {
@@ -96,6 +101,7 @@ export function CurrentlyInto() {
       className="relative py-4"
     >
 
+      <h2 className="text-base font-normal">
       <button
         ref={toggleRef}
         type="button"
@@ -105,7 +111,7 @@ export function CurrentlyInto() {
           setInstant(event.detail === 0);
           setExpanded((current) => !current);
         }}
-        className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-sm px-2 py-2 text-left outline-none transition-transform active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
+        className="-mx-2 flex min-h-11 w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-sm px-2 py-2 text-left outline-none transition-transform motion-safe:active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
         style={{
           transitionDuration: instant ? "0ms" : "150ms",
           transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
@@ -129,6 +135,7 @@ export function CurrentlyInto() {
           />
         </span>
       </button>
+      </h2>
 
       <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-stretch">
         {/* the shelf — 2x2 grid on phone for full captions, shared baseline on desktop */}
@@ -157,23 +164,19 @@ export function CurrentlyInto() {
                     onKeyDown={(event) => {
                       if (event.key === "ArrowRight") {
                         event.preventDefault();
-                        selectRelativeItem(1, true);
+                        selectAndFocus((index + 1) % now.length, event.currentTarget);
                       } else if (event.key === "ArrowLeft") {
                         event.preventDefault();
-                        selectRelativeItem(-1, true);
+                        selectAndFocus((index - 1 + now.length) % now.length, event.currentTarget);
                       } else if (event.key === "Home") {
                         event.preventDefault();
-                        setInstant(true);
-                        setSelectedNowIndex(0);
-                        setExpanded(true);
+                        selectAndFocus(0, event.currentTarget);
                       } else if (event.key === "End") {
                         event.preventDefault();
-                        setInstant(true);
-                        setSelectedNowIndex(now.length - 1);
-                        setExpanded(true);
+                        selectAndFocus(now.length - 1, event.currentTarget);
                       }
                     }}
-                    className={`relative rounded-[4px] outline-none transition-transform active:scale-[0.975] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:active:scale-100 ${
+                    className={`relative rounded-[4px] outline-none transition-transform motion-safe:active:scale-[0.975] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transform-none motion-reduce:transition-none ${
                       selected ? "-translate-y-1 shadow-[0_7px_18px_-9px_hsl(var(--foreground)/0.5)] ring-1 ring-[hsl(var(--accent))]/60 motion-reduce:translate-y-0" : ""
                     }`}
                     style={{
@@ -193,8 +196,8 @@ export function CurrentlyInto() {
                         className="rounded-[3px] border border-border/60 object-cover"
                       />
                     ) : (
-                      <span className="flex h-full items-center justify-center rounded-[3px] border border-border/60 bg-[hsl(var(--muted))] p-1 text-center text-xs leading-tight text-muted-foreground">
-                        {item.title}
+                      <span className="flex h-full items-center justify-center rounded-[3px] border border-border/60 bg-[hsl(var(--muted))] p-2 text-center text-xs leading-tight text-muted-foreground">
+                        <span className="line-clamp-4">{item.title}</span>
                       </span>
                     )}
                     {selected ? (
@@ -202,7 +205,7 @@ export function CurrentlyInto() {
                     ) : null}
                   </button>
                 </div>
-                <figcaption className="mt-2 sm:h-16 sm:overflow-hidden">
+                <figcaption className="mt-2 sm:h-20 sm:overflow-hidden">
                   <p className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
                     {item.verb}
                   </p>
@@ -210,7 +213,7 @@ export function CurrentlyInto() {
                     {item.title}
                   </p>
                   {item.creator ? (
-                    <p className="text-xs text-muted-foreground sm:truncate">{item.creator}</p>
+                    <p className="text-xs text-muted-foreground sm:line-clamp-2">{item.creator}</p>
                   ) : null}
                 </figcaption>
               </figure>
@@ -222,7 +225,7 @@ export function CurrentlyInto() {
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 sm:min-w-[210px] sm:border-l sm:border-border/50 sm:pl-4">
           {regions.length >= 2 ? (
             <p className="max-w-[26rem] text-[13px] leading-relaxed text-muted-foreground">
-              <span className="text-foreground">{totalWorks.toLocaleString()} works catalogued</span>{" "}
+              <span className="text-foreground">{totalWorks.toLocaleString()} works cataloged</span>{" "}
               across film, games, books and music, somewhere between{" "}
               {regions[0].toLowerCase()} and {regions[1].toLowerCase()}.
             </p>
@@ -231,10 +234,11 @@ export function CurrentlyInto() {
         </div>
       </div>
 
-      {expanded ? (
+      <AnimatePresence initial={false} custom={instant || shouldReduceMotion}>
+        {expanded ? (
+        <ShelfPanel id={detailsId} instant={instant || shouldReduceMotion}>
         <div
-          id={detailsId}
-          className="mt-5 grid gap-5 border-t border-border/50 pt-5 sm:grid-cols-[minmax(0,1.35fr)_minmax(12rem,0.65fr)]"
+          className="grid gap-5 border-t border-border/50 pt-5 sm:grid-cols-[minmax(0,1.35fr)_minmax(12rem,0.65fr)]"
         >
           <section
             aria-labelledby={`${detailsId}-spotlight-title`}
@@ -298,7 +302,7 @@ export function CurrentlyInto() {
                     <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       Medium
                     </dt>
-                    <dd className="mt-1 truncate text-xs text-foreground">{selectedMedium}</dd>
+                    <dd className="mt-1 break-words text-xs text-foreground">{selectedMedium}</dd>
                   </div>
                   <div className="min-w-0">
                     <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
@@ -310,7 +314,7 @@ export function CurrentlyInto() {
                     <dt className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       Activity
                     </dt>
-                    <dd className="mt-1 truncate text-xs text-foreground">{activityDate}</dd>
+                    <dd className="mt-1 break-words text-xs text-foreground">{activityDate}</dd>
                   </div>
                 </dl>
 
@@ -319,7 +323,7 @@ export function CurrentlyInto() {
                     href={selectedItem.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-xs font-medium text-[hsl(var(--accent))] outline-none transition-[color,transform] duration-150 ease-out hover:text-foreground active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-xs font-medium text-[hsl(var(--accent))] outline-none transition-[color,transform] duration-150 ease-out hover:text-foreground motion-safe:active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none"
                   >
                     {destinationLabel(selectedItem.href)}
                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -352,7 +356,7 @@ export function CurrentlyInto() {
                       setInstant(event.detail === 0);
                       setSelectedNowIndex(index);
                     }}
-                    className={`-mx-2 grid min-h-11 w-[calc(100%+1rem)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-left outline-none transition-[background-color,transform] active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none ${
+                    className={`-mx-2 grid min-h-11 w-[calc(100%+1rem)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-sm px-2 py-1.5 text-left outline-none transition-[background-color,transform] motion-safe:active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transition-none ${
                       selected
                         ? "bg-[hsl(var(--accent))]/10 text-foreground"
                         : "text-muted-foreground hover:bg-[hsl(var(--muted))]/35 hover:text-foreground"
@@ -373,7 +377,7 @@ export function CurrentlyInto() {
             </div>
 
             <p className="mt-5 text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
-              Rated favourites
+              Rated favorites
             </p>
             <ol className="mt-2 space-y-2.5">
               {canonFeed.loves.map((love) => (
@@ -423,7 +427,53 @@ export function CurrentlyInto() {
             </ul>
           </section>
         </div>
-      ) : null}
+        </ShelfPanel>
+        ) : null}
+      </AnimatePresence>
     </div>
+  );
+}
+
+// Same drawer timing as the project rows: open settles, close is quicker.
+const shelfOpenTransition = {
+  height: { duration: 0.3, ease: [0.32, 0.72, 0, 1] as const },
+  opacity: { duration: 0.2, ease: [0, 0, 0.2, 1] as const },
+};
+const shelfCloseTransition = {
+  height: { duration: 0.22, ease: [0.32, 0.72, 0, 1] as const },
+  opacity: { duration: 0.12, ease: [0.4, 0, 1, 1] as const },
+};
+
+function ShelfPanel({ id, instant, children }: { id: string; instant: boolean; children: ReactNode }) {
+  const isPresent = useIsPresent();
+  const ref = useRef<HTMLDivElement>(null);
+  // A closing panel must not take focus or clicks while it collapses.
+  useEffect(() => {
+    ref.current?.toggleAttribute("inert", !isPresent);
+  }, [isPresent]);
+
+  return (
+    <motion.div
+      ref={ref}
+      id={id}
+      // Clipped on the vertical axis only, so rows that bleed into the gutter
+      // keep their full width; the bottom slack leaves room for focus rings.
+      className="-mb-1.5 [overflow-x:visible] [overflow-y:clip]"
+      initial={{ opacity: 0, height: 0 }}
+      animate={{ opacity: 1, height: "auto" }}
+      // AnimatePresence keeps a leaving panel's old props, so how it was closed
+      // (keyboard or pointer) arrives through `custom`, not `instant`.
+      variants={{
+        closed: (closeInstantly: boolean) => ({
+          opacity: 0,
+          height: 0,
+          transition: closeInstantly ? { duration: 0 } : shelfCloseTransition,
+        }),
+      }}
+      exit="closed"
+      transition={instant ? { duration: 0 } : shelfOpenTransition}
+    >
+      <div className="pb-1.5 pt-5">{children}</div>
+    </motion.div>
   );
 }

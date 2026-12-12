@@ -35,7 +35,7 @@ export function canonShelfItems(items: readonly CanonNowItem[], now = Date.now()
     const healthy = canonSyncState(item, now) === "Import checked" || item.evidenceSource === "manual";
     if (recent && healthy) return [item];
     if (item.verb === "watching") return [];
-    return [{ ...item, medium: item.medium ?? item.verb, verb: "catalogued", note: "From the Canon catalog. Current activity is not verified." }];
+    return [{ ...item, medium: item.medium ?? item.verb, verb: "catalog", note: "From the Canon catalog. Current activity is not verified." }];
   });
 }
 

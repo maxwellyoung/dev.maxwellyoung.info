@@ -85,7 +85,7 @@ function ProjectRow({
         className={`
           relative w-full max-w-full rounded-md text-left px-2 md:px-3 ${isFlagship ? "py-3.5" : "py-2.5"}
           transition-[background-color,transform] duration-150 ease-out
-          hover:bg-[hsl(var(--muted))]/40 active:scale-[0.99]
+          hover:bg-[hsl(var(--muted))]/40 motion-safe:active:scale-[0.99]
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent
         `}
       >

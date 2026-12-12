@@ -23,7 +23,7 @@ export function BackLink({
     >
       <ArrowLeft
         aria-hidden="true"
-        className="h-4 w-4 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transition-none"
+        className="h-4 w-4 transition-transform duration-150 motion-safe:group-hover:-translate-x-0.5 motion-reduce:transition-none"
       />
       <span>{label}</span>
     </Link>

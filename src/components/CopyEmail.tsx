@@ -17,7 +17,7 @@ export function CopyEmail({ email, className = "", showEmail = true }: CopyEmail
     <button
       type="button"
       onClick={() => copy(email)}
-      className={`group inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-sm text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${className}`}
+      className={`group inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${className}`}
       aria-label={status === "copied" ? "Email copied!" : `Copy email: ${email}`}
     >
       {showEmail && (
