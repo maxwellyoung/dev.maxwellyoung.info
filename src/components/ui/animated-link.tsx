@@ -78,7 +78,7 @@ const AccentLink = forwardRef<HTMLAnchorElement, AccentLinkProps>(
         <span>{children}</span>
         {arrow && (
           <span
-            className="text-accent transition-transform duration-200 group-hover:translate-x-0.5"
+            className="text-accent transition-transform duration-150 group-hover:translate-x-0.5"
             style={{ transitionTimingFunction: "cubic-bezier(0.22, 0.68, 0, 1)" }}
           >
             →

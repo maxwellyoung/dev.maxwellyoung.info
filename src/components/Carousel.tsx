@@ -83,7 +83,7 @@ export default function Carousel({ images, onClose }: CarouselProps) {
     return () => document.removeEventListener("keydown", handleKeyPress);
   }, [index, images.length, onClose]);
 
-  const buttonClasses = `absolute top-1/2 -translate-y-1/2 z-20 hidden h-10 w-10 items-center justify-center rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:flex ${
+  const buttonClasses = `absolute top-1/2 -translate-y-1/2 z-20 hidden h-10 w-10 items-center justify-center rounded-full transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:flex ${
     isDark ? "bg-white/10 hover:bg-white/20" : "bg-black/10 hover:bg-black/20"
   }`;
   const iconClasses = `h-6 w-6 ${isDark ? "text-white" : "text-black"}`;
@@ -108,7 +108,7 @@ export default function Carousel({ images, onClose }: CarouselProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={shouldReduceMotion ? { duration: 0 } : undefined}
-          className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-20 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+          className={`absolute right-4 top-[max(1rem,env(safe-area-inset-top))] z-20 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
             isDark
               ? "bg-white/10 hover:bg-white/20"
               : "bg-black/10 hover:bg-black/20"
@@ -181,7 +181,7 @@ export default function Carousel({ images, onClose }: CarouselProps) {
             // A 44px hit area around the 8px dot, so it can be tapped.
             className="group flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span aria-hidden="true" className={`h-2 w-2 rounded-full transition-all duration-200 group-hover:scale-125 ${
+            <span aria-hidden="true" className={`h-2 w-2 rounded-full transition-all duration-150 group-hover:scale-125 ${
               i === index
                 ? isDark
                   ? "bg-white"

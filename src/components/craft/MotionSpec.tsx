@@ -33,7 +33,7 @@ export function MotionSpec() {
         </ul>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
           Softer springs are defined for scroll reveals but sit idle: content does not animate in
-          as you scroll, so every page reads the same before JavaScript loads.
+          as you scroll.
         </p>
       </div>
 
@@ -55,8 +55,8 @@ export function MotionSpec() {
       <div className="space-y-2">
         <p className="text-xs uppercase tracking-wider text-muted-foreground">Reduced motion</p>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
-          If reduced motion is enabled, transitions become opacity-first with duration collapse.
-          No drag-dependent interactions are required to complete core flows.
+          With reduced motion on, movement is removed and most changes are instant; a few keep a
+          short fade. No drag-dependent interactions are required to complete core flows.
         </p>
       </div>
     </section>

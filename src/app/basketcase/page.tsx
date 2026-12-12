@@ -124,7 +124,7 @@ export default function BasketcasePage() {
                 href="https://www.ninetynine.digital"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#071321]/[0.18] px-4 text-sm font-medium text-[#071321] transition-colors duration-200 hover:border-[#1177d5]/50 hover:text-[#0b5fae] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6]"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#071321]/[0.18] px-4 text-sm font-medium text-[#071321] transition-colors duration-150 hover:border-[#1177d5]/50 hover:text-[#0b5fae] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1177d5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f7f1e6]"
               >
                 ninetynine.digital
                 <ArrowUpRight className="h-4 w-4" />

@@ -19,7 +19,7 @@ export function SiteFooter() {
           <Link
             key={link.href}
             href={link.href}
-            className="inline-flex min-h-11 items-center justify-center border-border/60 px-3 transition-colors duration-300 hover:bg-muted/30 hover:text-foreground focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent max-sm:[&:nth-child(odd)]:border-r max-sm:[&:nth-child(-n+4)]:border-b sm:border-r sm:last:border-r-0"
+            className="inline-flex min-h-11 items-center justify-center border-border/60 px-3 transition-colors duration-150 hover:bg-muted/30 hover:text-foreground focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent max-sm:[&:nth-child(odd)]:border-r max-sm:[&:nth-child(-n+4)]:border-b sm:border-r sm:last:border-r-0"
           >
             {link.label}
           </Link>

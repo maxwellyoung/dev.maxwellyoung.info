@@ -68,7 +68,7 @@ tune it in code, with the thing in my hand, rather than describing it and handin
     title: "Motion Grammar for Humane Interfaces",
     slug: "motion-grammar-for-humane-interfaces",
     excerpt:
-      "The small set of durations and springs this site's motion draws from, and why one shared set matters more than any single value.",
+      "The small set of durations and springs this site defines, and why one shared set matters more than any single value.",
     date: "2026-01-28",
     category: "Design Systems",
     featured: false,
@@ -86,16 +86,17 @@ sheet or a page, takes 350–500ms.
 
 On this site the grammar lives in one file: duration tokens of 100, 150, 250 and 400ms for
 everyday work, 600ms kept for rare large moves, and six named springs. A button press uses
-snappy; the softer springs are kept for scroll reveals, which are switched off. Most components start from a token. The
-exceptions are tuned by hand on purpose: the studies on the Craft page exaggerate their
-springs so the behavior is easy to see, and the project rows use the timed curve described
-in the first essay.
+snappy; the softer springs are kept for scroll reveals, which are switched off. Presses in
+the studies, project row chevrons and carousel slides use the snappy spring; most other
+timings are set where they are used. Two are tuned by hand on purpose: the studies on the
+Craft page exaggerate their springs so the behavior is easy to see, and the project rows
+use the timed curve described in the first essay.
 
 ## Three Rules
 
 1. **Every animation has a job**: feedback, orientation or continuity. If it has none, it goes.
 2. **Related changes move alike**: the same kind of change gets the same token.
-3. **Reduced motion is respected**: with it on, movement and stagger are removed and only opacity still fades.`,
+3. **Reduced motion is respected**: with it on, movement and stagger are removed and most changes are instant; a few keep a short fade.`,
   },
   {
     title: "The Typography System Behind Strawhouse",

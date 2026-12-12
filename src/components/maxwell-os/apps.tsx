@@ -175,7 +175,7 @@ export const WorkApp = ({ slug }: { slug?: string }) => <Catalog projects={workP
 export const AppsApp = ({ slug }: { slug?: string }) => <Catalog projects={independentApps} slug={slug} kind="apps" />;
 
 // ---------------------------------------------------------------- Shelf
-const VERB: Record<string, string> = { watched: "Watched", watching: "Watching", playing: "Playing", reading: "Reading", "in rotation": "In rotation", catalogued: "From the catalog" };
+const VERB: Record<string, string> = { watched: "Watched", watching: "Watching", playing: "Playing", reading: "Reading", "in rotation": "In rotation", catalog: "From the catalog" };
 
 export function Shelf() {
   const items = canonShelfItems(canonFeed.now);
