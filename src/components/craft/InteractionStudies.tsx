@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { Heart, Download, Share, Play, Pause, Mail, Link2, Bookmark, MessageCircle, Check } from "lucide-react";
-import { duration, tap } from "@/lib/motion";
+import { duration, spring, tap } from "@/lib/motion";
 
 export function InteractionStudies() {
   return (
@@ -71,6 +71,7 @@ function LikeButtonStudy() {
           setCount(isLiked ? count - 1 : count + 1);
         }}
         whileTap={shouldReduceMotion ? undefined : tap.deep}
+          transition={spring.snappy}
         className="group flex min-h-11 min-w-11 items-center space-x-2 rounded-md px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         aria-label={isLiked ? `${count} likes, unlike` : `${count} likes, like`}
         aria-pressed={isLiked}
@@ -165,6 +166,7 @@ function DownloadProgressStudy() {
         aria-disabled={isDownloading}
         className="relative min-h-11 min-w-[160px] overflow-hidden rounded-lg border border-accent/20 bg-accent/10 px-6 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         whileTap={shouldReduceMotion ? undefined : tap.press}
+        transition={spring.snappy}
         aria-label={
           isDownloading
             ? `Downloading ${Math.round(progress)}%`
@@ -265,15 +267,21 @@ function ShareMenuStudy() {
             setIsOpen(!isOpen);
           }}
           whileTap={shouldReduceMotion ? undefined : tap.deep}
+          transition={spring.snappy}
           className="min-h-11 min-w-11 rounded-full border border-accent/20 bg-accent/10 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           aria-label={isOpen ? "Close share menu" : "Open share menu"}
           aria-expanded={isOpen}
         >
-          {picked ? (
-            <Check className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Share className="h-5 w-5" aria-hidden="true" />
-          )}
+          <span className="relative block h-5 w-5">
+            <Share
+              className={`absolute inset-0 h-5 w-5 transition-opacity duration-150 ${picked ? "opacity-0" : "opacity-100"}`}
+              aria-hidden="true"
+            />
+            <Check
+              className={`absolute inset-0 h-5 w-5 transition-opacity duration-150 ${picked ? "opacity-100" : "opacity-0"}`}
+              aria-hidden="true"
+            />
+          </span>
         </motion.button>
         <span className="sr-only" aria-live="polite">
           {picked ? `${picked} selected` : ""}
@@ -340,7 +348,7 @@ function ShareMenuPanel({
             transition={reduceMotion
               ? { duration: duration.instant }
               : { delay: item.delay, type: "spring", stiffness: 400, damping: 25 }}
-            className="flex min-h-11 w-full items-center space-x-3 rounded px-3 py-2 text-left text-sm hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+            className="flex min-h-11 w-full items-center space-x-3 rounded px-3 py-2 text-left text-sm transition-colors duration-150 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
             <span>{item.label}</span>
@@ -392,6 +400,7 @@ function PlaybackControlStudy() {
             setIsPlaying(!isPlaying);
           }}
           whileTap={shouldReduceMotion ? undefined : tap.deep}
+          transition={spring.snappy}
           className="relative min-h-11 min-w-11 overflow-hidden rounded-full border border-accent/20 bg-accent/10 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           aria-label={isPlaying ? "Pause" : "Play"}
         >

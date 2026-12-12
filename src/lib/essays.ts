@@ -43,7 +43,7 @@ const overshooting = {
 // Arrives a little later and stops without overshoot
 const settled = {
   stiffness: 200,
-  damping: 25,
+  damping: 29,
   mass: 1,
 }
 \`\`\`
