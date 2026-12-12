@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
-import { Heart, Download, Share, Play, Pause, Mail, Link2, Bookmark, MessageCircle } from "lucide-react";
+import { Heart, Download, Share, Play, Pause, Mail, Link2, Bookmark, MessageCircle, Check } from "lucide-react";
 import { duration, tap } from "@/lib/motion";
 
 export function InteractionStudies() {
@@ -13,6 +13,7 @@ export function InteractionStudies() {
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
           Small working demos of feedback and state changes. Sharing, downloads
           and playback are simulated; the motion is the part being shown.
+          Springs here are exaggerated so the behavior is easy to see.
         </p>
       </div>
 
@@ -29,10 +30,13 @@ export function InteractionStudies() {
 function Study({
   title,
   note,
+  stageClassName = "py-8 items-center",
   children,
 }: {
   title: string;
   note: string;
+  /** Padding and alignment of the demo area; a study that opens something reserves room for it here. */
+  stageClassName?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -41,7 +45,7 @@ function Study({
         <h3 className="text-sm font-medium text-foreground">{title}</h3>
         <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{note}</p>
       </div>
-      <div className="py-8 flex items-center justify-center border-t border-[hsl(var(--border))]/50">
+      <div className={`flex justify-center border-t border-[hsl(var(--border))]/50 ${stageClassName}`}>
         {children}
       </div>
     </div>
@@ -75,17 +79,17 @@ function LikeButtonStudy() {
           className="relative"
         >
           <Heart
-            className={`h-6 w-6 transition-colors duration-200 ${
+            className={`h-6 w-6 transition-colors duration-150 ${
               isLiked ? "fill-accent text-accent" : "text-muted-foreground"
             }`}
             aria-hidden="true"
           />
           {isLiked && !shouldReduceMotion && (
             <motion.div
-              initial={{ scale: 1, opacity: 0.3 }}
-              animate={{ scale: 1.35, opacity: 0 }}
+              initial={{ scale: 1, opacity: 0.6 }}
+              animate={{ scale: 1.8, opacity: 0 }}
               transition={{ duration: duration.slow }}
-              className="absolute inset-0 bg-accent rounded-full opacity-30"
+              className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent"
             />
           )}
         </motion.div>
@@ -93,8 +97,8 @@ function LikeButtonStudy() {
           key={count}
           initial={{ y: shouldReduceMotion ? 0 : -10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 300, damping: 15 }}
-          className="text-sm font-medium"
+          transition={shouldReduceMotion ? { duration: duration.instant } : { type: "spring", stiffness: 300, damping: 15 }}
+          className="text-sm font-medium tabular-nums"
         >
           {count}
         </motion.span>
@@ -146,13 +150,18 @@ function DownloadProgressStudy() {
         }
       >
         <div
-          className="absolute inset-0 origin-left rounded-lg bg-accent/20 transition-transform duration-200 ease-linear motion-reduce:transition-none"
+          className="absolute inset-0 origin-left bg-accent/20 transition-transform duration-200 ease-linear motion-reduce:transition-none"
           style={{ transform: `scaleX(${Math.min(progress, 100) / 100})` }}
         />
 
         <div className="relative flex items-center justify-center space-x-2">
-          <Download className="h-4 w-4" aria-hidden="true" />
-          <span className="font-medium">
+          {!isDownloading && progress === 100 ? (
+            <Check className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Download className="h-4 w-4" aria-hidden="true" />
+          )}
+          {/* Fixed width and tabular figures: the icon holds still while the label counts. */}
+          <span className="min-w-[4.75rem] text-left font-medium tabular-nums">
             {isDownloading
               ? `${Math.round(progress)}%`
               : progress === 100
@@ -170,18 +179,35 @@ function DownloadProgressStudy() {
 
 function ShareMenuStudy() {
   const [isOpen, setIsOpen] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion() ?? false;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
+  // Listen on the document: Safari does not focus a clicked button, so a handler on the wrapper would miss Escape.
   useEffect(() => {
     if (!isOpen) return;
     const closeOnOutside = (event: PointerEvent) => {
       if (!wrapperRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      triggerRef.current?.focus();
+    };
     document.addEventListener("pointerdown", closeOnOutside);
-    return () => document.removeEventListener("pointerdown", closeOnOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (!picked) return;
+    const timer = setTimeout(() => setPicked(null), 1400);
+    return () => clearTimeout(timer);
+  }, [picked]);
 
   const menuItems = [
     { icon: Mail, label: "Email", delay: 0 },
@@ -194,14 +220,14 @@ function ShareMenuStudy() {
     <Study
       title="Share Menu"
       note="Items arrive 40ms apart on a spring. Escape or a click outside closes the menu."
+      // The menu drops into room this stage keeps free, so it never covers the note or a neighbouring study.
+      stageClassName="pt-8 pb-56 items-start"
     >
       <div
         ref={wrapperRef}
         className="relative"
-        onKeyDown={(event) => {
-          if (event.key !== "Escape" || !isOpen) return;
-          setIsOpen(false);
-          triggerRef.current?.focus();
+        onBlur={(event) => {
+          if (!wrapperRef.current?.contains(event.relatedTarget as Node | null) && event.relatedTarget) setIsOpen(false);
         }}
       >
         <motion.button
@@ -213,8 +239,15 @@ function ShareMenuStudy() {
           aria-label={isOpen ? "Close share menu" : "Open share menu"}
           aria-expanded={isOpen}
         >
-          <Share className="h-5 w-5" aria-hidden="true" />
+          {picked ? (
+            <Check className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Share className="h-5 w-5" aria-hidden="true" />
+          )}
         </motion.button>
+        <span className="sr-only" aria-live="polite">
+          {picked ? `${picked} selected` : ""}
+        </span>
 
         <AnimatePresence>
           {isOpen && (
@@ -227,7 +260,7 @@ function ShareMenuStudy() {
               transition={shouldReduceMotion
                 ? { duration: 0.1 }
                 : { duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-              className="absolute bottom-full mb-2 left-1/2 origin-bottom bg-card border border-border rounded-lg p-2 min-w-[140px] shadow-md"
+              className="absolute top-full mt-2 left-1/2 origin-top bg-card border border-border rounded-lg p-2 min-w-[140px] shadow-md"
             >
               {menuItems.map((item) => {
                 const Icon = item.icon;
@@ -235,14 +268,16 @@ function ShareMenuStudy() {
                   <motion.button
                     type="button"
                     key={item.label}
+                    onClick={() => {
+                      setPicked(item.label);
+                      setIsOpen(false);
+                      triggerRef.current?.focus();
+                    }}
                     initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: shouldReduceMotion ? 0 : item.delay,
-                      type: "spring",
-                      stiffness: 400,
-                      damping: 25,
-                    }}
+                    transition={shouldReduceMotion
+                      ? { duration: duration.instant }
+                      : { delay: item.delay, type: "spring", stiffness: 400, damping: 25 }}
                     className="flex min-h-11 w-full items-center space-x-3 rounded px-3 py-2 text-left text-sm hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />

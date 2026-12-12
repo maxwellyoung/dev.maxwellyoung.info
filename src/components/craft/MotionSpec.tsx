@@ -1,14 +1,13 @@
 const springRows = [
-  { name: "snappy", use: "buttons, toggles, immediate feedback", value: "stiffness 500 / damping 35" },
-  { name: "default", use: "general UI state transitions", value: "stiffness 300 / damping 30" },
-  { name: "gentle", use: "content reveal, structural transitions", value: "stiffness 170 / damping 26" },
-  { name: "soft", use: "large movement, modal context shifts", value: "stiffness 120 / damping 20" },
+  { name: "snappy", use: "press states, project rows, the carousel", value: "stiffness 500 / damping 35" },
+  { name: "default", use: "card and list reveals", value: "stiffness 300 / damping 30" },
+  { name: "gentle", use: "content arriving on scroll, case-study sections", value: "stiffness 170 / damping 26" },
 ];
 
 const timingRows = [
   { tier: "Feedback", range: "100-180ms", examples: "press states, icon state changes" },
-  { tier: "State change", range: "220-320ms", examples: "panel expand/collapse, route transitions" },
-  { tier: "Context shift", range: "350-500ms", examples: "modal enters, large layout shifts" },
+  { tier: "State change", range: "220-320ms", examples: "project rows opening, hover color, fades" },
+  { tier: "Context shift", range: "350-500ms", examples: "case study and essay entrances, logo reveals" },
 ];
 
 export function MotionSpec() {
@@ -17,7 +16,7 @@ export function MotionSpec() {
       <div>
         <h2 className="text-xl font-medium mb-2">Motion Spec</h2>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
-          The motion tokens this site runs on. Constraints, not flourishes.
+          The springs and timing tiers this site runs on. Constraints, not flourishes.
         </p>
       </div>
 

@@ -63,6 +63,11 @@
   * {
     @apply border-border;
   }
+  /* Tailwind resets the ring offset to white on every element, which shows as a pale band around focus rings in dark mode.
+     `html *` outranks that reset; a ring-offset-* class still outranks this. */
+  html * {
+    --tw-ring-offset-color: hsl(var(--background));
+  }
   /* One focus ring everywhere. :where() keeps this at zero specificity, so components with their own ring still win. */
   :where(a, button, summary, [tabindex]):focus-visible {
     outline: 2px solid hsl(var(--accent));

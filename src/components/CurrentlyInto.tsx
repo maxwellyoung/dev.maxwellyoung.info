@@ -67,10 +67,14 @@ export function CurrentlyInto() {
   const importState = selectedItem ? canonSyncState(selectedItem, asOf) : "Import date unknown";
   const artVersion = generatedAt;
 
-  const selectRelativeItem = (direction: -1 | 1, keyboard = false) => {
-    setInstant(keyboard);
-    setSelectedNowIndex((current) => (current + direction + now.length) % now.length);
+  // Arrow keys step from the cover that has focus, and focus follows the selection.
+  const selectRelativeItem = (from: number, direction: -1 | 1, target: HTMLElement) => {
+    const next = (from + direction + now.length) % now.length;
+    setInstant(true);
+    setSelectedNowIndex(next);
     setExpanded(true);
+    target.closest("[aria-label='Canon media shelf']")
+      ?.querySelectorAll<HTMLButtonElement>("figure button")[next]?.focus();
   };
 
   useEffect(() => {
@@ -157,10 +161,10 @@ export function CurrentlyInto() {
                     onKeyDown={(event) => {
                       if (event.key === "ArrowRight") {
                         event.preventDefault();
-                        selectRelativeItem(1, true);
+                        selectRelativeItem(index, 1, event.currentTarget);
                       } else if (event.key === "ArrowLeft") {
                         event.preventDefault();
-                        selectRelativeItem(-1, true);
+                        selectRelativeItem(index, -1, event.currentTarget);
                       } else if (event.key === "Home") {
                         event.preventDefault();
                         setInstant(true);
@@ -193,8 +197,8 @@ export function CurrentlyInto() {
                         className="rounded-[3px] border border-border/60 object-cover"
                       />
                     ) : (
-                      <span className="flex h-full items-center justify-center rounded-[3px] border border-border/60 bg-[hsl(var(--muted))] p-1 text-center text-xs leading-tight text-muted-foreground">
-                        {item.title}
+                      <span className="flex h-full items-center justify-center rounded-[3px] border border-border/60 bg-[hsl(var(--muted))] p-2 text-center text-xs leading-tight text-muted-foreground">
+                        <span className="line-clamp-4">{item.title}</span>
                       </span>
                     )}
                     {selected ? (
@@ -202,7 +206,7 @@ export function CurrentlyInto() {
                     ) : null}
                   </button>
                 </div>
-                <figcaption className="mt-2 sm:h-16 sm:overflow-hidden">
+                <figcaption className="mt-2 sm:h-20 sm:overflow-hidden">
                   <p className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
                     {item.verb}
                   </p>
@@ -210,7 +214,7 @@ export function CurrentlyInto() {
                     {item.title}
                   </p>
                   {item.creator ? (
-                    <p className="text-xs text-muted-foreground sm:truncate">{item.creator}</p>
+                    <p className="text-xs text-muted-foreground sm:line-clamp-2">{item.creator}</p>
                   ) : null}
                 </figcaption>
               </figure>
@@ -373,7 +377,7 @@ export function CurrentlyInto() {
             </div>
 
             <p className="mt-5 text-xs font-medium uppercase tracking-[0.1em] text-muted-foreground">
-              Rated favourites
+              Rated favorites
             </p>
             <ol className="mt-2 space-y-2.5">
               {canonFeed.loves.map((love) => (
