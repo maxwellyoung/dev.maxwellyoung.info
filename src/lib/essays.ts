@@ -86,7 +86,7 @@ sheet or a page, takes 350–500ms.
 
 On this site the grammar lives in one file: duration tokens of 100, 150, 250 and 400ms for
 everyday work, 600ms kept for rare large moves, and six named springs. A button press uses
-snappy; content arriving as you scroll uses gentle. Most components start from a token. The
+snappy; the softer springs are kept for scroll reveals, which are switched off. Most components start from a token. The
 exceptions are tuned by hand on purpose: the studies on the Craft page exaggerate their
 springs so the behavior is easy to see, and the project rows use the timed curve described
 in the first essay.

@@ -67,9 +67,8 @@ export function CurrentlyInto() {
   const importState = selectedItem ? canonSyncState(selectedItem, asOf) : "Import date unknown";
   const artVersion = generatedAt;
 
-  // Arrow keys step from the cover that has focus, and focus follows the selection.
-  const selectRelativeItem = (from: number, direction: -1 | 1, target: HTMLElement) => {
-    const next = (from + direction + now.length) % now.length;
+  // Keyboard selection always moves focus with it, so the next key starts from the cover just selected.
+  const selectAndFocus = (next: number, target: HTMLElement) => {
     setInstant(true);
     setSelectedNowIndex(next);
     setExpanded(true);
@@ -161,20 +160,16 @@ export function CurrentlyInto() {
                     onKeyDown={(event) => {
                       if (event.key === "ArrowRight") {
                         event.preventDefault();
-                        selectRelativeItem(index, 1, event.currentTarget);
+                        selectAndFocus((index + 1) % now.length, event.currentTarget);
                       } else if (event.key === "ArrowLeft") {
                         event.preventDefault();
-                        selectRelativeItem(index, -1, event.currentTarget);
+                        selectAndFocus((index - 1 + now.length) % now.length, event.currentTarget);
                       } else if (event.key === "Home") {
                         event.preventDefault();
-                        setInstant(true);
-                        setSelectedNowIndex(0);
-                        setExpanded(true);
+                        selectAndFocus(0, event.currentTarget);
                       } else if (event.key === "End") {
                         event.preventDefault();
-                        setInstant(true);
-                        setSelectedNowIndex(now.length - 1);
-                        setExpanded(true);
+                        selectAndFocus(now.length - 1, event.currentTarget);
                       }
                     }}
                     className={`relative rounded-[4px] outline-none transition-transform active:scale-[0.975] focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--background))] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:active:scale-100 ${
@@ -226,7 +221,7 @@ export function CurrentlyInto() {
         <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 sm:min-w-[210px] sm:border-l sm:border-border/50 sm:pl-4">
           {regions.length >= 2 ? (
             <p className="max-w-[26rem] text-[13px] leading-relaxed text-muted-foreground">
-              <span className="text-foreground">{totalWorks.toLocaleString()} works catalogued</span>{" "}
+              <span className="text-foreground">{totalWorks.toLocaleString()} works cataloged</span>{" "}
               across film, games, books and music, somewhere between{" "}
               {regions[0].toLowerCase()} and {regions[1].toLowerCase()}.
             </p>

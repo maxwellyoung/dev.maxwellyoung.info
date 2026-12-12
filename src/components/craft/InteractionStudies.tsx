@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import { Heart, Download, Share, Play, Pause, Mail, Link2, Bookmark, MessageCircle, Check } from "lucide-react";
 import { duration, tap } from "@/lib/motion";
@@ -55,6 +55,7 @@ function Study({
 function LikeButtonStudy() {
   const [isLiked, setIsLiked] = useState(false);
   const [count, setCount] = useState(42);
+  const [touched, setTouched] = useState(false);
   const shouldReduceMotion = useReducedMotion() ?? false;
 
   return (
@@ -65,6 +66,7 @@ function LikeButtonStudy() {
       <motion.button
         type="button"
         onClick={() => {
+          setTouched(true);
           setIsLiked(!isLiked);
           setCount(isLiked ? count - 1 : count + 1);
         }}
@@ -87,7 +89,7 @@ function LikeButtonStudy() {
           {isLiked && !shouldReduceMotion && (
             <motion.div
               initial={{ scale: 1, opacity: 0.6 }}
-              animate={{ scale: 1.8, opacity: 0 }}
+              animate={{ scale: 1.4, opacity: 0 }}
               transition={{ duration: duration.slow }}
               className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent"
             />
@@ -95,7 +97,8 @@ function LikeButtonStudy() {
         </motion.div>
         <motion.span
           key={count}
-          initial={{ y: shouldReduceMotion ? 0 : -10, opacity: 0 }}
+          // No entrance on first paint: the count only animates once it has changed.
+          initial={touched ? { y: shouldReduceMotion ? 0 : -10, opacity: 0 } : false}
           animate={{ y: 0, opacity: 1 }}
           transition={shouldReduceMotion ? { duration: duration.instant } : { type: "spring", stiffness: 300, damping: 15 }}
           className="text-sm font-medium tabular-nums"
@@ -150,7 +153,10 @@ function DownloadProgressStudy() {
         }
       >
         <div
-          className="absolute inset-0 origin-left bg-accent/20 transition-transform duration-200 ease-linear motion-reduce:transition-none"
+          className={`absolute inset-0 origin-left bg-accent/20 ease-linear motion-reduce:transition-none ${
+            // A restart snaps back to empty; only forward progress animates.
+            progress === 0 ? "" : "transition-transform duration-200"
+          }`}
           style={{ transform: `scaleX(${Math.min(progress, 100) / 100})` }}
         />
 
@@ -162,9 +168,12 @@ function DownloadProgressStudy() {
           )}
           {/* Fixed width and tabular figures: the icon holds still while the label counts. */}
           <span className="min-w-[4.75rem] text-left font-medium tabular-nums">
-            {isDownloading
-              ? `${Math.round(progress)}%`
-              : progress === 100
+            {isDownloading ? (
+              // General Sans has no tabular figures, so the digits sit right-aligned in a fixed box and the % holds still.
+              <>
+                <span className="inline-block min-w-[1.9em] text-right">{Math.round(progress)}</span>%
+              </>
+            ) : progress === 100
               ? "Complete"
               : "Download"}
           </span>
@@ -221,7 +230,7 @@ function ShareMenuStudy() {
       title="Share Menu"
       note="Items arrive 40ms apart on a spring. Escape or a click outside closes the menu."
       // The menu drops into room this stage keeps free, so it never covers the note or a neighbouring study.
-      stageClassName="pt-8 pb-56 items-start"
+      stageClassName="pt-8 pb-36 items-start"
     >
       <div
         ref={wrapperRef}
@@ -233,7 +242,10 @@ function ShareMenuStudy() {
         <motion.button
           ref={triggerRef}
           type="button"
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => {
+            if (!isOpen) setPicked(null);
+            setIsOpen(!isOpen);
+          }}
           whileTap={shouldReduceMotion ? undefined : tap.deep}
           className="min-h-11 min-w-11 rounded-full border border-accent/20 bg-accent/10 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           aria-label={isOpen ? "Close share menu" : "Open share menu"}
@@ -251,45 +263,73 @@ function ShareMenuStudy() {
 
         <AnimatePresence>
           {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.95 }}
-              // Framer owns this element's transform, so the centring offset lives here, not in a translate class.
-              style={{ x: "-50%" }}
-              transition={shouldReduceMotion
-                ? { duration: 0.1 }
-                : { duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-              className="absolute top-full mt-2 left-1/2 origin-top bg-card border border-border rounded-lg p-2 min-w-[140px] shadow-md"
-            >
-              {menuItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <motion.button
-                    type="button"
-                    key={item.label}
-                    onClick={() => {
-                      setPicked(item.label);
-                      setIsOpen(false);
-                      triggerRef.current?.focus();
-                    }}
-                    initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={shouldReduceMotion
-                      ? { duration: duration.instant }
-                      : { delay: item.delay, type: "spring", stiffness: 400, damping: 25 }}
-                    className="flex min-h-11 w-full items-center space-x-3 rounded px-3 py-2 text-left text-sm hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                  >
-                    <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </motion.button>
-                );
-              })}
-            </motion.div>
+            <ShareMenuPanel
+              items={menuItems}
+              reduceMotion={shouldReduceMotion}
+              onPick={(label) => {
+                setPicked(label);
+                setIsOpen(false);
+                triggerRef.current?.focus();
+              }}
+            />
           )}
         </AnimatePresence>
       </div>
     </Study>
+  );
+}
+
+type ShareItem = { icon: typeof Mail; label: string; delay: number };
+
+function ShareMenuPanel({
+  items,
+  reduceMotion,
+  onPick,
+}: {
+  items: ShareItem[];
+  reduceMotion: boolean;
+  onPick: (label: string) => void;
+}) {
+  const isPresent = useIsPresent();
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // While the panel fades out it must not take focus or clicks: Tab after Escape would land on a button about to unmount.
+  useEffect(() => {
+    panelRef.current?.toggleAttribute("inert", !isPresent);
+  }, [isPresent]);
+
+  return (
+    <motion.div
+      ref={panelRef}
+      initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.95 }}
+      // Framer owns this element's transform, so the centring offset lives here, not in a translate class.
+      style={{ x: "-50%" }}
+      transition={reduceMotion ? { duration: 0.1 } : { duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+      // Two columns keep the open menu short enough to fit the room the stage reserves.
+      className="absolute top-full mt-2 left-1/2 grid w-[17rem] origin-top grid-cols-2 gap-1 bg-card border border-border rounded-lg p-2 shadow-md"
+    >
+      {items.map((item) => {
+        const Icon = item.icon;
+        return (
+          <motion.button
+            type="button"
+            key={item.label}
+            onClick={() => onPick(item.label)}
+            initial={{ opacity: 0, x: reduceMotion ? 0 : -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={reduceMotion
+              ? { duration: duration.instant }
+              : { delay: item.delay, type: "spring", stiffness: 400, damping: 25 }}
+            className="flex min-h-11 w-full items-center space-x-3 rounded px-3 py-2 text-left text-sm hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          >
+            <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+            <span>{item.label}</span>
+          </motion.button>
+        );
+      })}
+    </motion.div>
   );
 }
 
@@ -357,7 +397,9 @@ function PlaybackControlStudy() {
           <div className="relative bg-muted-foreground/60 rounded-full h-1 overflow-hidden">
             <div
               style={{ transform: `scaleX(${currentTime / trackDuration})` }}
-              className="absolute inset-0 origin-left rounded-full bg-foreground transition-transform duration-100 ease-linear motion-reduce:transition-none"
+              className={`absolute inset-0 origin-left rounded-full bg-foreground ease-linear motion-reduce:transition-none ${
+                currentTime === 0 ? "" : "transition-transform duration-100"
+              }`}
             />
           </div>
           <div className="flex justify-between text-xs text-muted-foreground">

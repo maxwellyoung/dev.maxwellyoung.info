@@ -1,12 +1,10 @@
 const springRows = [
-  { name: "snappy", use: "press states, project rows, the carousel", value: "stiffness 500 / damping 35" },
-  { name: "default", use: "card and list reveals", value: "stiffness 300 / damping 30" },
-  { name: "gentle", use: "content arriving on scroll, case-study sections", value: "stiffness 170 / damping 26" },
+  { name: "snappy", use: "press states, project row chevrons, carousel slides", value: "stiffness 500 / damping 35" },
 ];
 
 const timingRows = [
-  { tier: "Feedback", range: "100-180ms", examples: "press states, icon state changes" },
-  { tier: "State change", range: "220-320ms", examples: "project rows opening, hover color, fades" },
+  { tier: "Feedback", range: "100-180ms", examples: "press states, hover color, icon changes" },
+  { tier: "State change", range: "220-320ms", examples: "project rows opening and closing" },
   { tier: "Context shift", range: "350-500ms", examples: "case study and essay entrances, logo reveals" },
 ];
 
@@ -16,12 +14,12 @@ export function MotionSpec() {
       <div>
         <h2 className="text-xl font-medium mb-2">Motion Spec</h2>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
-          The springs and timing tiers this site runs on. Constraints, not flourishes.
+          The spring and timing tiers this site runs on. Constraints, not flourishes.
         </p>
       </div>
 
       <div className="space-y-4">
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">Spring presets</p>
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">Spring</p>
         <ul className="divide-y divide-[hsl(var(--border))]/50">
           {springRows.map((row) => (
             <li key={row.name} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
@@ -33,6 +31,10 @@ export function MotionSpec() {
             </li>
           ))}
         </ul>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
+          Softer springs are defined for scroll reveals but sit idle: content does not animate in
+          as you scroll, so every page reads the same before JavaScript loads.
+        </p>
       </div>
 
       <div className="space-y-4">
