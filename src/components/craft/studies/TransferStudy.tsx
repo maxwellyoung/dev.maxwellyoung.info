@@ -115,7 +115,10 @@ export function TransferStudy() {
   const blocked = !restartable && (inFlight || (!state.phoneOnline && (phase === "interrupted" || state.notice === "no-connection")));
   const onMac = phase === "received" || phase === "returning" || state.receiptHeld || state.receiptAtMac;
   const cancellable = phase === "sending" || phase === "interrupted";
-  const link = transferLink(state);
+  const drawn = transferLink(state);
+  // Under reduced motion the note does not ride the upload: it is at the phone until the upload
+  // has finished, then at the relay. The bar and the percentage still show the progress.
+  const link = shouldReduceMotion && (phase === "sending" || phase === "interrupted") ? { ...drawn, note: 0 } : drawn;
   // Never 100 until the upload has actually finished.
   const percent = state.progress >= 1 ? 100 : Math.min(99, Math.floor(state.progress * 100));
   const primaryLabel =
@@ -262,7 +265,11 @@ export function TransferStudy() {
             <span
               data-link="receipt"
               // A ring, wider than the note, so the note still shows inside it while both are at the Mac.
-              className="absolute left-0 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent"
+              // Clear while it shares the Mac's side with the note; filled once it has left the note
+              // behind, so a stop's tick does not show through it.
+              className={`absolute left-0 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent ${
+                state.receiptHeld || (phase === "returning" && receiptFromRelay) || phase === "received" ? "bg-background" : ""
+              }`}
             />
           </span>
           </div>

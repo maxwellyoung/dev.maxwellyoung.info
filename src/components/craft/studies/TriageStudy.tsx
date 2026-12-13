@@ -199,6 +199,8 @@ function QueueCard({
     if (flight) {
       if (reduceMotion) return;
       travel.current?.stop();
+      // Let go already past the edge, it has left: there is no crossing left to wait for.
+      if (Math.abs(x.get()) >= offscreen()) return exitedRef.current();
       // Aimed well past the edge so the card is still moving when it leaves.
       const thrown = animate(x, side(flight.action) * (offscreen() + 160), { ...slowSpring(spring.gentle, slow), velocity: flight.velocity / slow });
       travel.current = thrown;
@@ -334,8 +336,9 @@ function QueueCard({
         }
         const last = active.samples[active.samples.length - 1];
         const raw = event.clientX - active.grabOffset;
-        // Once the card is back at rest or beyond, resistance is measured from rest again.
-        if (raw >= 0) active.origin = 0;
+        // As the card comes home the point it resists from comes with it, so a card brought
+        // partway back and pushed out again resists at once, and from rest once it is there.
+        if (raw > active.origin) active.origin = Math.min(0, raw);
         x.set(resisted(raw, active.origin));
         // A throw starts at the last moment the card was still, here as at the first move: a pause
         // mid-drag is not part of the flick that follows it. A twitch of a few pixels after the
@@ -400,7 +403,7 @@ function QueueCard({
         <motion.span
           data-hint="done"
           style={{ opacity: doneHint }}
-          className={`transition-colors duration-100 ${committed === 1 ? "text-accent" : "text-muted-foreground"}`}
+          className={`transition-colors duration-150 ${committed === 1 ? "text-accent" : "text-muted-foreground"}`}
         >
           Done
         </motion.span>
@@ -408,7 +411,7 @@ function QueueCard({
         <motion.span
           data-hint="later"
           style={{ opacity: laterHint }}
-          className={`transition-colors duration-100 ${committed === -1 ? "text-foreground" : "text-muted-foreground"} ${canLater ? "" : "invisible"}`}
+          className={`transition-colors duration-150 ${committed === -1 ? "text-foreground" : "text-muted-foreground"} ${canLater ? "" : "invisible"}`}
         >
           Later
         </motion.span>
@@ -515,6 +518,8 @@ export function TriageStudy() {
   // The readout stays on a throw exactly as long as a card is in the air. Read from the flights
   // themselves, so two cards leaving at once cannot each think the other is still going.
   const shown = live.phase === "leaving" && flightList.length === 0 ? REST : live;
+  // Slowed down, there is time to catch a card on its way out, so the readout says so.
+  const catchable = slow && !reduceMotion ? " · can be caught" : "";
   const readout =
     shown.phase === "dragging"
       ? plain
@@ -523,14 +528,12 @@ export function TriageStudy() {
         ? `${Math.round(shown.velocity)} px/s · pulled back · returns`
         : `${Math.round(shown.velocity)} px/s → ${Math.round(shown.landing)} px · ${shown.outcome === "return" ? "returns" : shown.outcome}`
       : shown.phase === "leaving"
-        ? `${
-            shown.velocity === 0
-              ? shown.outcome === "done"
-                ? "done"
-                : "moved to later"
-              : `thrown ${shown.outcome} at ${Math.round(shown.velocity)} px/s`
-            // Slowed down, there is time to do it, so say so.
-          }${slow && !reduceMotion ? " · can be caught" : ""}`
+        ? shown.velocity === 0
+          ? `${shown.outcome === "done" ? "done" : "moved to later"}${catchable}`
+          : // The shorter form leaves room for the rest on a narrow phone.
+            catchable
+            ? `${shown.outcome} · ${Math.round(shown.velocity)} px/s${catchable}`
+            : `thrown ${shown.outcome} at ${Math.round(shown.velocity)} px/s`
         : shown.phase === "returning"
           ? "returning · can be caught"
           : focus
