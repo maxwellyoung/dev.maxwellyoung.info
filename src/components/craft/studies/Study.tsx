@@ -89,13 +89,14 @@ export function StudyToggle({
         aria-pressed={pressed}
         aria-describedby={explanation}
         onClick={() => onChange(!pressed)}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-sm bg-background text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        // The label sits at the foot of its 44px target, close to the line that explains it.
+        className={`inline-flex min-h-11 items-end gap-2 rounded-sm bg-background pb-1.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
           pressed ? "text-foreground" : "text-muted-foreground hover:text-foreground"
         }`}
       >
         <span
           aria-hidden="true"
-          className={`h-2 w-2 rounded-[2px] border transition-colors duration-150 ${
+          className={`mb-1 h-2 w-2 rounded-[2px] border transition-colors duration-150 ${
             pressed ? "border-foreground bg-foreground" : "border-muted-foreground/60"
           }`}
         />
