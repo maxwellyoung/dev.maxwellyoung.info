@@ -259,6 +259,13 @@ export function ScrubStudy() {
     // Hundredths belong to a place found slowly; the end is the end at any precision.
     if (!keepFine || clamped >= DURATION) setFine(false);
     const audio = audioRef.current;
+    if (mode === "playing" && clamped >= DURATION) {
+      // The end reached by key while playing is the end now, loaded or not: nothing is left to wait for.
+      audio?.pause();
+      pendingStart.current = null;
+      setMode("ended");
+      return;
+    }
     if (mode === "playing") setPlayedFrom(clamped);
     if (mode === "playing" && audio) {
       // A seek made before the file has loaded replaces the start that is waiting for it.
@@ -323,7 +330,7 @@ export function ScrubStudy() {
       source="Liner"
       relation="prompted by"
       href="/case-study/liner"
-      note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. Letting go resumes whatever was happening before."
+      note="Grab the waveform anywhere and drag sideways. Pull up or down, away from the track, and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. Letting go resumes whatever was happening before."
       controls={
         <StudyToggle
           label="Plain version"
