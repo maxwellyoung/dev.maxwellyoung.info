@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-13",
-  "sourceSyncedAt": "2026-12-13T07:11:02.892Z",
+  "sourceSyncedAt": "2026-12-13T07:43:21.999Z",
   "totalWorks": 6153,
   "regionCount": 22,
   "regions": [
-    "Experimental Hip-Hop & Electronic",
-    "Contemporary Pop & R&B",
-    "Contemporary Romantic Dramas",
-    "Literary Fiction & Memoirs"
+    "Eclectic Modern Sounds",
+    "Thrilling Horror Comedies",
+    "Modern Hip-Hop Fusion",
+    "Melodic Indie Pop"
   ],
   "now": [
     {
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-13T07:11:10.137Z",
-      "importAttemptAt": "2026-12-13T07:11:10.137Z",
+      "syncedAt": "2026-12-13T07:43:29.966Z",
+      "importAttemptAt": "2026-12-13T07:43:29.966Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-13T06:07:47.000Z",
-      "syncedAt": "2026-12-13T07:11:04.152Z",
-      "importAttemptAt": "2026-12-13T07:11:04.152Z",
+      "syncedAt": "2026-12-13T07:43:22.629Z",
+      "importAttemptAt": "2026-12-13T07:43:22.629Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-13T07:11:02.892Z",
-      "importAttemptAt": "2026-12-13T07:11:02.892Z",
+      "syncedAt": "2026-12-13T07:43:21.999Z",
+      "importAttemptAt": "2026-12-13T07:43:21.999Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Various Artists",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-13T07:11:03.334Z",
-      "syncedAt": "2026-12-13T07:11:03.385Z",
-      "importAttemptAt": "2026-12-13T07:11:03.385Z",
+      "activityAt": "2026-12-13T07:43:22.522Z",
+      "syncedAt": "2026-12-13T07:43:22.572Z",
+      "importAttemptAt": "2026-12-13T07:43:22.572Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=The%20Biggest%20Rhythms%20Various%20Artists%202003",
       "art": {
