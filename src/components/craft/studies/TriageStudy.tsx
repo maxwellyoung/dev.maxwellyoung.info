@@ -60,7 +60,8 @@ function QueueCard({
   onExited: () => void;
   onLive: (live: Live) => void;
 }) {
-  const offscreen = () => stageWidth() / 2 + CARD_WIDTH;
+  // The point at which the whole card is past the stage edge.
+  const offscreen = () => stageWidth() / 2 + CARD_WIDTH / 2 + 12;
   const side = (action: Action) => (action === "done" ? 1 : -1);
   const x = useMotionValue(enterFrom && !reduceMotion ? side(enterFrom) * offscreen() : 0);
   const rotate = useTransform(x, [-240, 240], [-5, 5]);
@@ -103,7 +104,8 @@ function QueueCard({
     if (flight) {
       if (reduceMotion) return;
       travel.current?.stop();
-      travel.current = animate(x, side(flight.action) * offscreen(), { ...spring.gentle, velocity: flight.velocity });
+      // Aimed well past the edge so the card is still moving when it leaves.
+      travel.current = animate(x, side(flight.action) * (offscreen() + 160), { ...spring.gentle, velocity: flight.velocity });
     } else if (x.get() !== 0) {
       travel.current?.stop();
       onLive({ ...REST, phase: "returning" });
@@ -120,7 +122,7 @@ function QueueCard({
     () =>
       x.on("change", (latest) => {
         if (!flightRef.current || gesture.current) return;
-        if (Math.abs(latest) >= offscreen() * 0.96) {
+        if (Math.abs(latest) >= offscreen()) {
           travel.current?.stop();
           exitedRef.current();
         }

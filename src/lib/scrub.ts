@@ -6,7 +6,7 @@ export const SCRUB_TIERS = [
   { within: 40, rate: 1, label: "full speed" },
   { within: 90, rate: 0.5, label: "half speed" },
   { within: 150, rate: 0.25, label: "quarter speed" },
-  { within: Infinity, rate: 0.1, label: "fine" },
+  { within: Infinity, rate: 0.1, label: "tenth speed" },
 ] as const;
 
 export function scrubTier(distanceFromTrack: number) {
@@ -14,7 +14,7 @@ export function scrubTier(distanceFromTrack: number) {
   return SCRUB_TIERS.find((tier) => distance <= tier.within) ?? SCRUB_TIERS[SCRUB_TIERS.length - 1];
 }
 
-const MAX_OVERSHOOT_PX = 14;
+const MAX_OVERSHOOT_PX = 8;
 const OVERSHOOT_RESISTANCE = 0.25;
 
 /**

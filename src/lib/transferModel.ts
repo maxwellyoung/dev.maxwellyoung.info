@@ -57,7 +57,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
 
     case "uploaded-more": {
       if (state.phase !== "sending") return state;
-      const progress = Math.min(1, state.progress + action.fraction);
+      const progress = Math.min(1, state.progress + Math.max(0, action.fraction));
       if (progress < 1) return { ...state, progress };
       return { ...state, progress: 1, phase: state.macOnline ? "verifying" : "waiting" };
     }

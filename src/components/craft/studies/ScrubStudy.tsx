@@ -93,6 +93,7 @@ export function ScrubStudy() {
   const [position, setPosition] = useState(0);
   const [mode, setMode] = useState<Mode>("paused");
   const [rateLabel, setRateLabel] = useState<string | null>(null);
+  const [rate, setRate] = useState<number | null>(null);
   const [overshoot, setOvershoot] = useState(0);
   // The live gesture: where it started, and what to put back if it is cancelled.
   const drag = useRef<{
@@ -104,6 +105,7 @@ export function ScrubStudy() {
   } | null>(null);
 
   const sound = useScrubSound();
+  const pendingStart = useRef<number | null>(null);
 
   const playFrom = useCallback((from: number) => {
     const audio = audioRef.current;
@@ -111,7 +113,7 @@ export function ScrubStudy() {
     const start = from >= DURATION ? 0 : from;
     // Before the file has loaded there is no timeline to seek, so the seek waits for it.
     if (audio.readyState >= 1) audio.currentTime = start;
-    else audio.addEventListener("loadedmetadata", () => (audio.currentTime = start), { once: true });
+    else pendingStart.current = start;
     setPosition(start);
     setMode("playing");
     // A play() interrupted by a pause or a scrub rejects too; only a real failure is reported.
@@ -172,6 +174,10 @@ export function ScrubStudy() {
         ref={audioRef}
         src={SRC}
         preload="none"
+        onLoadedMetadata={(event) => {
+          if (pendingStart.current !== null) event.currentTarget.currentTime = pendingStart.current;
+          pendingStart.current = null;
+        }}
         onEnded={() => {
           setPosition(DURATION);
           setMode("ended");
@@ -215,6 +221,7 @@ export function ScrubStudy() {
             sound.grain(start);
             setMode("scrubbing");
             setRateLabel(scrubTier(0).label);
+            setRate(scrubTier(0).rate);
           }}
           onPointerMove={(event) => {
             const gesture = drag.current;
@@ -229,6 +236,7 @@ export function ScrubStudy() {
             setPosition(step.position);
             setOvershoot(step.overshootPx);
             setRateLabel(tier.label);
+            setRate(tier.rate);
           }}
           onPointerUp={(event) => {
             if (event.pointerId === drag.current?.pointerId) endGesture(false);
@@ -267,7 +275,14 @@ export function ScrubStudy() {
               aria-hidden="true"
               className="absolute inset-y-0 w-px bg-foreground"
               style={{ left: `${fraction * 100}%` }}
-            />
+            >
+              {/* The current rate rides above the playhead, clear of a thumb pulling downward. */}
+              {mode === "scrubbing" && rate !== null ? (
+                <span className="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap rounded-sm bg-foreground px-1 py-px font-mono text-xs leading-4 text-background">
+                  {rate}×
+                </span>
+              ) : null}
+            </span>
           </div>
         </div>
       </div>

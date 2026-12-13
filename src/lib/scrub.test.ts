@@ -19,7 +19,7 @@ test("the same travel moves the playhead less at a finer rate", () => {
 test("travel past an end is resisted and capped, and unwinds before moving", () => {
   const past = scrubStep(19.5, 0, 200, 400, 20, 1);
   assert.equal(past.position, 20);
-  assert.ok(past.overshootPx > 0 && past.overshootPx <= 14);
+  assert.ok(past.overshootPx > 0 && past.overshootPx <= 8);
 
   const back = scrubStep(past.position, past.overshootPx, -20, 400, 20, 1);
   assert.equal(back.position, 20);

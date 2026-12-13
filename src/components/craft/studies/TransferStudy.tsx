@@ -14,7 +14,7 @@ import {
 import { Study, studyButtonClass } from "./Study";
 
 const UPLOAD_MS = 2600;
-const VERIFY_MS = 1100;
+const VERIFY_MS = 1500;
 
 function ConnectionSwitch({ device, online, onChange }: { device: string; online: boolean; onChange: (online: boolean) => void }) {
   return (
@@ -70,6 +70,8 @@ export function TransferStudy() {
   const status = transferStatus(state);
   const stepsDone = transferStepsDone(state);
   const inFlight = phase === "sending" || phase === "waiting" || phase === "verifying";
+  // Retrying needs a connection; pressing it offline would do nothing.
+  const blocked = inFlight || (phase === "interrupted" && !state.phoneOnline);
   const onMac = phase === "received" || state.receiptHeld;
   const percent = Math.round(state.progress * 100);
   const primaryLabel =
@@ -111,10 +113,7 @@ export function TransferStudy() {
           <div className="mt-1 flex min-h-[5.25rem] items-center rounded-md border border-dashed border-[hsl(var(--border))] p-3">
             {onMac ? (
               <div>
-                <p className="flex items-center gap-1.5 text-sm text-foreground">
-                  <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                  Voice note, 0:42
-                </p>
+                <p className="text-sm text-foreground">Voice note, 0:42</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {state.receiptHeld ? "Checked and imported. Receipt sent; the phone has not seen it." : "Checked and imported"}
                 </p>
@@ -149,8 +148,8 @@ export function TransferStudy() {
           <motion.button
             type="button"
             className={`${studyButtonClass} min-w-[7.5rem]`}
-            aria-disabled={inFlight}
-            whileTap={shouldReduceMotion || inFlight ? undefined : tap.press}
+            aria-disabled={blocked}
+            whileTap={shouldReduceMotion || blocked ? undefined : tap.press}
             transition={spring.snappy}
             onClick={() => dispatch(phase === "received" ? { type: "another" } : { type: "send" })}
           >
@@ -164,6 +163,8 @@ export function TransferStudy() {
         </div>
         <p className="min-w-0 flex-1 basis-56 text-sm">
           <span className="font-medium text-foreground">
+            {/* The one check in the study, and it belongs to the phone: it appears when the receipt arrives. */}
+            {phase === "received" ? <Check className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-accent" aria-hidden="true" /> : null}
             {status.headline}
             {phase === "sending" ? <span className="ml-1.5 font-mono text-xs font-normal text-muted-foreground">{percent}%</span> : null}
           </span>
