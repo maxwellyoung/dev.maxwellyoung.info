@@ -19,12 +19,13 @@ import {
   type Reach,
   type TriageOutcome,
 } from "@/lib/triage";
-import { Readout, Study, StudyToggle, studyButtonClass, oncePerPress } from "./Study";
+import { Readout, Study, StudyToggle, studyButtonClass, oncePerPress, useSamePress } from "./Study";
 
 type Item = { id: string; text: string };
 type Action = Exclude<TriageOutcome, "return">;
 /** `order` rises with each commit, so the newest card still in the air can be told from the rest. */
-type Flight = { item: Item; action: Action; velocity: number; order: number };
+/** `own` marks a commit by button: no hand let go of the card, so it keeps whatever speed it already has. */
+type Flight = { item: Item; action: Action; velocity: number; order: number; own: boolean };
 
 const ITEMS: Item[] = [
   { id: "venue", text: "Confirm load-in time with the venue" },
@@ -44,10 +45,12 @@ type Live = {
   outcome: TriageOutcome;
   /** The card is staying because it was pulled back, whatever its landing point says. */
   pulledBack: boolean;
+  /** Caught on the move and not yet taken anywhere: it will carry on as it was, whatever its landing point says. */
+  caught: boolean;
   /** The last card is being taken left, where there is nowhere to send it: it is resisting, not deciding. */
   resisted: boolean;
 };
-const REST: Live = { phase: "idle", velocity: 0, landing: 0, outcome: "return", pulledBack: false, resisted: false };
+const REST: Live = { phase: "idle", velocity: 0, landing: 0, outcome: "return", pulledBack: false, caught: false, resisted: false };
 
 const HINT_START = 24;
 const DRAG_SLOP = 6;
@@ -83,6 +86,7 @@ function QueueCard({
   onRelease,
   onCatch,
   onFront,
+  onHoming,
   onExited,
   onLive,
   onHold,
@@ -106,6 +110,8 @@ function QueueCard({
   onCatch: () => void;
   /** A card still coming home behind the one in focus has been picked up, and is in focus again. */
   onFront: (live: Live) => void;
+  /** Told while the card is in the queue but not yet home, so it stays on stage however deep it has been pushed. */
+  onHoming: (homing: boolean) => void;
   onExited: () => void;
   onLive: (live: Live) => void;
   /** Told the moment a pointer takes or lets go of the card, before any state has had time to render. */
@@ -127,12 +133,19 @@ function QueueCard({
   // The same value as state, for colour: a hint darkens when a release would commit. Both use the
   // foreground, since red on a swipe card reads as delete.
   const [committed, setCommitted] = useState(0);
-  const hint = (distance: number, committed: number) => {
-    const reach = Math.min(1, Math.max(0, (distance - HINT_START) / (threshold() - HINT_START))) * HINT_STAYING;
+  // The dim hint is about what a hand could still do, so it is there only while a hand has the
+  // card: one coming home by itself, let go or undone, carries no stamp.
+  const inHand = useMotionValue(0);
+  const setInHand = (value: 0 | 1) => {
+    if (reduceMotion || value === 1) inHand.set(value);
+    else animate(inHand, value, { duration: HINT_EASE_SECONDS });
+  };
+  const hint = (distance: number, committed: number, held: number) => {
+    const reach = Math.min(1, Math.max(0, (distance - HINT_START) / (threshold() - HINT_START))) * HINT_STAYING * held;
     return reach + Math.max(0, committed) * (1 - reach);
   };
-  const doneHint = useTransform([x, commitment], ([position, committed]: number[]) => hint(position, committed));
-  const laterHint = useTransform([x, commitment], ([position, committed]: number[]) => hint(-position, -committed));
+  const doneHint = useTransform([x, commitment, inHand], ([position, committed, held]: number[]) => hint(position, committed, held));
+  const laterHint = useTransform([x, commitment, inHand], ([position, committed, held]: number[]) => hint(-position, -committed, held));
   /** Tells the hints what letting go would do: 1 for done, -1 for later, 0 for staying. Eased, as the outcome can flicker in a slow flick. */
   const showOutcome = (outcome: TriageOutcome) => {
     const target = outcome === "done" ? 1 : outcome === "later" ? -1 : 0;
@@ -189,6 +202,7 @@ function QueueCard({
   const goHome = (velocity: number) => {
     travel.current?.stop();
     showOutcome("return");
+    setInHand(0);
     if (x.get() === 0) return onLive(REST);
     onLive({ ...REST, phase: reduceMotion ? "idle" : "returning" });
     travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : { ...slowSpring(spring.default, slow), velocity: velocity / slow });
@@ -203,13 +217,18 @@ function QueueCard({
   useEffect(() => {
     if (gesture.current) return;
     showOutcome(flight?.action ?? "return");
+    setInHand(0);
     if (flight) {
       if (reduceMotion) return;
       travel.current?.stop();
       // Let go already past the edge, it has left: there is no crossing left to wait for.
-      if (Math.abs(x.get()) >= offscreen()) return exitedRef.current();
+      if (side(flight.action) * x.get() >= offscreen()) return exitedRef.current();
       // Aimed well past the edge so the card is still moving when it leaves.
-      const thrown = animate(x, side(flight.action) * (offscreen() + 160), { ...slowSpring(spring.gentle, slow), velocity: flight.velocity / slow });
+      const thrown = animate(x, side(flight.action) * (offscreen() + 160), {
+        ...slowSpring(spring.gentle, slow),
+        // A button pressed while the card is still coming home must not stop it dead before it turns.
+        ...(flight.own ? {} : { velocity: flight.velocity / slow }),
+      });
       travel.current = thrown;
       // The edge can move while the card is in the air (the window was resized). A throw that
       // comes to rest short of it has still gone: carry it over, so no card is left in flight.
@@ -233,7 +252,8 @@ function QueueCard({
     () =>
       x.on("change", (latest) => {
         if (!flightRef.current || gesture.current) return;
-        if (Math.abs(latest) >= offscreen()) {
+        // Past the edge it was sent to: a card sent left from beyond the right edge still has the stage to cross.
+        if (side(flightRef.current.action) * latest >= offscreen()) {
           travel.current?.stop();
           exitedRef.current();
         }
@@ -276,10 +296,20 @@ function QueueCard({
 
   // A card still travelling home can be caught even after another has taken the focus from it
   // (two undos in a row), and catching it puts it in focus.
-  const [away, setAway] = useState(false);
+  const [away, setAway] = useState(() => x.get() !== 0);
   useEffect(() => x.on("change", (latest) => setAway(latest !== 0)), [x]);
   const interactive = depth === 0 || flight !== null || (away && depth !== null);
-  const pose = flight ? { y: 0, scale: 1, opacity: reduceMotion ? 0 : 1 } : stackPose(depth ?? 0);
+  const homing = away && flight === null;
+  const homingRef = useRef(onHoming);
+  useEffect(() => {
+    homingRef.current = onHoming;
+  });
+  useEffect(() => {
+    homingRef.current(homing);
+    return () => homingRef.current(false);
+  }, [homing]);
+  // A card pushed deeper than the stack shows while it was still coming home tucks in behind the last one.
+  const pose = flight ? { y: 0, scale: 1, opacity: reduceMotion ? 0 : 1 } : stackPose(Math.min(depth ?? 0, VISIBLE - 1));
 
   return (
     <motion.div
@@ -325,8 +355,9 @@ function QueueCard({
           moved: false,
         };
         showOutcome(engaged ? outcome : "return");
+        setInHand(1);
         onHold(true);
-        const first: Live = { phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false, resisted: false };
+        const first: Live = { phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false, caught: heading !== null, resisted: false };
         if (flightRef.current) onCatch();
         // Nobody is listening to a card behind the focus yet, so its first report goes with it.
         else if (depth !== 0) onFront(first);
@@ -379,6 +410,7 @@ function QueueCard({
             outcome,
             // Said only when it is also what will happen.
             pulledBack: !plain && outcome === "return" && (retreated || isReversing(x.get(), speed)),
+            caught: active.heading !== null && !active.moved,
             resisted: resisting,
           });
         };
@@ -469,19 +501,22 @@ export function TriageStudy() {
   const focus: Item | undefined = queue[0];
   const canLater = queue.length > 1;
   const stageWidth = () => stageRef.current?.clientWidth ?? 600;
+  const [homing, setHoming] = useState<Record<string, true>>({});
+  const setHomingFor = (id: string, value: boolean) =>
+    setHoming((current) => (Boolean(current[id]) === value ? current : value ? { ...current, [id]: true } : without(current, id)));
   const bump = (id: string) => setEpochs((current) => ({ ...current, [id]: (current[id] ?? 0) + 1 }));
   const toFront = (item: Item) => setQueue((current) => [item, ...current.filter((other) => other.id !== item.id)]);
 
   // The queue changes at the moment of release, so the next card is ready for the next input at once.
   const commits = useRef(0);
-  const commit = (item: Item, action: Action, velocity: number) => {
+  const commit = (item: Item, action: Action, velocity: number, own = false) => {
     const rest = queue.filter((other) => other.id !== item.id);
     setQueue(action === "later" ? [...rest, item] : rest);
     setHistory((past) => [...past, { item, action }]);
     const nextQueue = action === "later" ? [...rest, item] : rest;
     const order = (commits.current += 1);
     setFlights((current) => {
-      const next = { ...current, [item.id]: { item, action, velocity, order } };
+      const next = { ...current, [item.id]: { item, action, velocity, order, own } };
       // A card still on its way to "later" that is now the one in focus turns round instead of leaving and coming back.
       const nextFocus = nextQueue[0];
       if (nextFocus && nextFocus.id !== item.id) delete next[nextFocus.id];
@@ -531,6 +566,11 @@ export function TriageStudy() {
   const visible = queue.slice(0, VISIBLE);
   const cards = [
     ...visible.map((item, depth) => ({ item, depth: depth as number | null })),
+    // Several undos in a row can push a card past the visible stack before it is home. It stays until it is.
+    ...queue
+      .map((item, depth) => ({ item, depth: depth as number | null }))
+      .slice(VISIBLE)
+      .filter(({ item }) => homing[item.id] && !flights[item.id]),
     ...flightList.filter((flight) => !visible.some((item) => item.id === flight.item.id)).map((flight) => ({ item: flight.item, depth: null })),
   ];
   const empty = queue.length === 0 && flightList.length === 0;
@@ -546,6 +586,8 @@ export function TriageStudy() {
     shown.phase === "dragging"
       ? shown.resisted
         ? "last card · resists · returns"
+: shown.caught
+        ? `caught · ${shown.outcome === "return" ? "returns" : shown.outcome}`
         : plain
         ? `distance only · ${Math.round(shown.landing)} px · ${shown.outcome === "return" ? "returns" : shown.outcome}`
         : shown.pulledBack
@@ -563,6 +605,8 @@ export function TriageStudy() {
           : focus
             ? `idle · ${queue.length - 1} waiting`
             : "queue clear";
+
+  const firstPress = useSamePress(empty ? "Refill" : "Later");
 
   return (
     <Study
@@ -600,6 +644,7 @@ export function TriageStudy() {
             depth={depth}
             flight={flights[item.id] ?? null}
             enterFrom={depth === 0 && entering?.id === item.id ? entering.from : null}
+            onHoming={(value) => setHomingFor(item.id, value)}
             canLater={canLater}
             reduceMotion={reduceMotion}
             slow={slow ? SLOW_FACTOR : 1}
@@ -630,19 +675,21 @@ export function TriageStudy() {
         {/* Three fixed slots, so nothing shifts and focus is never left on a button that has gone. */}
         <motion.button
           type="button"
-          onKeyDown={oncePerPress}
+          {...firstPress.handlers}
           className={`${studyButtonClass} min-w-[4.75rem]`}
           aria-disabled={!empty && !canLater}
           whileTap={reduceMotion || (!empty && !canLater) ? undefined : tap.press}
           transition={spring.snappy}
           onClick={() => {
+            // Held while the last card leaves, a press that began on Later must not refill the queue.
+            if (!firstPress.same()) return;
             if (empty) {
               setQueue(ITEMS);
               setHistory([]);
               setEntering(null);
               setLive(REST);
               setAnnouncement("Queue refilled.");
-            } else if (focus && canLater && !held.current) commit(focus, "later", 0);
+            } else if (focus && canLater && !held.current) commit(focus, "later", 0, true);
           }}
         >
           {empty ? "Refill" : "Later"}
@@ -654,7 +701,7 @@ export function TriageStudy() {
           aria-disabled={!focus}
           whileTap={reduceMotion || !focus ? undefined : tap.press}
           transition={spring.snappy}
-          onClick={() => focus && !held.current && commit(focus, "done", 0)}
+          onClick={() => focus && !held.current && commit(focus, "done", 0, true)}
         >
           Done
         </motion.button>
