@@ -4,6 +4,31 @@ const springRows = [
   { name: "gentle", use: "a thrown card leaving, and an undone card coming back", value: "stiffness 170 / damping 26" },
 ];
 
+// The order of the questions is Emil Kowalski's; the answers are what this site does.
+const decisionRows = [
+  {
+    question: "Should it move?",
+    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion.",
+  },
+  {
+    question: "Why does it move?",
+    answer: "In the studies, for three reasons only: to answer a press, to show a state changing, or to show where something went, like a card leaving by the side it was thrown to.",
+  },
+  {
+    question: "Which curve?",
+    answer: "Ease-out for anything answering the hand, ease-in-out for anything crossing the screen, a spring for anything that can be caught. Nothing in the studies animates a layout property: movement is transform and opacity, plus colour.",
+  },
+  {
+    question: "How fast?",
+    answer: "Under 300ms for a change in the interface. The slowest tier below is kept for entrances seen once per visit.",
+  },
+];
+
+const curveRows = [
+  { name: "out", use: "the scrubber track settling, switch thumbs", value: "cubic-bezier(0.23, 1, 0.32, 1)" },
+  { name: "in-out", use: "the note and the receipt crossing the transfer link", value: "cubic-bezier(0.77, 0, 0.175, 1)" },
+];
+
 const timingRows = [
   { tier: "Feedback", range: "100-180ms", examples: "press states, hover color, icon changes" },
   { tier: "State change", range: "220-320ms", examples: "project rows and the media shelf opening and closing, the project gallery" },
@@ -17,6 +42,22 @@ export function MotionSpec() {
         <h2 className="text-xl font-medium mb-2">Motion Spec</h2>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
           The spring and timing tiers this site runs on. Constraints, not flourishes.
+        </p>
+      </div>
+
+      <div className="space-y-4">
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">Decisions, in order</p>
+        <ol className="divide-y divide-[hsl(var(--border))]/50">
+          {decisionRows.map((row) => (
+            <li key={row.question} className="py-3 first:pt-0">
+              <p className="text-sm font-medium text-foreground">{row.question}</p>
+              <p className="text-sm text-muted-foreground mt-1 leading-relaxed max-w-prose">{row.answer}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
+          The order of these questions is Emil Kowalski&apos;s, from the essays listed under
+          References. The answers are this site&apos;s.
         </p>
       </div>
 
@@ -35,8 +76,25 @@ export function MotionSpec() {
         </ul>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
           Thrown and returning cards carry their release velocity into these springs. Three more
-          are defined and unused: content does not animate in as you scroll.
+          are defined and unused: content does not animate in as you scroll. Slow motion in the
+          studies divides stiffness by sixteen and damping by four, which stretches the same
+          curve over four times as long.
         </p>
+      </div>
+
+      <div className="space-y-4">
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">Curves</p>
+        <ul className="divide-y divide-[hsl(var(--border))]/50">
+          {curveRows.map((row) => (
+            <li key={row.name} className="flex flex-col gap-1 py-3 first:pt-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <div>
+                <p className="text-sm font-medium text-foreground">{row.name}</p>
+                <p className="text-sm text-muted-foreground mt-1">{row.use}</p>
+              </div>
+              <p className="text-xs text-muted-foreground font-mono shrink-0">{row.value}</p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="space-y-4">

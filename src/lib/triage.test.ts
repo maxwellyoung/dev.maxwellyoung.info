@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { NO_REACH, decideTriage, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
+import { NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
 
 test("a short flick commits where a slow short drag returns", () => {
   assert.equal(decideTriage(30, 900, 120), "done");
@@ -109,4 +109,20 @@ test("once a caught card is moved, the drag decides", () => {
   assert.equal(heldOutcome("home", true, decideTriage(149, 0, 120)), "done");
   assert.equal(heldOutcome("done", true, decideTriage(60, 0, 120)), "return");
   assert.equal(heldOutcome(null, false, decideTriage(149, 0, 120)), "done");
+});
+
+test("helping a caught card home is not a new decision", () => {
+  // Caught at 171 on its way home and moved 8, 20 or 150 further home: still the catch.
+  for (const x of [163, 151, 21, 0]) assert.equal(hasLeftCatch("home", 171, x, x - 171, 6), false);
+  assert.equal(hasLeftCatch("home", -171, -151, 20, 6), false);
+});
+
+test("a caught card carried back out, or across rest, is a new drag", () => {
+  assert.equal(hasLeftCatch("home", 171, 177, 6, 6), true);
+  assert.equal(hasLeftCatch("home", 171, 174, 3, 6), false);
+  assert.equal(hasLeftCatch("home", 171, -7, -178, 6), true);
+  assert.equal(hasLeftCatch("home", -171, -177, -6, 6), true);
+  // A thrown card only has to be moved.
+  assert.equal(hasLeftCatch("done", 300, 292, -8, 6), true);
+  assert.equal(hasLeftCatch("done", 300, 298, -2, 6), false);
 });

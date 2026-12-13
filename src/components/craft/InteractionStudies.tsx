@@ -11,7 +11,8 @@ export function InteractionStudies() {
           Three problems from my own apps, rebuilt small enough to handle. Each is a
           simulation of the idea, not the app itself: the queue and the transfer are
           staged, the audio is real. They are meant to be pushed: drag, throw,
-          interrupt, take a device offline.
+          interrupt, take a device offline. Under each one, a plain version shows
+          the ordinary way of building it, and two can be played in slow motion.
         </p>
       </div>
 

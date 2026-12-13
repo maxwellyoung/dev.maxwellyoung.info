@@ -8,6 +8,7 @@ export function Study({
   relation = "from",
   href,
   note,
+  controls,
   children,
 }: {
   title: string;
@@ -18,6 +19,8 @@ export function Study({
   /** Where the project can be seen: a case study on this site, or the shipped app. */
   href: string;
   note: string;
+  /** Ways to look closer at the study: slow it down, or swap in the ordinary version to compare. */
+  controls?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -41,6 +44,7 @@ export function Study({
         <p className="mt-1 max-w-prose bg-background text-sm leading-relaxed text-muted-foreground">{note}</p>
       </div>
       <div className="border-t border-[hsl(var(--border))]/50 pt-6 pb-2">{children}</div>
+      {controls ? <div className="flex flex-wrap items-start gap-x-5">{controls}</div> : null}
     </div>
   );
 }
@@ -60,3 +64,42 @@ export function Readout({ children }: { children: ReactNode }) {
 
 export const studyButtonClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:text-muted-foreground aria-disabled:opacity-50 aria-disabled:hover:border-[hsl(var(--border))]";
+
+/**
+ * A quiet switch under a study. It changes how the study behaves, never what is in it, and its
+ * explanation keeps its line whether on or off so nothing moves when it is pressed.
+ */
+export function StudyToggle({
+  label,
+  pressed,
+  onChange,
+  explains,
+}: {
+  label: string;
+  pressed: boolean;
+  onChange: (pressed: boolean) => void;
+  /** What is different while this is on. */
+  explains: string;
+}) {
+  return (
+    <div className="min-w-0">
+      <button
+        type="button"
+        aria-pressed={pressed}
+        onClick={() => onChange(!pressed)}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-sm text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+          pressed ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`h-2 w-2 rounded-[2px] border transition-colors duration-150 ${
+            pressed ? "border-foreground bg-foreground" : "border-muted-foreground/60"
+          }`}
+        />
+        {label}
+      </button>
+      <p className={`-mt-2 pb-1 text-xs text-muted-foreground ${pressed ? "" : "invisible"}`}>{explains}</p>
+    </div>
+  );
+}
