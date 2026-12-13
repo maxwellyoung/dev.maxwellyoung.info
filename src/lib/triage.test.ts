@@ -1,0 +1,98 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { NO_REACH, decideTriage, hasRetreated, projectLanding, releaseVelocity, trackReach } from "./triage";
+
+test("a short flick commits where a slow short drag returns", () => {
+  assert.equal(decideTriage(30, 900, 120), "done");
+  assert.equal(decideTriage(-30, -900, 120), "later");
+  assert.equal(decideTriage(30, 20, 120), "return");
+});
+
+test("a long slow drag commits without speed", () => {
+  assert.equal(decideTriage(140, 0, 120), "done");
+  assert.equal(decideTriage(-140, 0, 120), "later");
+});
+
+test("reversing before release returns the card even past the commit point", () => {
+  assert.equal(decideTriage(200, -400, 120), "return");
+  assert.equal(decideTriage(-200, 400, 120), "return");
+});
+
+test("a brisk pull back still returns; only a card carried across the centre can be thrown the other way", () => {
+  assert.equal(decideTriage(64, -944, 120), "return");
+  assert.equal(decideTriage(22, -1061, 120), "return");
+  assert.equal(decideTriage(-10, -944, 120), "later");
+});
+
+test("projection and velocity sampling", () => {
+  assert.equal(projectLanding(10, 500), 110);
+  const samples = [
+    { t: 0, x: 0 },
+    { t: 300, x: 5 },
+    { t: 350, x: 30 },
+    { t: 400, x: 55 },
+  ];
+  assert.equal(releaseVelocity(samples), 500);
+  assert.equal(releaseVelocity([{ t: 0, x: 0 }]), 0);
+});
+
+test("an out-and-back reads as the way back, not the average", () => {
+  const samples = [
+    { t: 0, x: 0 },
+    { t: 16, x: 80 },
+    { t: 32, x: 160 },
+    { t: 48, x: 122 },
+    { t: 64, x: 84 },
+  ];
+  const velocity = releaseVelocity(samples);
+  assert.equal(velocity, -2375);
+  assert.equal(decideTriage(84, velocity, 120), "return");
+});
+
+const reachOf = (path: number[]) => path.reduce(trackReach, NO_REACH);
+
+test("a card pulled back stays, however slowly and however long it is then held", () => {
+  const reach = reachOf([0, 130, 260, 220, 160]);
+  assert.equal(hasRetreated(reach, 160), true);
+  // Held still past the commit point, with no speed left to read.
+  assert.equal(decideTriage(160, 0, 120, hasRetreated(reach, 160)), "return");
+  assert.equal(hasRetreated(reachOf([0, 260, 250, 245]), 245), false);
+});
+
+test("heading out again after a pull back is a fresh throw", () => {
+  const reach = reachOf([0, 260, 160, 170, 200]);
+  assert.equal(hasRetreated(reach, 200), false);
+  assert.equal(decideTriage(200, 0, 120, hasRetreated(reach, 200)), "done");
+});
+
+test("crossing to the other side starts a new reach", () => {
+  const reach = reachOf([0, 200, 60, -40, -150]);
+  assert.equal(hasRetreated(reach, -150), false);
+});
+
+test("a card brought back to rest stays, whichever side it came from and however fast", () => {
+  for (const side of [1, -1]) {
+    const path = [0, 20, 40, 20, 0].map((value) => value * side);
+    const samples = path.map((x, index) => ({ t: index * 16, x }));
+    const reach = reachOf(path);
+    assert.equal(decideTriage(0, releaseVelocity(samples), 120, hasRetreated(reach, 0)), "return");
+    // A pixel either side of rest is the same gesture.
+    assert.equal(hasRetreated(trackReach(reach, -side), -side), true);
+    assert.equal(hasRetreated(trackReach(reach, side), side), true);
+  }
+});
+
+test("a sample with no sideways movement does not undo a reversal", () => {
+  for (const side of [1, -1]) {
+    const path = [0, 20, 40, 60, 42, 42].map((value) => value * side);
+    const samples = path.map((x, index) => ({ t: index * 16, x }));
+    assert.equal(Math.sign(releaseVelocity(samples)), -side);
+    assert.equal(decideTriage(42 * side, releaseVelocity(samples), 120), "return");
+  }
+});
+
+test("a small wobble one way does not cancel a flick the other way", () => {
+  const reach = reachOf([0, 10, -20]);
+  assert.equal(hasRetreated(reach, -20), false);
+  assert.equal(decideTriage(-20, -506, 120, hasRetreated(reach, -20)), "later");
+});

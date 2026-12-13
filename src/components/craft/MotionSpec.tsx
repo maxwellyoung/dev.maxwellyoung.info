@@ -1,5 +1,7 @@
 const springRows = [
   { name: "snappy", use: "study button presses, project row chevrons, carousel slides", value: "stiffness 500 / damping 35" },
+  { name: "default", use: "in the queue study, a released card returning to rest and waiting cards moving up", value: "stiffness 300 / damping 30" },
+  { name: "gentle", use: "a thrown card leaving, and an undone card coming back", value: "stiffness 170 / damping 26" },
 ];
 
 const timingRows = [
@@ -32,8 +34,8 @@ export function MotionSpec() {
           ))}
         </ul>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
-          Softer springs are defined for scroll reveals but sit idle: content does not animate in
-          as you scroll.
+          Thrown and returning cards carry their release velocity into these springs. Three more
+          are defined and unused: content does not animate in as you scroll.
         </p>
       </div>
 

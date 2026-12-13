@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { formatClock, formatClockFine, scrubStep, scrubTier } from "./scrub";
+
+test("scrub rate falls as the pointer leaves the track", () => {
+  assert.equal(scrubTier(0).rate, 1);
+  assert.equal(scrubTier(-60).rate, 0.5);
+  assert.equal(scrubTier(120).rate, 0.25);
+  assert.equal(scrubTier(400).rate, 0.1);
+});
+
+test("the same travel moves the playhead less at a finer rate", () => {
+  const full = scrubStep(5, 0, 100, 400, 20, 1);
+  const fine = scrubStep(5, 0, 100, 400, 20, 0.1);
+  assert.equal(full.position, 10);
+  assert.ok(Math.abs(fine.position - 5.5) < 1e-9);
+});
+
+test("travel past an end is resisted and capped, and unwinds before moving", () => {
+  const past = scrubStep(19.5, 0, 200, 400, 20, 1);
+  assert.equal(past.position, 20);
+  assert.ok(past.overshootPx > 0 && past.overshootPx <= 8);
+
+  const back = scrubStep(past.position, past.overshootPx, -20, 400, 20, 1);
+  assert.equal(back.position, 20);
+  assert.ok(back.overshootPx < past.overshootPx);
+
+  const clear = scrubStep(past.position, past.overshootPx, -200, 400, 20, 1);
+  assert.equal(clear.overshootPx, 0);
+  assert.ok(clear.position < 20);
+});
+
+test("clock formatting", () => {
+  assert.equal(formatClock(7.36), "0:07");
+  assert.equal(formatClock(7.36, true), "0:07.4");
+  assert.equal(formatClock(5.1, true), "0:05.1");
+  assert.equal(formatClock(0.1 + 0.2 + 4.8, true), "0:05.1");
+  assert.equal(formatClock(75), "1:15");
+  assert.equal(formatClockFine(8.047), "0:08.05");
+  assert.equal(formatClockFine(8.999), "0:09.00");
+});

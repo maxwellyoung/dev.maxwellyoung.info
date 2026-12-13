@@ -86,11 +86,11 @@ sheet or a page, takes 350–500ms.
 
 On this site the grammar lives in one file: duration tokens of 100, 150, 250 and 400ms for
 everyday work, 600ms kept for rare large moves, and six named springs. A button press uses
-snappy; the softer springs are kept for scroll reveals, which are switched off. Presses in
-the studies, project row chevrons and carousel slides use the snappy spring; most other
-timings are set where they are used. Two are tuned by hand on purpose: the studies on the
-Craft page exaggerate their springs so the behavior is easy to see, and the project rows
-use the timed curve described in the first essay.
+snappy; the softest springs were meant for scroll reveals, which are switched off. Presses in
+the studies, project row chevrons and carousel slides use the snappy spring. In the queue
+study on the Craft page a thrown card leaves on gentle and a released one returns on
+default, each starting from the speed it was let go at. Most other timings are set where
+they are used, and the project rows use the timed curve described in the first essay.
 
 ## Three Rules
 
