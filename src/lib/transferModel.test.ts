@@ -14,6 +14,7 @@ const run = (actions: TransferAction[], from: TransferState = initialTransfer) =
   actions.reduce(transferReducer, from);
 const upload: TransferAction = { type: "uploaded-more", fraction: 1 };
 const handOver: TransferAction = { type: "delivered", attempt: 1 };
+const atRelay: TransferAction = { type: "receipt-at-relay", attempt: 1 };
 
 test("only the receipt completes a transfer", () => {
   const uploaded = run([{ type: "send" }, upload, handOver]);
@@ -23,7 +24,9 @@ test("only the receipt completes a transfer", () => {
   const issued = run([{ type: "receipt", attempt: 1 }], uploaded);
   assert.equal(issued.phase, "returning");
   assert.equal(transferStepsDone(issued), 2);
-  const done = run([{ type: "receipt-landed", attempt: 1 }], issued);
+  // It cannot land before it has crossed to the relay.
+  assert.deepEqual(run([{ type: "receipt-landed", attempt: 1 }], issued), issued);
+  const done = run([atRelay, { type: "receipt-landed", attempt: 1 }], issued);
   assert.equal(done.phase, "received");
   assert.equal(transferStepsDone(done), 4);
 });
@@ -54,7 +57,7 @@ test("the phone going offline mid-upload is a retryable failure that keeps the o
 });
 
 test("a receipt the offline phone cannot hear is held until it reconnects", () => {
-  const held = run([{ type: "send" }, upload, handOver, { type: "phone", online: false }, { type: "receipt", attempt: 1 }]);
+  const held = run([{ type: "send" }, upload, handOver, { type: "phone", online: false }, { type: "receipt", attempt: 1 }, atRelay]);
   assert.equal(held.phase, "waiting");
   assert.equal(held.receiptHeld, true);
   assert.match(transferStatus(held).detail, /phone is offline/);
@@ -95,7 +98,7 @@ test("the link shows where the note and the receipt actually are", () => {
   const checking = run([{ type: "send" }, upload, handOver]);
   assert.deepEqual(transferLink(checking), { note: 1, receipt: null });
   // A receipt the offline phone cannot hear stops at the relay, then completes the trip.
-  const held = run([{ type: "phone", online: false }, { type: "receipt", attempt: 1 }], checking);
+  const held = run([{ type: "phone", online: false }, { type: "receipt", attempt: 1 }, atRelay], checking);
   assert.deepEqual(transferLink(held), { note: 1, receipt: 0.5 });
   assert.deepEqual(transferLink(run([{ type: "phone", online: true }], held)), { note: 1, receipt: 0 });
 });
@@ -108,7 +111,12 @@ test("a package the Mac has taken stays at the Mac when it drops off mid-check",
 });
 
 test("a phone that drops off while the receipt is on its way does not receive it", () => {
-  const returning = run([{ type: "send" }, upload, handOver, { type: "receipt", attempt: 1 }]);
+  const leaving = run([{ type: "send" }, upload, handOver, { type: "receipt", attempt: 1 }]);
+  // Short of the relay it carries on to it, and is held there.
+  const early = run([{ type: "phone", online: false }], leaving);
+  assert.equal(early.phase, "returning");
+  assert.equal(run([atRelay], early).receiptHeld, true);
+  const returning = run([atRelay], leaving);
   const dropped = run([{ type: "phone", online: false }], returning);
   assert.equal(dropped.phase, "waiting");
   assert.equal(dropped.receiptHeld, true);
@@ -127,4 +135,34 @@ test("the Mac has nothing to check until the relay hands the upload over", () =>
   assert.deepEqual(transferLink(cut), { note: 0.5, receipt: null });
   assert.equal(run([{ type: "mac", online: true }], cut).phase, "delivering");
   assert.equal(run([handOver], uploaded).phase, "verifying");
+});
+
+test("a receipt cut off on the Mac's side of the link waits at the Mac", () => {
+  const leaving = run([{ type: "send" }, upload, handOver, { type: "receipt", attempt: 1 }]);
+  const cut = run([{ type: "mac", online: false }], leaving);
+  assert.equal(cut.phase, "waiting");
+  assert.deepEqual(transferLink(cut), { note: 1, receipt: 1 });
+  // It never reached the relay, so nothing can land.
+  assert.deepEqual(run([atRelay, { type: "receipt-landed", attempt: 1 }], cut), cut);
+  // The check is not repeated: the receipt leaves again.
+  const back = run([{ type: "mac", online: true }], cut);
+  assert.equal(back.phase, "returning");
+  assert.deepEqual(transferLink(back), { note: 1, receipt: 0.5 });
+  // Past the relay, the Mac no longer matters.
+  const past = run([atRelay, { type: "mac", online: false }], leaving);
+  assert.equal(past.phase, "returning");
+  assert.equal(run([{ type: "receipt-landed", attempt: 1 }], past).phase, "received");
+});
+
+test("starting over abandons a transfer that is still in flight", () => {
+  const held = run([{ type: "send" }, upload, handOver, { type: "phone", online: false }, { type: "receipt", attempt: 1 }, atRelay]);
+  const again = run([{ type: "another" }], held);
+  assert.equal(again.phase, "saved");
+  assert.deepEqual(transferLink(again), { note: 0, receipt: null });
+  // The old attempt's receipt means nothing to the new one.
+  const resent = run([{ type: "phone", online: true }, { type: "send" }, upload, { type: "delivered", attempt: 3 }], again);
+  assert.deepEqual(run([{ type: "receipt", attempt: 1 }], resent), resent);
+  // Nothing to start over while the upload is still running.
+  const sending = run([{ type: "send" }, { type: "uploaded-more", fraction: 0.5 }]);
+  assert.deepEqual(run([{ type: "another" }], sending), sending);
 });

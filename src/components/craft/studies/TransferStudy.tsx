@@ -19,8 +19,8 @@ const VERIFY_MS = 1500;
 // One crossing of half the link, either way. Matches the link's transition below.
 const RECEIPT_TRAVEL_MS = 300;
 const SLOW_FACTOR = 4;
-// Longer than the slowest full crossing.
-const ARRIVAL_FALLBACK_MS = RECEIPT_TRAVEL_MS * 2 * SLOW_FACTOR + 500;
+// Longer than the slowest crossing of one half.
+const ARRIVAL_FALLBACK_MS = RECEIPT_TRAVEL_MS * SLOW_FACTOR + 500;
 
 function ConnectionSwitch({ device, online, onChange }: { device: string; online: boolean; onChange: (online: boolean) => void }) {
   return (
@@ -52,14 +52,11 @@ function ConnectionSwitch({ device, online, onChange }: { device: string; online
 export function TransferStudy() {
   const shouldReduceMotion = useReducedMotion() ?? false;
   const [state, dispatch] = useReducer(transferReducer, initialTransfer);
-  const { phase, attempt } = state;
+  const { phase, attempt, receiptFromRelay } = state;
   const [slow, setSlow] = useState(false);
   const [plain, setPlain] = useState(false);
   // Only the two crossings of the link are slowed: they are the part too quick to watch.
   const travelMs = shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS * (slow ? SLOW_FACTOR : 1);
-  // A receipt leaving the Mac crosses both halves; one that was held at the relay has one left.
-  // Either way it moves at the speed the note did.
-  const returnMs = travelMs * (state.receiptFromRelay ? 1 : 2);
 
   // Upload progress is the one thing here that can be measured, so it is the only thing drawn as a bar.
   useEffect(() => {
@@ -86,31 +83,34 @@ export function TransferStudy() {
   // timers only cover a mark that does not travel (reduced motion) or never reports arriving.
   useEffect(() => {
     if (phase !== "delivering" && phase !== "returning") return;
-    const arrived = () => dispatch({ type: phase === "delivering" ? "delivered" : "receipt-landed", attempt });
+    const arrived = () =>
+      dispatch({ type: phase === "delivering" ? "delivered" : receiptFromRelay ? "receipt-landed" : "receipt-at-relay", attempt });
     const timer = setTimeout(arrived, shouldReduceMotion ? 0 : ARRIVAL_FALLBACK_MS);
     return () => clearTimeout(timer);
-  }, [phase, attempt, shouldReduceMotion]);
+  }, [phase, receiptFromRelay, attempt, shouldReduceMotion]);
 
   // The plain version, for comparison: it calls the transfer done the moment the upload ends,
-  // whatever the Mac has or has not done. Everything else on screen stays true.
-  const optimistic =
-    plain && state.progress >= 1 && phase !== "saved" && phase !== "sending" && phase !== "interrupted" && phase !== "received";
+  // whatever the Mac has or has not done, and never hears the receipt because it never waits
+  // for one. Everything else on screen stays true.
+  const optimistic = plain && state.progress >= 1 && phase !== "saved" && phase !== "sending" && phase !== "interrupted";
   const status = optimistic
     ? { headline: "Sent", detail: "The upload finished, so the plain version says done. Compare the Mac." }
     : transferStatus(state);
   // It ticks what it did itself and claims nothing about the Mac: it never asks.
-  const stepsDone = optimistic ? Math.max(2, transferStepsDone(state)) : transferStepsDone(state);
-  const confirmed = phase === "received";
+  const stepsDone = optimistic ? 2 : transferStepsDone(state);
+  const confirmed = phase === "received" && !optimistic;
+  // Done, by its own account, so it can start again without the Mac.
+  const restartable = confirmed || optimistic;
   const inFlight = phase === "sending" || phase === "waiting" || phase === "delivering" || phase === "verifying" || phase === "returning";
   // Sending needs a connection. Offline, a retry would do nothing, and neither would a second
   // press once the first has said so.
-  const blocked = inFlight || (!state.phoneOnline && (phase === "interrupted" || state.notice === "no-connection"));
-  const onMac = phase === "received" || phase === "returning" || state.receiptHeld;
+  const blocked = !restartable && (inFlight || (!state.phoneOnline && (phase === "interrupted" || state.notice === "no-connection")));
+  const onMac = phase === "received" || phase === "returning" || state.receiptHeld || state.receiptAtMac;
   const cancellable = phase === "sending" || phase === "interrupted";
   const link = transferLink(state);
   const percent = Math.round(state.progress * 100);
   const primaryLabel =
-    confirmed ? "Start over" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : optimistic ? "Sent" : inFlight ? "Waiting" : "Send to Mac";
+    restartable ? "Start over" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
 
   return (
     <Study
@@ -124,7 +124,7 @@ export function TransferStudy() {
             label="Slow motion"
             pressed={slow}
             onChange={setSlow}
-            explains={shouldReduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "The note and the receipt cross the link four times slower."}
+            explains={shouldReduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "The hand-over to the Mac and the receipt's trip back play four times slower."}
           />
           <StudyToggle
             label="Plain version"
@@ -168,7 +168,8 @@ export function TransferStudy() {
               <div>
                 <p className="text-sm text-foreground">Voice note, 0:42</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {state.receiptHeld ? "Checked and imported. Receipt sent." : "Checked and imported"}
+                  {/* Only what the Mac can know: it sent a receipt, or it could not. Never whether it arrived. */}
+                  {state.receiptAtMac ? "Checked and imported. Offline, so the receipt has not left." : "Checked and imported. Receipt sent."}
                 </p>
               </div>
             ) : (
@@ -232,19 +233,21 @@ export function TransferStudy() {
           </span>
           {/* The receipt, the only accent in the study. It starts at the Mac and has to make it back. */}
           <span
-            // A receipt cut off on its way back is a new mark at the relay: it never travels backwards.
+            // A receipt cut off on its way back is a new mark at the last stop it reached: it never travels backwards.
             key={`receipt-${attempt}-${state.receiptDrops}`}
             className={`absolute inset-x-1 top-1/2 h-0 ease-in-out-strong motion-reduce:transition-none ${
               // A cleared receipt simply goes; only a live one travels. It is whole from its first
-              // frame at the Mac and starts slowly, so it is seen leaving.
+              // frame at the Mac and starts slowly, so it is seen leaving. It crosses in two legs,
+              // Mac to relay and relay to phone, each as long as the note's hand-over.
               link.receipt === null ? "opacity-0" : "opacity-100 transition-transform"
             }`}
             style={{
               transform: `translateX(${(link.receipt ?? 1) * 100}%)`,
-              transitionDuration: `${link.receipt === null ? 0 : returnMs}ms`,
+              transitionDuration: `${link.receipt === null ? 0 : travelMs}ms`,
             }}
             onTransitionEnd={(event) => {
-              if (event.target === event.currentTarget && event.propertyName === "transform") dispatch({ type: "receipt-landed", attempt });
+              if (event.target === event.currentTarget && event.propertyName === "transform")
+                dispatch({ type: receiptFromRelay ? "receipt-landed" : "receipt-at-relay", attempt });
             }}
           >
             <span
@@ -291,7 +294,7 @@ export function TransferStudy() {
             whileTap={shouldReduceMotion || blocked ? undefined : tap.press}
             transition={spring.snappy}
             onClick={() => {
-              if (!blocked) dispatch(confirmed ? { type: "another" } : { type: "send" });
+              if (!blocked) dispatch(restartable ? { type: "another" } : { type: "send" });
             }}
           >
             {primaryLabel}

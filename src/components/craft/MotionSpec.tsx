@@ -8,7 +8,7 @@ const springRows = [
 const decisionRows = [
   {
     question: "Should it move?",
-    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done and Later pressed from the keyboard still throw the card, because where it went is the information.",
+    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done, Later and Undo pressed from the keyboard still move the card, because where it went, or came back from, is the information. The transfer's marks cross the link however Send was pressed, for the same reason.",
   },
   {
     question: "Why does it move?",
@@ -20,7 +20,7 @@ const decisionRows = [
   },
   {
     question: "How fast?",
-    answer: "Feedback and changes of state sit at or near 300ms and under. Longer only where the travel is the information or is seen once: an undone card coming back, the receipt's 600ms trip across the transfer link, and entrances.",
+    answer: "Feedback and changes of state sit at or near 300ms and under. Longer only where the travel is the information or is seen once: an undone card coming back, and entrances. The transfer's receipt takes 600ms in all, as two 300ms legs with the relay between them.",
   },
 ];
 

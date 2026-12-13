@@ -24,9 +24,11 @@ export type TransferState = {
   atMac: boolean;
   /** The Mac has issued a receipt that the offline phone has not seen yet. */
   receiptHeld: boolean;
-  /** The receipt in flight set out from the relay (after being held there), not from the Mac. */
+  /** The receipt in flight is on its second leg, relay to phone. Before that it is crossing from the Mac to the relay. */
   receiptFromRelay: boolean;
-  /** Times a receipt on its way back was cut off. It is then at the relay again, without having travelled there. */
+  /** The Mac issued a receipt and dropped off before it reached the relay. It leaves again when the Mac is back. */
+  receiptAtMac: boolean;
+  /** Times a receipt in flight was cut off. It is then back at the last stop it reached, without having travelled there. */
   receiptDrops: number;
   /** Why the last attempt stopped, for the status line. */
   notice: "cancelled" | "no-connection" | null;
@@ -40,6 +42,7 @@ export type TransferAction =
   | { type: "mac"; online: boolean }
   | { type: "delivered"; attempt: number }
   | { type: "receipt"; attempt: number }
+  | { type: "receipt-at-relay"; attempt: number }
   | { type: "receipt-landed"; attempt: number }
   | { type: "another" };
 
@@ -52,6 +55,7 @@ export const initialTransfer: TransferState = {
   atMac: false,
   receiptHeld: false,
   receiptFromRelay: false,
+  receiptAtMac: false,
   receiptDrops: 0,
   notice: null,
 };
@@ -62,7 +66,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       // A repeated press while a transfer is in flight does nothing.
       if (state.phase !== "saved" && state.phase !== "interrupted") return state;
       if (!state.phoneOnline) return { ...state, notice: "no-connection" };
-      return { ...state, phase: "sending", progress: 0, attempt: state.attempt + 1, atMac: false, receiptHeld: false, receiptFromRelay: false, notice: null };
+      return { ...state, phase: "sending", progress: 0, attempt: state.attempt + 1, atMac: false, receiptHeld: false, receiptFromRelay: false, receiptAtMac: false, notice: null };
 
     case "cancel":
       if (state.phase !== "sending" && state.phase !== "interrupted") return state;
@@ -84,8 +88,9 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       const next = { ...state, phoneOnline: action.online };
       if (!action.online) {
         if (state.phase === "sending") return { ...next, phase: "interrupted" };
-        // A receipt still on its way cannot be delivered to a phone that has just gone offline.
-        if (state.phase === "returning") return { ...next, phase: "waiting", receiptHeld: true, receiptDrops: state.receiptDrops + 1 };
+        // A receipt past the relay cannot be delivered to a phone that has just gone offline. One
+        // still short of the relay carries on to it, and is held there when it arrives.
+        if (state.phase === "returning" && state.receiptFromRelay) return { ...next, phase: "waiting", receiptHeld: true, receiptDrops: state.receiptDrops + 1 };
         return next;
       }
       if (state.receiptHeld) return { ...next, phase: "returning", receiptHeld: false, receiptFromRelay: true };
@@ -94,8 +99,13 @@ export function transferReducer(state: TransferState, action: TransferAction): T
 
     case "mac": {
       const next = { ...state, macOnline: action.online };
-      // A receipt already issued does not need the Mac again.
+      // A receipt that has reached the relay does not need the Mac again.
       if (state.receiptHeld) return next;
+      // One still on the Mac's side of the link does: cut off, it is back at the Mac until the Mac returns.
+      if (!action.online && state.phase === "returning" && !state.receiptFromRelay)
+        return { ...next, phase: "waiting", receiptAtMac: true, receiptDrops: state.receiptDrops + 1 };
+      if (action.online && state.receiptAtMac) return { ...next, phase: "returning", receiptAtMac: false, receiptFromRelay: false };
+      if (state.receiptAtMac) return next;
       // A hand-over cut short leaves the upload at the relay; a check cut short leaves it at the Mac.
       if (!action.online && (state.phase === "verifying" || state.phase === "delivering")) return { ...next, phase: "waiting" };
       if (action.online && state.phase === "waiting") return { ...next, phase: state.atMac ? "verifying" : "delivering" };
@@ -105,17 +115,34 @@ export function transferReducer(state: TransferState, action: TransferAction): T
     case "receipt":
       // Late or duplicate receipts, and receipts for a cancelled attempt, change nothing.
       if (action.attempt !== state.attempt || state.phase !== "verifying") return state;
+      // It sets out for the relay whether or not the phone can hear it.
+      return { ...state, phase: "returning", receiptFromRelay: false };
+
+    case "receipt-at-relay":
+      if (action.attempt !== state.attempt || state.phase !== "returning" || state.receiptFromRelay) return state;
+      // The relay holds it for a phone that is offline.
       if (!state.phoneOnline) return { ...state, phase: "waiting", receiptHeld: true };
-      return { ...state, phase: "returning" };
+      return { ...state, receiptFromRelay: true };
 
     case "receipt-landed":
       // Only now does the phone know.
-      if (action.attempt !== state.attempt || state.phase !== "returning") return state;
+      if (action.attempt !== state.attempt || state.phase !== "returning" || !state.receiptFromRelay) return state;
       return { ...state, phase: "received" };
 
     case "another":
-      if (state.phase !== "received") return state;
-      return { ...state, phase: "saved", progress: 0, atMac: false, notice: null };
+      // Starting over abandons whatever is still in flight; a new attempt number makes its late arrivals stale.
+      if (state.phase === "saved" || state.phase === "sending" || state.phase === "interrupted") return state;
+      return {
+        ...state,
+        phase: "saved",
+        progress: 0,
+        attempt: state.attempt + 1,
+        atMac: false,
+        receiptHeld: false,
+        receiptFromRelay: false,
+        receiptAtMac: false,
+        notice: null,
+      };
   }
 }
 
@@ -175,6 +202,7 @@ export function transferStepsDone(state: TransferState): number {
 export function transferLink(state: TransferState): { note: number; receipt: number | null } {
   // A receipt exists once the Mac has issued one. It gets no further than the relay while the phone is offline.
   if (state.receiptHeld) return { note: 1, receipt: 0.5 };
+  if (state.receiptAtMac) return { note: 1, receipt: 1 };
   switch (state.phase) {
     case "saved":
       return { note: 0, receipt: null };
@@ -188,6 +216,8 @@ export function transferLink(state: TransferState): { note: number; receipt: num
     case "verifying":
       return { note: 1, receipt: null };
     case "returning":
+      // Two legs, as the note had: Mac to relay, then relay to phone.
+      return { note: 1, receipt: state.receiptFromRelay ? 0 : 0.5 };
     case "received":
       return { note: 1, receipt: 0 };
   }
