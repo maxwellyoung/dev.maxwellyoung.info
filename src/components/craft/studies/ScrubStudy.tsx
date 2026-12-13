@@ -262,6 +262,8 @@ export function ScrubStudy() {
   };
 
   const playing = mode === "playing";
+  // A scrub over a playing clip resumes on release, so the button keeps saying what a press would do then.
+  const resumes = playing || (mode === "scrubbing" && drag.current?.before.playing === true);
   const guideLength = Math.min(Math.abs(pull), GUIDE_REACH);
   const fraction = position / DURATION;
   const stateText =
@@ -313,10 +315,10 @@ export function ScrubStudy() {
           }}
           whileTap={shouldReduceMotion ? undefined : tap.press}
           transition={spring.snappy}
-          aria-label={playing ? "Pause" : mode === "ended" ? "Play again" : "Play"}
+          aria-label={resumes ? "Pause" : mode === "ended" ? "Play again" : "Play"}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border))] text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
-          {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4 translate-x-px" aria-hidden="true" />}
+          {resumes ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4 translate-x-px" aria-hidden="true" />}
         </motion.button>
 
         <div
@@ -494,7 +496,7 @@ export function ScrubStudy() {
       {/* True only until the sound is on; it keeps its line afterwards so nothing moves. */}
       <p
         className={`ml-[3.75rem] mt-1 hidden w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:block ${
-          sound.running || mode === "scrubbing" ? "invisible" : ""
+          plain || sound.running || mode === "scrubbing" ? "invisible" : ""
         }`}
       >
         Sound starts on your second touch.
@@ -503,7 +505,7 @@ export function ScrubStudy() {
         {mode === "unavailable" ? "Audio could not be played." : ""}
       </span>
       {/* Room for the last rate mark, so it never lands on the control below. */}
-      <div aria-hidden="true" className="h-12" />
+      <div aria-hidden="true" className="h-6 sm:h-12" />
     </Study>
   );
 }

@@ -44,7 +44,7 @@ export function Study({
         <p className="mt-1 max-w-prose bg-background text-sm leading-relaxed text-muted-foreground">{note}</p>
       </div>
       <div className="border-t border-[hsl(var(--border))]/50 pt-6 pb-2">{children}</div>
-      {controls ? <div className="flex flex-wrap items-start gap-x-5">{controls}</div> : null}
+      {controls ? <div className="grid items-start gap-x-5 sm:grid-cols-2">{controls}</div> : null}
     </div>
   );
 }
@@ -101,7 +101,7 @@ export function StudyToggle({
         />
         {label}
       </button>
-      <p id={explanation} className="-mt-2 w-fit bg-background pb-1 text-xs text-muted-foreground">
+      <p id={explanation} className="w-fit bg-background pb-1 text-xs text-muted-foreground">
         {explains}
       </p>
     </div>

@@ -82,6 +82,7 @@ function QueueCard({
   onExited,
   onLive,
   onHold,
+  isHeld,
 }: {
   item: Item;
   /** Position in the visible stack, or null for a thrown card that is no longer in it. */
@@ -103,6 +104,8 @@ function QueueCard({
   onLive: (live: Live) => void;
   /** Told the moment a pointer takes or lets go of the card, before any state has had time to render. */
   onHold: (held: boolean) => void;
+  /** Whether a pointer already holds any card. One hand at a time: a second touch is ignored until release. */
+  isHeld: () => boolean;
 }) {
   // The point at which the whole card is past the stage edge.
   const offscreen = () => stageWidth() / 2 + CARD_WIDTH / 2 + 12;
@@ -271,8 +274,8 @@ function QueueCard({
       // A drag must not start or extend a text selection elsewhere on the page.
       onMouseDown={(event) => event.preventDefault()}
       onPointerDown={(event) => {
-        // One pointer owns a card; a second touch on it is ignored.
-        if (!interactive || event.button !== 0 || gesture.current) return;
+        // One pointer owns the queue; a second touch, on this card or another, is ignored.
+        if (!interactive || event.button !== 0 || gesture.current || isHeld()) return;
         event.currentTarget.setPointerCapture(event.pointerId);
         // Catching: whatever the card was doing stops here and it continues from where it is.
         travel.current?.stop();
@@ -361,6 +364,11 @@ function QueueCard({
         const outcome = heldOutcome(active.heading, active.moved, decide(x.get(), velocity, hasRetreated(active.reach, x.get())));
         if (outcome === "return") goHome(velocity);
         else onRelease(outcome, velocity);
+      }}
+      // If the capture goes without a release (the card was moved in the document, say), the
+      // gesture is over: a card must never stay held by a pointer that can no longer let go.
+      onLostPointerCapture={(event) => {
+        if (event.pointerId === gesture.current?.pointerId) cancelRef.current();
       }}
       onPointerCancel={(event) => {
         // The browser took the gesture, usually to scroll the page: put the card back.
@@ -549,6 +557,7 @@ export function TriageStudy() {
             onHold={(value) => {
               held.current = value;
             }}
+            isHeld={() => held.current}
             // Only the card being handled reports; a waiting card settling behind it must not overwrite the readout.
             onLive={depth === 0 || flights[item.id] ? setLive : ignoreLive}
           />
