@@ -30,7 +30,7 @@ const Bars = memo(function Bars({ className }: { className: string }) {
 });
 
 // A little past the last rate change, so the line visibly crosses it.
-const GUIDE_REACH = 170;
+const GUIDE_REACH = 164;
 
 const GRAIN_SECONDS = 0.09;
 const GRAIN_GAP_MS = 55;
@@ -403,6 +403,8 @@ export function ScrubStudy() {
       <span className="sr-only" aria-live="polite">
         {mode === "unavailable" ? "Audio could not be played." : ""}
       </span>
+      {/* Room for the last rate mark, so it never lands beside the next study's heading. */}
+      <div aria-hidden="true" className="h-8" />
     </Study>
   );
 }
