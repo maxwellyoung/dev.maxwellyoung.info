@@ -57,6 +57,21 @@ export function decideTriage(x: number, velocity: number, threshold: number, ret
   return "return";
 }
 
+/**
+ * What a card was already doing when it was caught: coming home, or leaving for an outcome.
+ * Null for a card picked up at rest.
+ */
+export type Heading = "home" | "done" | "later" | null;
+
+/**
+ * A caught card that is let go without being moved carries on as it was. Catching is not a
+ * decision: only moving the card is, and from then on the drag is judged like any other.
+ */
+export function heldOutcome(heading: Heading, moved: boolean, decided: TriageOutcome): TriageOutcome {
+  if (heading === null || moved) return decided;
+  return heading === "home" ? "return" : heading;
+}
+
 /** Velocity in px/s from recent pointer samples, ignoring anything older than the window. */
 export function releaseVelocity(samples: readonly { t: number; x: number }[], windowMs = 100) {
   if (samples.length < 2) return 0;

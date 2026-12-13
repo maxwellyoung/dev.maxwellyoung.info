@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { NO_REACH, decideTriage, hasRetreated, projectLanding, releaseVelocity, trackReach } from "./triage";
+import { NO_REACH, decideTriage, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
 
 test("a short flick commits where a slow short drag returns", () => {
   assert.equal(decideTriage(30, 900, 120), "done");
@@ -95,4 +95,18 @@ test("a small wobble one way does not cancel a flick the other way", () => {
   const reach = reachOf([0, 10, -20]);
   assert.equal(hasRetreated(reach, -20), false);
   assert.equal(decideTriage(-20, -506, 120, hasRetreated(reach, -20)), "later");
+});
+
+test("a card caught and let go without being moved carries on as it was", () => {
+  // Caught on its way home while still past the threshold: position alone would commit it.
+  assert.equal(heldOutcome("home", false, decideTriage(149, 0, 120)), "return");
+  // Caught on its way out before the threshold: it was thrown, and it still is.
+  assert.equal(heldOutcome("done", false, decideTriage(60, 0, 120)), "done");
+  assert.equal(heldOutcome("later", false, decideTriage(-60, 0, 120)), "later");
+});
+
+test("once a caught card is moved, the drag decides", () => {
+  assert.equal(heldOutcome("home", true, decideTriage(149, 0, 120)), "done");
+  assert.equal(heldOutcome("done", true, decideTriage(60, 0, 120)), "return");
+  assert.equal(heldOutcome(null, false, decideTriage(149, 0, 120)), "done");
 });
