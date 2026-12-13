@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
 import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubStep, scrubTier, settleAtEnd } from "@/lib/scrub";
-import { Readout, Study, StudyToggle, oncePerPress } from "./Study";
+import { Readout, Study, StudyToggle, useSamePress } from "./Study";
 
 // How long playback may stay silent before the readout admits it is waiting.
 const LOADING_AFTER_MS = 150;
@@ -228,8 +228,13 @@ export function ScrubStudy() {
   }, []);
 
   const pause = useCallback(() => {
-    audioRef.current?.pause();
-    setMode("paused");
+    const audio = audioRef.current;
+    audio?.pause();
+    // Paused where the clock already reads the end, it has ended: there is nothing left worth a press.
+    if (audio && audio.readyState >= 1 && settleAtEnd(Math.min(DURATION, audio.currentTime), DURATION, false) >= DURATION) {
+      setPosition(DURATION);
+      setMode("ended");
+    } else setMode("paused");
   }, []);
 
   // While playing, the playhead is read from the audio clock each frame, never counted.
@@ -285,7 +290,12 @@ export function ScrubStudy() {
 
   const playing = mode === "playing";
   // A scrub over a playing clip resumes on release, so the button keeps saying what a press would do then.
-  const resumes = playing || (mode === "scrubbing" && drag.current?.before.playing === true && position < DURATION);
+  // A press held where the clock reads the end is at the end, whatever it interrupted.
+  const atEnd = settleAtEnd(position, DURATION, false) >= DURATION;
+  const resumes = playing || (mode === "scrubbing" && drag.current?.before.playing === true && !atEnd);
+  const playLabel = resumes ? "Pause" : mode === "ended" ? "Play again" : "Play";
+  // Held across the end of the clip, a press that began on Pause must not start it again.
+  const playPress = useSamePress(playLabel);
   const guideLength = Math.min(Math.abs(pull), GUIDE_REACH);
   const fraction = position / DURATION;
   // Sound takes a frame or two to start even from a loaded clip. Only a real wait is called loading.
@@ -297,9 +307,9 @@ export function ScrubStudy() {
   }, [mode, audible]);
   const stateText =
     // A press that has not moved is not yet a scrub, so it reads as whatever it interrupted.
-    mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : drag.current?.before.playing ? "playing" : position >= DURATION ? "ended" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
+    mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : atEnd ? "ended" : drag.current?.before.playing ? "playing" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
   // In the slow tiers a tenth of a second is too coarse to show the playhead moving.
-  const hundredths = (mode === "scrubbing" && rate !== null && rate <= 0.25) || (mode === "paused" && fine);
+  const hundredths = (mode === "scrubbing" && rate !== null && rate <= 0.25) || (mode === "paused" && fine) || (mode === "scrubbing" && !dragging && fine);
   const clock = hundredths ? formatClockFine(position) : formatClock(position, true);
 
   return (
@@ -336,18 +346,19 @@ export function ScrubStudy() {
       <div className="flex items-center gap-4">
         <motion.button
           type="button"
-          onKeyDown={oncePerPress}
+          {...playPress.handlers}
           onClick={() => {
             // Any press here is a gesture the browser accepts for starting audio, so scrubbing is ready after it.
             sound.arm();
             // A scrub in progress owns playback until it is released or cancelled.
             if (drag.current) return;
+            if (!playPress.same()) return;
             if (playing) pause();
             else playFrom(position);
           }}
           whileTap={shouldReduceMotion ? undefined : tap.press}
           transition={spring.snappy}
-          aria-label={resumes ? "Pause" : mode === "ended" ? "Play again" : "Play"}
+          aria-label={playLabel}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border))] text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
         >
           {resumes ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4 translate-x-px" aria-hidden="true" />}

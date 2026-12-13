@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useId, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 
 /** Shared frame for a study: what it is, where it comes from, then the live demo. */
 export function Study({
@@ -79,11 +79,8 @@ export function useSamePress(label: string) {
       onPointerDown: () => {
         pressedAs.current = label;
       },
-      // A mouse press dragged off the button was given up, and must not be held against the next
-      // one. A touch leaves as it lifts, before its click, so it is not cleared here.
-      onPointerLeave: (event: PointerEvent<HTMLElement>) => {
-        if (event.pointerType === "mouse") pressedAs.current = null;
-      },
+      // A press dragged off the button and back is still the same press, so leaving clears nothing.
+      // One given up outside is overwritten by the next press, by pointer or by key.
       onPointerCancel: () => {
         pressedAs.current = null;
       },

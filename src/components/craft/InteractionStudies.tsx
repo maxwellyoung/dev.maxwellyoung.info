@@ -8,7 +8,7 @@ export function InteractionStudies() {
       <div>
         <h2 className="text-xl font-medium mb-2">Interaction Studies</h2>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
-          Three problems from my own apps, rebuilt small enough to handle. Each is a
+          Three problems from, or prompted by, my own apps, rebuilt small enough to handle. Each is a
           simulation of the idea, not the app itself: the queue and the transfer are
           staged, the audio is real. They are meant to be pushed: drag, throw,
           interrupt, take a device offline.
