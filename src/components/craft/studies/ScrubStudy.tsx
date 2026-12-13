@@ -9,6 +9,7 @@ import { Readout, Study, StudyToggle } from "./Study";
 
 // How long playback may stay silent before the readout admits it is waiting.
 const LOADING_AFTER_MS = 150;
+const SLIDER_KEYS = new Set(["ArrowRight", "ArrowUp", "ArrowLeft", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
 const SRC = "/craft/1kiss-hook.m4a";
 const DURATION = 18;
 // Loudness per slice of the clip, measured from the file when it was added.
@@ -177,7 +178,7 @@ export function ScrubStudy() {
     lastX: number;
     position: number;
     overshoot: number;
-    before: { position: number; playing: boolean };
+    before: { position: number; playing: boolean; fine: boolean };
     /** Set while the press has not moved: where it was pressed, and the place that press points at. */
     tap: { x: number; y: number; target: number } | null;
   } | null>(null);
@@ -235,11 +236,11 @@ export function ScrubStudy() {
     return () => cancelAnimationFrame(frame);
   }, [mode]);
 
-  const seek = (next: number) => {
+  const seek = (next: number, keepFine = false) => {
     // Rounded to the millisecond, so repeated tenth-steps arrive exactly at a second, and at the end.
     const clamped = Math.round(Math.min(DURATION, Math.max(0, next)) * 1000) / 1000;
     setPosition(clamped);
-    setFine(false);
+    if (!keepFine) setFine(false);
     const audio = audioRef.current;
     if (mode === "playing" && audio) {
       // A seek made before the file has loaded replaces the start that is waiting for it.
@@ -262,7 +263,7 @@ export function ScrubStudy() {
     const landing = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
     setPosition(landing);
     // A place found in the slow tiers keeps the precision it was found with.
-    setFine(!cancelled && !gesture.tap && rate !== null && rate <= 0.25);
+    setFine(cancelled ? gesture.before.fine : !gesture.tap && rate !== null && rate <= 0.25);
     // A tap beside the playhead was first heard at the playhead; let the place it went to be heard too.
     if (!cancelled && landing !== gesture.position && !gesture.before.playing && !plain) sound.grain(landing);
     if (gesture.before.playing && landing < DURATION) playFrom(landing);
@@ -293,7 +294,7 @@ export function ScrubStudy() {
       source="Liner"
       relation="prompted by"
       href="/case-study/liner"
-      note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. While you scrub, marks below the playhead show where each slower rate begins. Letting go resumes whatever was happening before."
+      note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. Letting go resumes whatever was happening before."
       controls={
         <StudyToggle
           label="Plain version"
@@ -345,7 +346,8 @@ export function ScrubStudy() {
           aria-valuemin={0}
           aria-valuemax={DURATION}
           aria-valuenow={Math.round(position * 10) / 10}
-          aria-valuetext={`${formatClock(position, true)} of ${formatClock(DURATION)}`}
+          // The same precision as the clock on screen.
+          aria-valuetext={`${clock} of ${formatClock(DURATION)}`}
           className={`relative h-16 min-w-0 flex-1 cursor-ew-resize touch-none select-none rounded-sm focus-visible:outline-none ${pointerFocus ? "" : "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"}`}
           onBlur={() => setPointerFocus(false)}
           // A scrub must not start or extend a text selection; focus is given by hand instead.
@@ -355,7 +357,7 @@ export function ScrubStudy() {
             event.currentTarget.focus({ preventScroll: true });
             const rect = event.currentTarget.getBoundingClientRect();
             event.currentTarget.setPointerCapture(event.pointerId);
-            const before = { position, playing };
+            const before = { position, playing, fine };
             sound.arm();
             if (playing) audioRef.current?.pause();
             const pressed = Math.min(DURATION, Math.max(0, ((event.clientX - rect.left) / rect.width) * DURATION));
@@ -418,6 +420,9 @@ export function ScrubStudy() {
               if (event.key === "Escape") {
                 event.preventDefault();
                 endGesture(true);
+              } else if (event.key === " " || SLIDER_KEYS.has(event.key)) {
+                // Its own keys do nothing meanwhile, and must not scroll the page under the hand.
+                event.preventDefault();
               }
               return;
             }
@@ -428,6 +433,8 @@ export function ScrubStudy() {
             // Space plays and pauses from here, so a moment found with the arrows can be heard without leaving.
             if (event.key === " ") {
               event.preventDefault();
+              // A held key is one press.
+              if (event.repeat) return;
               if (playing) pause();
               else playFrom(position);
               return;
@@ -445,7 +452,8 @@ export function ScrubStudy() {
             };
             if (!(event.key in moves)) return;
             event.preventDefault();
-            seek(moves[event.key]);
+            // A tenth-step from a place found in hundredths keeps them: this is when they matter.
+            seek(moves[event.key], event.shiftKey && fine && event.key.startsWith("Arrow"));
           }}
         >
           {/* The track leans a few pixels when pushed past an end, then settles back. */}
