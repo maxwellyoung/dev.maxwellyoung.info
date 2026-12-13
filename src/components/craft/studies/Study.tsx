@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useId, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 
 /** Shared frame for a study: what it is, where it comes from, then the live demo. */
 export function Study({
@@ -67,6 +67,9 @@ export const oncePerPress = (event: KeyboardEvent<HTMLElement>) => {
   if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
 };
 
+/** Long enough for a touch's click to follow its lift, short enough that nothing else is likely to. */
+const PRESS_FORGET_MS = 300;
+
 /**
  * For a button whose label can change while it is held down. A press acts only if the button
  * still says what it said when the press began, by pointer or by key: nobody should run an action
@@ -74,13 +77,27 @@ export const oncePerPress = (event: KeyboardEvent<HTMLElement>) => {
  */
 export function useSamePress(label: string) {
   const pressedAs = useRef<string | null>(null);
+  const forget = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(forget.current), []);
   return {
     handlers: {
       onPointerDown: () => {
+        clearTimeout(forget.current);
         pressedAs.current = label;
+        // A press dragged off the button and back is still the same press, so leaving clears
+        // nothing. Once the pointer lifts, wherever that is, the press is over: it is forgotten
+        // after its own click has had time to arrive, so one given up outside is never held
+        // against a later activation.
+        const lifted = () => {
+          window.removeEventListener("pointerup", lifted);
+          window.removeEventListener("pointercancel", lifted);
+          forget.current = setTimeout(() => {
+            pressedAs.current = null;
+          }, PRESS_FORGET_MS);
+        };
+        window.addEventListener("pointerup", lifted);
+        window.addEventListener("pointercancel", lifted);
       },
-      // A press dragged off the button and back is still the same press, so leaving clears nothing.
-      // One given up outside is overwritten by the next press, by pointer or by key.
       onPointerCancel: () => {
         pressedAs.current = null;
       },
@@ -89,7 +106,10 @@ export function useSamePress(label: string) {
       },
       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
         oncePerPress(event);
-        if (!event.repeat && (event.key === "Enter" || event.key === " ")) pressedAs.current = label;
+        if (!event.repeat && (event.key === "Enter" || event.key === " ")) {
+          clearTimeout(forget.current);
+          pressedAs.current = label;
+        }
       },
     },
     /** Call from the click: true if the press that led here began under this label. */
