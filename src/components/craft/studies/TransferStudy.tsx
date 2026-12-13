@@ -213,7 +213,11 @@ export function TransferStudy() {
             className={`absolute inset-x-1 top-1/2 h-0 motion-reduce:transition-none ${
               phase === "sending" || phase === "waiting" ? "" : "transition-transform ease-in-out-strong"
             }`}
-            style={{ transform: `translateX(${link.note * 100}%)`, transitionDuration: `${travelMs}ms` }}
+            // No duration without the transition: the note must follow the upload exactly, and go back at once.
+            style={{
+              transform: `translateX(${link.note * 100}%)`,
+              transitionDuration: `${phase === "sending" || phase === "waiting" ? 0 : travelMs}ms`,
+            }}
           >
             <span
               data-link="note"
@@ -231,7 +235,10 @@ export function TransferStudy() {
               // frame at the Mac and starts slowly, so it is seen leaving.
               link.receipt === null ? "opacity-0" : "opacity-100 transition-transform"
             }`}
-            style={{ transform: `translateX(${(link.receipt ?? 1) * 100}%)`, transitionDuration: `${returnMs}ms` }}
+            style={{
+              transform: `translateX(${(link.receipt ?? 1) * 100}%)`,
+              transitionDuration: `${link.receipt === null ? 0 : returnMs}ms`,
+            }}
           >
             <span
               data-link="receipt"
