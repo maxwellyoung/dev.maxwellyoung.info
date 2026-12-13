@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useId, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 
 /** Shared frame for a study: what it is, where it comes from, then the live demo. */
 export function Study({
@@ -67,6 +67,43 @@ export const oncePerPress = (event: KeyboardEvent<HTMLElement>) => {
   if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
 };
 
+/**
+ * For a button whose label can change while it is held down. A press acts only if the button
+ * still says what it said when the press began, by pointer or by key: nobody should run an action
+ * they never saw. An activation with no press behind it (a screen reader's) acts on what is there.
+ */
+export function useSamePress(label: string) {
+  const pressedAs = useRef<string | null>(null);
+  return {
+    handlers: {
+      onPointerDown: () => {
+        pressedAs.current = label;
+      },
+      // A mouse press dragged off the button was given up, and must not be held against the next
+      // one. A touch leaves as it lifts, before its click, so it is not cleared here.
+      onPointerLeave: (event: PointerEvent<HTMLElement>) => {
+        if (event.pointerType === "mouse") pressedAs.current = null;
+      },
+      onPointerCancel: () => {
+        pressedAs.current = null;
+      },
+      onBlur: () => {
+        pressedAs.current = null;
+      },
+      onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+        oncePerPress(event);
+        if (!event.repeat && (event.key === "Enter" || event.key === " ")) pressedAs.current = label;
+      },
+    },
+    /** Call from the click: true if the press that led here began under this label. */
+    same: () => {
+      const began = pressedAs.current;
+      pressedAs.current = null;
+      return began === null || began === label;
+    },
+  };
+}
+
 export const studyButtonClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:text-muted-foreground aria-disabled:opacity-50 aria-disabled:hover:border-[hsl(var(--border))]";
 
@@ -93,6 +130,7 @@ export function StudyToggle({
         type="button"
         aria-pressed={pressed}
         aria-describedby={explanation}
+        onKeyDown={oncePerPress}
         onClick={() => onChange(!pressed)}
         // The label sits at the foot of its 44px target, close to the line that explains it.
         className={`inline-flex min-h-11 items-end rounded-sm pb-1.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${

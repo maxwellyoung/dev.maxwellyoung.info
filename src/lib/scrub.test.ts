@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatClock, formatClockFine, scrubStep, scrubTier } from "./scrub";
+import { formatClock, formatClockFine, scrubStep, scrubTier, settleAtEnd } from "./scrub";
 
 test("scrub rate falls as the pointer leaves the track", () => {
   assert.equal(scrubTier(0).rate, 1);
@@ -38,4 +38,14 @@ test("clock formatting", () => {
   assert.equal(formatClock(75), "1:15");
   assert.equal(formatClockFine(8.047), "0:08.05");
   assert.equal(formatClockFine(8.999), "0:09.00");
+});
+
+test("a position the clock would show as the end is the end", () => {
+  assert.equal(settleAtEnd(17.979, 18, false), 18);
+  assert.equal(settleAtEnd(17.95, 18, false), 18);
+  assert.equal(settleAtEnd(17.94, 18, false), 17.94);
+  assert.equal(formatClock(17.94, true), "0:17.9");
+  // In hundredths the clock can tell them apart, so only the last half hundredth settles.
+  assert.equal(settleAtEnd(17.979, 18, true), 17.979);
+  assert.equal(settleAtEnd(17.996, 18, true), 18);
 });

@@ -105,7 +105,7 @@ function QueueCard({
   onRelease: (action: Action, velocity: number) => void;
   onCatch: () => void;
   /** A card still coming home behind the one in focus has been picked up, and is in focus again. */
-  onFront: () => void;
+  onFront: (live: Live) => void;
   onExited: () => void;
   onLive: (live: Live) => void;
   /** Told the moment a pointer takes or lets go of the card, before any state has had time to render. */
@@ -326,9 +326,11 @@ function QueueCard({
         };
         showOutcome(engaged ? outcome : "return");
         onHold(true);
+        const first: Live = { phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false, resisted: false };
         if (flightRef.current) onCatch();
-        else if (depth !== 0) onFront();
-        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false, resisted: false });
+        // Nobody is listening to a card behind the focus yet, so its first report goes with it.
+        else if (depth !== 0) onFront(first);
+        if (engaged) onLive(first);
       }}
       onPointerMove={(event) => {
         const active = gesture.current;
@@ -412,7 +414,8 @@ function QueueCard({
       }}
     >
       <p className={`text-sm leading-snug ${depth === 0 || flight ? "text-foreground" : "text-muted-foreground"}`}>
-        {depth !== null && depth > 1 && !flight ? null : item.text}
+        {/* A card deep in the stack is blank, unless it is still on its way there and can be caught. */}
+        {depth !== null && depth > 1 && !flight && !away ? null : item.text}
       </p>
       <div aria-hidden="true" className="flex justify-between text-xs font-medium uppercase tracking-[0.08em]">
         <motion.span
@@ -604,8 +607,9 @@ export function TriageStudy() {
             stageWidth={stageWidth}
             onRelease={(action, velocity) => commit(item, action, velocity)}
             onCatch={() => catchFlight(item)}
-            onFront={() => {
+            onFront={(live) => {
               toFront(item);
+              setLive(live);
               setAnnouncement(`Caught: ${item.text}.`);
             }}
             onExited={() => exited(item)}
