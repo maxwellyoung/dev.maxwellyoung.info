@@ -94,7 +94,13 @@ export function TransferStudy() {
   // for one. Everything else on screen stays true.
   const optimistic = plain && state.progress >= 1 && phase !== "saved" && phase !== "sending" && phase !== "interrupted";
   const status = optimistic
-    ? { headline: "Sent", detail: "The upload finished, so the plain version says done. Compare the Mac." }
+    ? {
+        headline: "Sent",
+        detail:
+          phase === "received"
+            ? "The upload finished, so the plain version never checked. Try it with the Mac offline."
+            : "The upload finished, so the plain version says done. Compare the Mac.",
+      }
     : transferStatus(state);
   // It ticks what it did itself and claims nothing about the Mac: it never asks.
   const stepsDone = optimistic ? 2 : transferStepsDone(state);
@@ -108,7 +114,8 @@ export function TransferStudy() {
   const onMac = phase === "received" || phase === "returning" || state.receiptHeld || state.receiptAtMac;
   const cancellable = phase === "sending" || phase === "interrupted";
   const link = transferLink(state);
-  const percent = Math.round(state.progress * 100);
+  // Never 100 until the upload has actually finished.
+  const percent = state.progress >= 1 ? 100 : Math.min(99, Math.floor(state.progress * 100));
   const primaryLabel =
     restartable ? "Start over" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
 
@@ -209,10 +216,10 @@ export function TransferStudy() {
               Each mark rides a carrier as wide as the link, so its position is a transform, not layout. */}
           {/* The carriers reach a full link-width past the Mac when they are there; this window keeps
               that out of the page's width while leaving room for the marks at either end. */}
-          <div className="absolute -inset-x-1 -inset-y-1 overflow-hidden">
+          <div className="absolute -inset-x-2 -inset-y-1 overflow-hidden">
           <span
             key={phase === "saved" ? "resting" : `attempt-${attempt}`}
-            className={`absolute inset-x-1 top-1/2 h-0 motion-reduce:transition-none ${
+            className={`absolute inset-x-2 top-1/2 h-0 motion-reduce:transition-none ${
               phase === "sending" || phase === "waiting" ? "" : "transition-transform ease-in-out-strong"
             }`}
             // No duration without the transition: the note must follow the upload exactly, and go back at once.
@@ -235,7 +242,7 @@ export function TransferStudy() {
           <span
             // A receipt cut off on its way back is a new mark at the last stop it reached: it never travels backwards.
             key={`receipt-${attempt}-${state.receiptDrops}`}
-            className={`absolute inset-x-1 top-1/2 h-0 ease-in-out-strong motion-reduce:transition-none ${
+            className={`absolute inset-x-2 top-1/2 h-0 ease-in-out-strong motion-reduce:transition-none ${
               // A cleared receipt simply goes; only a live one travels. It is whole from its first
               // frame at the Mac and starts slowly, so it is seen leaving. It crosses in two legs,
               // Mac to relay and relay to phone, each as long as the note's hand-over.
@@ -252,7 +259,8 @@ export function TransferStudy() {
           >
             <span
               data-link="receipt"
-              className="absolute left-0 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background"
+              // A ring, wider than the note, so the note still shows inside it while both are at the Mac.
+              className="absolute left-0 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent"
             />
           </span>
           </div>
