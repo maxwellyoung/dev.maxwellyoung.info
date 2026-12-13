@@ -3,7 +3,7 @@
  * track, the less each pixel of travel moves the playhead.
  */
 export const SCRUB_TIERS = [
-  { within: 40, rate: 1, label: "full speed" },
+  { within: 56, rate: 1, label: "full speed" },
   { within: 90, rate: 0.5, label: "half speed" },
   { within: 150, rate: 0.25, label: "quarter speed" },
   { within: Infinity, rate: 0.1, label: "tenth speed" },
@@ -15,27 +15,6 @@ export const SCRUB_BOUNDARIES = SCRUB_TIERS.map((tier) => tier.within).filter(Nu
 export function scrubTier(distanceFromTrack: number) {
   const distance = Math.abs(distanceFromTrack);
   return SCRUB_TIERS.find((tier) => distance <= tier.within) ?? SCRUB_TIERS[SCRUB_TIERS.length - 1];
-}
-
-/**
- * The rate for a move whose distance from the track went from one value to another. A move that
- * crosses a boundary is charged each rate for the part of it spent there, so where a drag lands
- * does not depend on how many pointer events it happened to arrive in.
- */
-export function scrubRateAlong(fromDistance: number, toDistance: number) {
-  const a = Math.abs(fromDistance);
-  const b = Math.abs(toDistance);
-  // Across the track itself, the path runs in to it and out again.
-  const spans = Math.sign(fromDistance) * Math.sign(toDistance) < 0 ? [[0, a], [0, b]] : [[Math.min(a, b), Math.max(a, b)]];
-  const length = spans.reduce((sum, [lo, hi]) => sum + hi - lo, 0);
-  if (length === 0) return scrubTier(b).rate;
-  let weighted = 0;
-  let from = 0;
-  for (const tier of SCRUB_TIERS) {
-    for (const [lo, hi] of spans) weighted += Math.max(0, Math.min(hi, tier.within) - Math.max(lo, from)) * tier.rate;
-    from = tier.within;
-  }
-  return weighted / length;
 }
 
 const MAX_OVERSHOOT_PX = 8;
@@ -101,4 +80,37 @@ export function formatClock(seconds: number, tenths = false) {
   const whole = Math.floor(totalTenths / 10);
   const base = `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
   return tenths ? `${base}.${totalTenths % 10}` : base;
+}
+
+/**
+ * A pointer move whose distance from the track went from one value to another. The move is cut
+ * where it crosses a rate boundary and each part is stepped at its own rate, in order, so where a
+ * drag lands (and how an overshoot unwinds) does not depend on how many pointer events it arrived in.
+ */
+export function scrubMove(
+  position: number,
+  overshootPx: number,
+  deltaPx: number,
+  fromDistance: number,
+  toDistance: number,
+  trackWidthPx: number,
+  duration: number,
+) {
+  const span = toDistance - fromDistance;
+  const cuts = [0, 1];
+  if (span !== 0) {
+    for (const boundary of SCRUB_BOUNDARIES) {
+      for (const at of [boundary, -boundary]) {
+        const t = (at - fromDistance) / span;
+        if (t > 0 && t < 1) cuts.push(t);
+      }
+    }
+    cuts.sort((a, b) => a - b);
+  }
+  let step = { position, overshootPx };
+  for (let i = 1; i < cuts.length; i += 1) {
+    const middle = fromDistance + span * ((cuts[i - 1] + cuts[i]) / 2);
+    step = scrubStep(step.position, step.overshootPx, deltaPx * (cuts[i] - cuts[i - 1]), trackWidthPx, duration, scrubTier(middle).rate);
+  }
+  return step;
 }

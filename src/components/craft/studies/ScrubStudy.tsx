@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
-import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubRateAlong, scrubStep, scrubTier, settleAtEnd } from "@/lib/scrub";
+import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubMove, scrubStep, scrubTier, settleAtEnd } from "@/lib/scrub";
 import { Readout, Study, StudyToggle, useSamePress } from "./Study";
 
 // How long playback may stay silent before the readout admits it is waiting.
@@ -290,7 +290,7 @@ export function ScrubStudy() {
     // A press that never moved was a tap: it goes where it was pressed, even right beside the playhead.
     const released = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
     // A place found in the slow tiers keeps the precision it was found with.
-    const keepsFine = cancelled ? gesture.before.fine : !gesture.tap && rate !== null && rate <= 0.25;
+    const keepsFine = cancelled ? gesture.before.fine : !gesture.tap && !plain && scrubTier(gesture.lastAway).rate <= 0.25;
     const landing = cancelled ? released : settleAtEnd(released, DURATION, keepsFine);
     setPosition(landing);
     setFine(keepsFine && landing < DURATION);
@@ -406,7 +406,7 @@ export function ScrubStudy() {
             event.currentTarget.focus({ preventScroll: true });
             const rect = event.currentTarget.getBoundingClientRect();
             event.currentTarget.setPointerCapture(event.pointerId);
-            const before = { position, playing, fine, loading: playing && !audible && waiting };
+            const before = { position, playing, fine, loading: playing && !audible && (waiting || stillLoading) };
             sound.arm();
             if (playing) audioRef.current?.pause();
             const pressed = Math.min(DURATION, Math.max(0, ((event.clientX - rect.left) / rect.width) * DURATION));
@@ -447,7 +447,7 @@ export function ScrubStudy() {
             const away = plain ? 0 : event.clientY - (rect.top + rect.height / 2);
             const tier = scrubTier(away);
             setPull(away);
-            const step = scrubStep(gesture.position, gesture.overshoot, event.clientX - gesture.lastX, rect.width, DURATION, scrubRateAlong(gesture.lastAway, away));
+            const step = scrubMove(gesture.position, gesture.overshoot, event.clientX - gesture.lastX, gesture.lastAway, away, rect.width, DURATION);
             gesture.lastX = event.clientX;
             gesture.lastAway = away;
             if (step.position !== gesture.position && !plain) sound.grain(step.position);
