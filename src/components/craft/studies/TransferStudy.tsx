@@ -88,14 +88,15 @@ export function TransferStudy() {
   const stepsDone = transferStepsDone(state);
   const confirmed = phase === "received";
   const inFlight = phase === "sending" || phase === "waiting" || phase === "delivering" || phase === "verifying" || phase === "returning";
-  // Retrying needs a connection; pressing it offline would do nothing.
-  const blocked = inFlight || (phase === "interrupted" && !state.phoneOnline);
+  // Sending needs a connection. Offline, a retry would do nothing, and neither would a second
+  // press once the first has said so.
+  const blocked = inFlight || (!state.phoneOnline && (phase === "interrupted" || state.notice === "no-connection"));
   const onMac = phase === "received" || phase === "returning" || state.receiptHeld;
   const cancellable = phase === "sending" || phase === "interrupted";
   const link = transferLink(state);
   const percent = Math.round(state.progress * 100);
   const primaryLabel =
-    confirmed ? "Send another" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
+    confirmed ? "Start over" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
 
   return (
     <Study
@@ -132,7 +133,7 @@ export function TransferStudy() {
             <ConnectionSwitch device="Mac" online={state.macOnline} onChange={(online) => dispatch({ type: "mac", online })} />
           </div>
           {/* An empty slot until the Mac has the note. */}
-          <div className={`mt-1 flex min-h-[5.25rem] items-center rounded-md border border-[hsl(var(--border))] p-3 ${onMac ? "" : "border-dashed"}`}>
+          <div className={`mt-1 flex min-h-[5.25rem] rounded-md border border-[hsl(var(--border))] p-3 ${onMac ? "items-start" : "items-center border-dashed"}`}>
             {onMac ? (
               <div>
                 <p className="text-sm text-foreground">Voice note, 0:42</p>
@@ -172,13 +173,14 @@ export function TransferStudy() {
               style={{ left: `${stop}%` }}
             />
           ))}
-          {/* The note. It follows the upload exactly while sending, and eases between stops otherwise. */}
+          {/* The note. It follows the upload exactly while sending, and eases forward between stops
+              otherwise. A hand-over cut short puts it back at the relay at once: it never travels backwards. */}
           <span
             key={phase === "saved" ? "resting" : `attempt-${attempt}`}
             data-link="note"
             className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full motion-reduce:transition-none ${
               phase === "interrupted" ? "bg-muted-foreground" : "bg-foreground"
-            } ${phase === "sending" ? "" : "transition-[left,background-color] duration-300 ease-out"}`}
+            } ${phase === "sending" || phase === "waiting" ? "" : "transition-[left,background-color] duration-300 ease-out"}`}
             style={{ left: `${link.note * 100}%` }}
           />
           {/* The receipt, the only accent in the study. It starts at the Mac and has to make it back. */}

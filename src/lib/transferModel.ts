@@ -124,7 +124,7 @@ export function transferStatus(state: TransferState): { headline: string; detail
       if (state.notice === "no-connection") return { headline: "No connection", detail: "Saved on this phone. Send when it is back online." };
       return { headline: "Saved on this phone", detail: "Nothing has been sent." };
     case "sending":
-      return { headline: "Uploading", detail: "The original stays on this phone until the Mac confirms." };
+      return { headline: "Uploading", detail: "The original stays on this phone throughout." };
     case "interrupted":
       return {
         headline: "Upload interrupted",
@@ -139,7 +139,7 @@ export function transferStatus(state: TransferState): { headline: string; detail
       // The phone knows its upload finished and that no receipt has come. Whether the Mac is
       // checking, offline or already done is the Mac's business until the receipt says so.
       if (!state.phoneOnline) return { headline: "Uploaded, not confirmed", detail: "The phone is offline, so it cannot hear back from the Mac." };
-      return { headline: "Uploaded, not confirmed", detail: "No receipt from the Mac yet. The original stays here until one arrives." };
+      return { headline: "Uploaded, not confirmed", detail: "No receipt from the Mac yet. The original is safe on this phone." };
     case "received":
       return { headline: "Received by the Mac", detail: "Its receipt came back, so this is done." };
   }

@@ -7,10 +7,12 @@ import {
   NO_REACH,
   decideTriage,
   hasRetreated,
+  heldOutcome,
   isReversing,
   projectLanding,
   releaseVelocity,
   trackReach,
+  type Heading,
   type Reach,
   type TriageOutcome,
 } from "@/lib/triage";
@@ -130,16 +132,24 @@ function QueueCard({
     /** How far out this drag has been, so a pull back is known even after the card is held still. */
     reach: Reach;
     samples: { t: number; x: number }[];
+    /** What the card was doing when it was caught, which a still release continues. */
+    heading: Heading;
+    pressX: number;
+    /** The pointer has travelled since the press, so the drag now decides, not the catch. */
+    moved: boolean;
   } | null>(null);
   const stillTimer = useRef<ReturnType<typeof setTimeout>>();
   // Kept in refs for the listeners below, which outlive any one render.
   const flightRef = useRef(flight);
   const exitedRef = useRef(onExited);
   const holdRef = useRef(onHold);
+  // A card that has since been moved back into the stack must report to whoever listens now.
+  const liveRef = useRef(onLive);
   useEffect(() => {
     flightRef.current = flight;
     exitedRef.current = onExited;
     holdRef.current = onHold;
+    liveRef.current = onLive;
   });
 
   const decide = (position: number, velocity: number, retreated = false): TriageOutcome => {
@@ -159,7 +169,7 @@ function QueueCard({
     onLive({ ...REST, phase: reduceMotion ? "idle" : "returning" });
     travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : { ...spring.default, velocity });
     travel.current.then(() => {
-      if (!gesture.current && !flightRef.current) onLive(REST);
+      if (!gesture.current && !flightRef.current) liveRef.current(REST);
     });
   };
 
@@ -179,7 +189,7 @@ function QueueCard({
       onLive({ ...REST, phase: "returning" });
       travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : spring.gentle);
       travel.current.then(() => {
-        if (!gesture.current && !flightRef.current) onLive(REST);
+        if (!gesture.current && !flightRef.current) liveRef.current(REST);
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reacts to the card being committed or uncommitted
@@ -238,6 +248,8 @@ function QueueCard({
         travel.current?.stop();
         // A card caught on the move is already being dragged; one at rest waits for sideways intent.
         const engaged = flightRef.current !== null || x.get() !== 0;
+        const heading: Heading = flightRef.current ? flightRef.current.action : x.get() !== 0 ? "home" : null;
+        const outcome = heldOutcome(heading, false, decide(x.get(), 0));
         gesture.current = {
           pointerId: event.pointerId,
           grabOffset: event.clientX - unresisted(x.get()),
@@ -246,11 +258,14 @@ function QueueCard({
           reach: trackReach(NO_REACH, x.get()),
           // Samples are the card's own position, so speed is what the card did, resistance included.
           samples: [{ t: event.timeStamp, x: x.get() }],
+          heading,
+          pressX: event.clientX,
+          moved: false,
         };
-        showOutcome(engaged ? decide(x.get(), 0) : "return");
+        showOutcome(engaged ? outcome : "return");
         onHold(true);
         if (flightRef.current) onCatch();
-        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome: decide(x.get(), 0), pulledBack: false });
+        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false });
       }}
       onPointerMove={(event) => {
         const active = gesture.current;
@@ -268,13 +283,18 @@ function QueueCard({
           // is not part of it and must not slow the measured speed.
           active.samples = [{ t: Math.max(active.idleAt, event.timeStamp - FRAME_MS), x: 0 }];
         }
+        if (Math.abs(event.clientX - active.pressX) >= DRAG_SLOP) active.moved = true;
+        // A throw starts at the last moment the card was still, here as at the first move: a pause
+        // mid-drag is not part of the flick that follows it.
+        const last = active.samples[active.samples.length - 1];
+        if (event.timeStamp - last.t > STILL_MS) active.samples = [{ t: event.timeStamp - FRAME_MS, x: last.x }];
         x.set(resisted(event.clientX - active.grabOffset));
         active.samples.push({ t: event.timeStamp, x: x.get() });
         if (active.samples.length > 12) active.samples.shift();
         active.reach = trackReach(active.reach, x.get());
         const report = (speed: number) => {
           const retreated = hasRetreated(active.reach, x.get());
-          const outcome = decide(x.get(), speed, retreated);
+          const outcome = heldOutcome(active.heading, active.moved, decide(x.get(), speed, retreated));
           showOutcome(outcome);
           onLive({
             phase: "dragging",
@@ -301,7 +321,7 @@ function QueueCard({
         const held = event.timeStamp - active.samples[active.samples.length - 1].t > STILL_MS;
         const velocity = held ? 0 : releaseVelocity(active.samples);
         if (!active.engaged) return;
-        const outcome = decide(x.get(), velocity, hasRetreated(active.reach, x.get()));
+        const outcome = heldOutcome(active.heading, active.moved, decide(x.get(), velocity, hasRetreated(active.reach, x.get())));
         if (outcome === "return") goHome(velocity);
         else onRelease(outcome, velocity);
       }}
@@ -404,9 +424,6 @@ export function TriageStudy() {
     setFlights((current) => without(current, item.id));
     // A card sent to later rejoins at the back as a new arrival.
     if (flight?.action === "later") bump(item.id);
-    // The readout stays on the throw until the last card in the air has gone.
-    const stillFlying = Object.keys(flights).some((id) => id !== item.id);
-    if (!stillFlying) setLive((current) => (current.phase === "leaving" ? REST : current));
   };
 
   const undo = () => {
@@ -433,18 +450,21 @@ export function TriageStudy() {
   ];
   const empty = queue.length === 0 && flightList.length === 0;
 
+  // The readout stays on a throw exactly as long as a card is in the air. Read from the flights
+  // themselves, so two cards leaving at once cannot each think the other is still going.
+  const shown = live.phase === "leaving" && flightList.length === 0 ? REST : live;
   const readout =
-    live.phase === "dragging"
-      ? live.pulledBack
-        ? `${Math.round(live.velocity)} px/s · pulled back · returns`
-        : `${Math.round(live.velocity)} px/s → ${Math.round(live.landing)} px · ${live.outcome === "return" ? "returns" : live.outcome}`
-      : live.phase === "leaving"
-        ? live.velocity === 0
-          ? live.outcome === "done"
+    shown.phase === "dragging"
+      ? shown.pulledBack
+        ? `${Math.round(shown.velocity)} px/s · pulled back · returns`
+        : `${Math.round(shown.velocity)} px/s → ${Math.round(shown.landing)} px · ${shown.outcome === "return" ? "returns" : shown.outcome}`
+      : shown.phase === "leaving"
+        ? shown.velocity === 0
+          ? shown.outcome === "done"
             ? "done"
             : "moved to later"
-          : `thrown ${live.outcome} at ${Math.round(live.velocity)} px/s`
-        : live.phase === "returning"
+          : `thrown ${shown.outcome} at ${Math.round(shown.velocity)} px/s`
+        : shown.phase === "returning"
           ? "returning · can be caught"
           : focus
             ? `idle · ${queue.length - 1} waiting`

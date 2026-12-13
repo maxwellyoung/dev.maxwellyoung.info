@@ -210,7 +210,8 @@ export function ScrubStudy() {
   }, [mode]);
 
   const seek = (next: number) => {
-    const clamped = Math.min(DURATION, Math.max(0, next));
+    // Rounded to the millisecond, so repeated tenth-steps arrive exactly at a second, and at the end.
+    const clamped = Math.round(Math.min(DURATION, Math.max(0, next)) * 1000) / 1000;
     setPosition(clamped);
     const audio = audioRef.current;
     if (mode === "playing" && audio && audio.readyState >= 1) audio.currentTime = clamped;
@@ -229,6 +230,8 @@ export function ScrubStudy() {
     // A press that never moved was a tap: it goes where it was pressed, even right beside the playhead.
     const landing = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
     setPosition(landing);
+    // A tap beside the playhead was first heard at the playhead; let the place it went to be heard too.
+    if (!cancelled && landing !== gesture.position && !gesture.before.playing) sound.grain(landing);
     if (gesture.before.playing && landing < DURATION) playFrom(landing);
     else setMode(landing >= DURATION ? "ended" : "paused");
   };
@@ -345,8 +348,17 @@ export function ScrubStudy() {
             if (event.pointerId === drag.current?.pointerId) endGesture(true);
           }}
           onKeyDown={(event) => {
-            // The pointer owns the playhead while it is held.
-            if (drag.current) return;
+            // The pointer owns the playhead while it is held. Escape gives the scrub up and puts
+            // the playhead back where it was.
+            if (drag.current) {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                endGesture(true);
+              }
+              return;
+            }
+            // Alt, Ctrl and Cmd chords belong to the browser (Alt+Left is Back).
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
             setPointerFocus(false);
             sound.arm();
             const step = event.shiftKey ? 0.1 : 1;
@@ -438,7 +450,7 @@ export function ScrubStudy() {
           sound.running || mode === "scrubbing" ? "invisible" : ""
         }`}
       >
-        The scrub sound starts on your second touch: browsers hold audio until a first one ends.
+        Sound starts on your second touch.
       </p>
       <span className="sr-only" aria-live="polite">
         {mode === "unavailable" ? "Audio could not be played." : ""}
