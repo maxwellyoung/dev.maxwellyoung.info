@@ -16,7 +16,7 @@ const decisionRows = [
   },
   {
     question: "Which curve?",
-    answer: "A spring for presses, cards and anything that can be caught; ease-out for the scrubber track settling and switch thumbs; ease-in-out for movement crossing the screen. Most colour changes keep the standard 150ms curve. Curves and springs in the studies only ever drive transform and opacity, plus colour. The scrubber's playhead moves by transform as well; its rate guide and played fill are drawn directly from the pointer or the audio clock, with no transition.",
+    answer: "A spring for presses, cards and anything that can be caught; ease-out for the scrubber track settling, switch thumbs and card hints; ease-in-out for movement crossing the screen. Most colour changes keep the standard 150ms curve. Curves and springs in the studies only ever drive transform and opacity, plus colour. The scrubber's playhead moves by transform as well; its rate guide and played fill are drawn directly from the pointer or the audio clock, with no transition.",
   },
   {
     question: "How fast?",

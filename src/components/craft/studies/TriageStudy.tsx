@@ -59,6 +59,9 @@ const FRAME_MS = 16;
 const STILL_MS = 80;
 // A card that would stay shows its hint only faintly, however far out it is held.
 const HINT_STAYING = 0.4;
+// Close enough to rest, and slow enough, that the card reads as home.
+const LANDED_PX = 0.5;
+const LANDED_SPEED = 15;
 const HINT_EASE_SECONDS = 0.1;
 // The spec's "out" curve, so the hints fade on a curve the page lists.
 const HINT_EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
@@ -208,8 +211,14 @@ function QueueCard({
   // A spring home can finish a fraction of a pixel short of rest (its length is estimated in coarse
   // steps), and a card that is not at rest still counts as returning. Home means exactly rest.
   // Stopping a run also resolves it, so only the run that is still the current one may land the card.
+  // It is also home as soon as it looks home: under half a pixel out and all but still. The spring's
+  // own tail runs on for a few hundred milliseconds past that, with the readout still saying returning.
   const landed = (run: AnimationPlaybackControls) => {
+    const unwatch = x.on("change", (value) => {
+      if (travel.current === run && Math.abs(value) < LANDED_PX && Math.abs(x.getVelocity()) < LANDED_SPEED) run.stop();
+    });
     run.then(() => {
+      unwatch();
       if (travel.current !== run || gesture.current) return;
       if (Math.abs(x.get()) < 1) x.set(0);
       if (!flightRef.current) liveRef.current(REST);
@@ -426,6 +435,11 @@ function QueueCard({
             active.caughtAt = x.get();
             // How far out it had been before is no longer a pull back to measure against: a
             // flick back out from here counts like any other.
+            active.reach = trackReach(NO_REACH, x.get());
+          } else if (from * x.get() < 0) {
+            // Carried across rest in one move (but not far enough to count as taken out the other
+            // side): it has been home, so the catch is at rest and going back out is a new decision.
+            active.caughtAt = 0;
             active.reach = trackReach(NO_REACH, x.get());
           }
         }

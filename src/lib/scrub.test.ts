@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatClock, formatClockFine, scrubRateAlong, scrubStep, scrubTier, settleAtEnd } from "./scrub";
+import { formatClock, formatClockFine, scrubMove, scrubStep, scrubTier, settleAtEnd } from "./scrub";
 
 test("scrub rate falls as the pointer leaves the track", () => {
   assert.equal(scrubTier(0).rate, 1);
@@ -51,17 +51,33 @@ test("a position the clock would show as the end is the end", () => {
 });
 
 test("a move across a rate boundary is charged each rate for its own part", () => {
-  assert.equal(scrubRateAlong(10, 30), 1);
-  assert.equal(scrubRateAlong(60, 60), 0.5);
-  // 20 to 60: half the way at full speed, half at half speed.
-  assert.equal(scrubRateAlong(20, 60), 0.75);
-  assert.equal(scrubRateAlong(60, 20), 0.75);
-  assert.equal(scrubRateAlong(-20, -60), 0.75);
+  // 100px across a 400px track of 20s is 5s at full speed.
+  assert.equal(scrubMove(5, 0, 100, 10, 30, 400, 20).position, 10);
+  assert.equal(scrubMove(5, 0, 100, 70, 70, 400, 20).position, 7.5);
+  // 36 to 76: half the way at full speed, half at half speed.
+  assert.equal(scrubMove(5, 0, 100, 36, 76, 400, 20).position, 8.75);
+  assert.equal(scrubMove(5, 0, 100, -36, -76, 400, 20).position, 8.75);
   // Through the track and out the other side, all inside the first tier.
-  assert.equal(scrubRateAlong(-20, 30), 1);
-  // One move or many, the same path moves the playhead the same amount.
-  const whole = scrubRateAlong(0, 160) * 160;
-  let parts = 0;
-  for (let y = 0; y < 160; y += 16) parts += scrubRateAlong(y, y + 16) * 16;
-  assert.ok(Math.abs(whole - parts) < 1e-9);
+  assert.equal(scrubMove(5, 0, 100, -20, 30, 400, 20).position, 10);
+});
+
+test("one move or many, the same path lands in the same place, overshoot included", () => {
+  const path = (moves: number) => {
+    // Pressed near the end, pushed 22px past it, then 120px back while pulling 160px away.
+    let step = { position: 19.5, overshootPx: 0 };
+    const legs = [
+      { dx: 22, from: 24, to: 24 },
+      { dx: -120, from: 24, to: 184 },
+    ];
+    for (const leg of legs) {
+      for (let i = 0; i < moves; i += 1) {
+        const from = leg.from + ((leg.to - leg.from) * i) / moves;
+        const to = leg.from + ((leg.to - leg.from) * (i + 1)) / moves;
+        step = scrubMove(step.position, step.overshootPx, leg.dx / moves, from, to, 400, 20);
+      }
+    }
+    return step.position;
+  };
+  assert.ok(Math.abs(path(1) - path(4)) < 1e-9);
+  assert.ok(Math.abs(path(4) - path(48)) < 1e-9);
 });
