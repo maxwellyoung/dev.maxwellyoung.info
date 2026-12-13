@@ -142,7 +142,6 @@ function QueueCard({
     samples: { t: number; x: number }[];
     /** What the card was doing when it was caught, which a still release continues. */
     heading: Heading;
-    pressX: number;
     caughtAt: number;
     /** The card has been taken somewhere new since the catch, so the drag now decides. */
     moved: boolean;
@@ -269,7 +268,6 @@ function QueueCard({
           // Samples are the card's own position, so speed is what the card did, resistance included.
           samples: [{ t: event.timeStamp, x: x.get() }],
           heading,
-          pressX: event.clientX,
           caughtAt: x.get(),
           moved: false,
         };
@@ -294,12 +292,15 @@ function QueueCard({
           // is not part of it and must not slow the measured speed.
           active.samples = [{ t: Math.max(active.idleAt, event.timeStamp - FRAME_MS), x: 0 }];
         }
-        // A throw starts at the last moment the card was still, here as at the first move: a pause
-        // mid-drag is not part of the flick that follows it.
         const last = active.samples[active.samples.length - 1];
-        if (event.timeStamp - last.t > STILL_MS) active.samples = [{ t: event.timeStamp - FRAME_MS, x: last.x }];
         x.set(resisted(event.clientX - active.grabOffset));
-        if (hasLeftCatch(active.heading, active.caughtAt, x.get(), event.clientX - active.pressX, DRAG_SLOP)) active.moved = true;
+        // A throw starts at the last moment the card was still, here as at the first move: a pause
+        // mid-drag is not part of the flick that follows it. A twitch of a few pixels after the
+        // pause is not a flick at all, and starts the measurement afresh with no speed.
+        if (event.timeStamp - last.t > STILL_MS) {
+          active.samples = Math.abs(x.get() - last.x) >= DRAG_SLOP ? [{ t: event.timeStamp - FRAME_MS, x: last.x }] : [];
+        }
+        if (hasLeftCatch(active.heading, active.caughtAt, x.get(), DRAG_SLOP)) active.moved = true;
         active.samples.push({ t: event.timeStamp, x: x.get() });
         if (active.samples.length > 12) active.samples.shift();
         active.reach = trackReach(active.reach, x.get());

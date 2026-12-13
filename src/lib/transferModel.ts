@@ -24,6 +24,8 @@ export type TransferState = {
   atMac: boolean;
   /** The Mac has issued a receipt that the offline phone has not seen yet. */
   receiptHeld: boolean;
+  /** The receipt in flight set out from the relay (after being held there), not from the Mac. */
+  receiptFromRelay: boolean;
   /** Times a receipt on its way back was cut off. It is then at the relay again, without having travelled there. */
   receiptDrops: number;
   /** Why the last attempt stopped, for the status line. */
@@ -49,6 +51,7 @@ export const initialTransfer: TransferState = {
   attempt: 0,
   atMac: false,
   receiptHeld: false,
+  receiptFromRelay: false,
   receiptDrops: 0,
   notice: null,
 };
@@ -59,7 +62,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       // A repeated press while a transfer is in flight does nothing.
       if (state.phase !== "saved" && state.phase !== "interrupted") return state;
       if (!state.phoneOnline) return { ...state, notice: "no-connection" };
-      return { ...state, phase: "sending", progress: 0, attempt: state.attempt + 1, atMac: false, receiptHeld: false, notice: null };
+      return { ...state, phase: "sending", progress: 0, attempt: state.attempt + 1, atMac: false, receiptHeld: false, receiptFromRelay: false, notice: null };
 
     case "cancel":
       if (state.phase !== "sending" && state.phase !== "interrupted") return state;
@@ -85,7 +88,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
         if (state.phase === "returning") return { ...next, phase: "waiting", receiptHeld: true, receiptDrops: state.receiptDrops + 1 };
         return next;
       }
-      if (state.receiptHeld) return { ...next, phase: "returning", receiptHeld: false };
+      if (state.receiptHeld) return { ...next, phase: "returning", receiptHeld: false, receiptFromRelay: true };
       return state.notice === "no-connection" ? { ...next, notice: null } : next;
     }
 

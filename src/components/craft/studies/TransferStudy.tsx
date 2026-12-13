@@ -55,6 +55,9 @@ export function TransferStudy() {
   const [plain, setPlain] = useState(false);
   // Only the two crossings of the link are slowed: they are the part too quick to watch.
   const travelMs = shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS * (slow ? SLOW_FACTOR : 1);
+  // A receipt leaving the Mac crosses both halves; one that was held at the relay has one left.
+  // Either way it moves at the speed the note did.
+  const returnMs = travelMs * (state.receiptFromRelay ? 1 : 2);
 
   // Upload progress is the one thing here that can be measured, so it is the only thing drawn as a bar.
   useEffect(() => {
@@ -85,9 +88,9 @@ export function TransferStudy() {
   // The receipt has to cross the link before the phone can know.
   useEffect(() => {
     if (phase !== "returning") return;
-    const timer = setTimeout(() => dispatch({ type: "receipt-landed", attempt }), travelMs);
+    const timer = setTimeout(() => dispatch({ type: "receipt-landed", attempt }), returnMs);
     return () => clearTimeout(timer);
-  }, [phase, attempt, travelMs]);
+  }, [phase, attempt, returnMs]);
 
   // The plain version, for comparison: it calls the transfer done the moment the upload ends,
   // whatever the Mac has or has not done. Everything else on screen stays true.
@@ -164,7 +167,7 @@ export function TransferStudy() {
               <div>
                 <p className="text-sm text-foreground">Voice note, 0:42</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {state.receiptHeld ? "Checked and imported. Receipt sent; the phone has not seen it." : "Checked and imported"}
+                  {state.receiptHeld ? "Checked and imported. Receipt sent." : "Checked and imported"}
                 </p>
               </div>
             ) : (
@@ -225,7 +228,7 @@ export function TransferStudy() {
               // frame at the Mac and starts slowly, so it is seen leaving.
               link.receipt === null ? "opacity-0" : "opacity-100 transition-transform"
             }`}
-            style={{ transform: `translateX(${(link.receipt ?? 1) * 100}%)`, transitionDuration: `${travelMs}ms` }}
+            style={{ transform: `translateX(${(link.receipt ?? 1) * 100}%)`, transitionDuration: `${returnMs}ms` }}
           >
             <span
               data-link="receipt"
