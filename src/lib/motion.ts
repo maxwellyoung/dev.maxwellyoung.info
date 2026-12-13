@@ -42,6 +42,15 @@ export const spring = {
   molasses: { type: "spring" as const, stiffness: 80, damping: 20, mass: 1.5 },
 } as const;
 
+/**
+ * The same spring played `factor` times slower: identical path, stretched in time. Stiffness
+ * falls with the square of the factor and damping with the factor, so the shape of the settle
+ * (its overshoot, or lack of one) does not change. Velocities handed to it must be divided too.
+ */
+export function slowSpring<S extends { stiffness: number; damping: number }>(config: S, factor: number): S {
+  return { ...config, stiffness: config.stiffness / (factor * factor), damping: config.damping / factor };
+}
+
 // Easing curves (for when springs aren't appropriate)
 export const ease = {
   // Brand easing - signature feel

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
@@ -12,12 +12,13 @@ import {
   transferStatus,
   transferStepsDone,
 } from "@/lib/transferModel";
-import { Study, studyButtonClass } from "./Study";
+import { Study, StudyToggle, studyButtonClass } from "./Study";
 
 const UPLOAD_MS = 2600;
 const VERIFY_MS = 1500;
 // One crossing of half the link, either way. Matches the link's transition below.
 const RECEIPT_TRAVEL_MS = 300;
+const SLOW_FACTOR = 4;
 
 function ConnectionSwitch({ device, online, onChange }: { device: string; online: boolean; onChange: (online: boolean) => void }) {
   return (
@@ -36,8 +37,8 @@ function ConnectionSwitch({ device, online, onChange }: { device: string; online
         }`}
       >
         <span
-          className={`absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full transition-[left,background-color] duration-150 motion-reduce:transition-none ${
-            online ? "left-[13px] bg-foreground" : "left-[2px] bg-muted-foreground/60"
+          className={`absolute left-[2px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full transition-[transform,background-color] duration-150 ease-out-strong motion-reduce:transition-none ${
+            online ? "translate-x-[11px] bg-foreground" : "bg-muted-foreground/60"
           }`}
         />
       </span>
@@ -50,6 +51,13 @@ export function TransferStudy() {
   const shouldReduceMotion = useReducedMotion() ?? false;
   const [state, dispatch] = useReducer(transferReducer, initialTransfer);
   const { phase, attempt } = state;
+  const [slow, setSlow] = useState(false);
+  const [plain, setPlain] = useState(false);
+  // Only the two crossings of the link are slowed: they are the part too quick to watch.
+  const travelMs = shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS * (slow ? SLOW_FACTOR : 1);
+  // A receipt leaving the Mac crosses both halves; one that was held at the relay has one left.
+  // Either way it moves at the speed the note did.
+  const returnMs = travelMs * (state.receiptFromRelay ? 1 : 2);
 
   // Upload progress is the one thing here that can be measured, so it is the only thing drawn as a bar.
   useEffect(() => {
@@ -73,19 +81,24 @@ export function TransferStudy() {
   // The upload has to cross from the relay before the Mac has anything to check.
   useEffect(() => {
     if (phase !== "delivering") return;
-    const timer = setTimeout(() => dispatch({ type: "delivered", attempt }), shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS);
+    const timer = setTimeout(() => dispatch({ type: "delivered", attempt }), travelMs);
     return () => clearTimeout(timer);
-  }, [phase, attempt, shouldReduceMotion]);
+  }, [phase, attempt, travelMs]);
 
   // The receipt has to cross the link before the phone can know.
   useEffect(() => {
     if (phase !== "returning") return;
-    const timer = setTimeout(() => dispatch({ type: "receipt-landed", attempt }), shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS);
+    const timer = setTimeout(() => dispatch({ type: "receipt-landed", attempt }), returnMs);
     return () => clearTimeout(timer);
-  }, [phase, attempt, shouldReduceMotion]);
+  }, [phase, attempt, returnMs]);
 
-  const status = transferStatus(state);
-  const stepsDone = transferStepsDone(state);
+  // The plain version, for comparison: it calls the transfer done the moment the upload ends,
+  // whatever the Mac has or has not done. Everything else on screen stays true.
+  const optimistic = plain && state.progress >= 1 && phase !== "saved" && phase !== "sending" && phase !== "interrupted";
+  const status = optimistic
+    ? { headline: "Sent", detail: "The upload finished, so the plain version says done. Compare the Mac." }
+    : transferStatus(state);
+  const stepsDone = optimistic ? TRANSFER_STEPS.length : transferStepsDone(state);
   const confirmed = phase === "received";
   const inFlight = phase === "sending" || phase === "waiting" || phase === "delivering" || phase === "verifying" || phase === "returning";
   // Sending needs a connection. Offline, a retry would do nothing, and neither would a second
@@ -103,7 +116,23 @@ export function TransferStudy() {
       title="Sent is not received"
       source="Margin"
       href="/case-study/margin"
-      note="An upload finishing does not mean the other device has the note. Send it, then take either device offline at any point. The percentage stops when measuring stops, and only the Mac's receipt produces the check."
+      note="An upload finishing does not mean the other device has the note. Send it, then take either device offline at any point; take the phone offline just after the upload and the Mac imports a note the phone cannot confirm until it is back. The percentage stops when measuring stops, and only the Mac's receipt produces the check."
+      controls={
+        <>
+          <StudyToggle
+            label="Slow motion"
+            pressed={slow}
+            onChange={setSlow}
+            explains="The note and the receipt cross the link four times slower."
+          />
+          <StudyToggle
+            label="Plain version"
+            pressed={plain}
+            onChange={setPlain}
+            explains="The phone says done when the upload ends."
+          />
+        </>
+      }
     >
       <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
         <section aria-label="Phone" className="min-w-0">
@@ -138,7 +167,7 @@ export function TransferStudy() {
               <div>
                 <p className="text-sm text-foreground">Voice note, 0:42</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
-                  {state.receiptHeld ? "Checked and imported. Receipt sent; the phone has not seen it." : "Checked and imported"}
+                  {state.receiptHeld ? "Checked and imported. Receipt sent." : "Checked and imported"}
                 </p>
               </div>
             ) : (
@@ -148,7 +177,7 @@ export function TransferStudy() {
                   : state.macOnline
                     ? "Nothing received"
                     : state.atMac
-                      ? "Offline. Package here, check paused"
+                      ? "Offline. Package here, not checked yet"
                       : "Offline"}
               </p>
             )}
@@ -159,7 +188,7 @@ export function TransferStudy() {
       {/* The whole picture, which neither device has: where the note is, and where its receipt is. */}
       <div aria-hidden="true" className="mt-5">
         <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">Where it actually is</p>
-        <div className="relative mx-1 mt-3 h-2">
+        <div data-link-row className="relative mx-1 mt-3 h-2">
           <span
             className={`absolute left-0 top-1/2 w-1/2 -translate-y-1/2 border-t ${state.phoneOnline ? "border-foreground/30" : "border-dashed border-muted-foreground/40"}`}
           />
@@ -174,26 +203,49 @@ export function TransferStudy() {
             />
           ))}
           {/* The note. It follows the upload exactly while sending, and eases forward between stops
-              otherwise. A hand-over cut short puts it back at the relay at once: it never travels backwards. */}
+              otherwise. A hand-over cut short puts it back at the relay at once: it never travels backwards.
+              Each mark rides a carrier as wide as the link, so its position is a transform, not layout. */}
+          {/* The carriers reach a full link-width past the Mac when they are there; this window keeps
+              that out of the page's width while leaving room for the marks at either end. */}
+          <div className="absolute -inset-x-1 -inset-y-1 overflow-hidden">
           <span
             key={phase === "saved" ? "resting" : `attempt-${attempt}`}
-            data-link="note"
-            className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full motion-reduce:transition-none ${
-              phase === "interrupted" ? "bg-muted-foreground" : "bg-foreground"
-            } ${phase === "sending" || phase === "waiting" ? "" : "transition-[left,background-color] duration-300 ease-out"}`}
-            style={{ left: `${link.note * 100}%` }}
-          />
+            className={`absolute inset-x-1 top-1/2 h-0 motion-reduce:transition-none ${
+              phase === "sending" || phase === "waiting" ? "" : "transition-transform ease-in-out-strong"
+            }`}
+            // No duration without the transition: the note must follow the upload exactly, and go back at once.
+            style={{
+              transform: `translateX(${link.note * 100}%)`,
+              transitionDuration: `${phase === "sending" || phase === "waiting" ? 0 : travelMs}ms`,
+            }}
+          >
+            <span
+              data-link="note"
+              className={`absolute left-0 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-150 ${
+                phase === "interrupted" ? "bg-muted-foreground" : "bg-foreground"
+              }`}
+            />
+          </span>
           {/* The receipt, the only accent in the study. It starts at the Mac and has to make it back. */}
           <span
             // A receipt cut off on its way back is a new mark at the relay: it never travels backwards.
             key={`receipt-${attempt}-${state.receiptDrops}`}
-            data-link="receipt"
-            className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background ease-out motion-reduce:transition-none ${
-              // A cleared receipt simply goes; only a live one travels.
-              link.receipt === null ? "opacity-0" : "opacity-100 transition-[left,opacity] duration-300"
+            className={`absolute inset-x-1 top-1/2 h-0 ease-in-out-strong motion-reduce:transition-none ${
+              // A cleared receipt simply goes; only a live one travels. It is whole from its first
+              // frame at the Mac and starts slowly, so it is seen leaving.
+              link.receipt === null ? "opacity-0" : "opacity-100 transition-transform"
             }`}
-            style={{ left: `${(link.receipt ?? 1) * 100}%` }}
-          />
+            style={{
+              transform: `translateX(${(link.receipt ?? 1) * 100}%)`,
+              transitionDuration: `${link.receipt === null ? 0 : returnMs}ms`,
+            }}
+          >
+            <span
+              data-link="receipt"
+              className="absolute left-0 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background"
+            />
+          </span>
+          </div>
         </div>
         <div className="mt-1.5 grid grid-cols-3 text-xs text-muted-foreground">
           <span>Phone</span>

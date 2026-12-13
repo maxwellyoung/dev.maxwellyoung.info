@@ -64,6 +64,22 @@ export function decideTriage(x: number, velocity: number, threshold: number, ret
 export type Heading = "home" | "done" | "later" | null;
 
 /**
+ * True once a caught card has been taken against what it was doing, so the drag decides and not
+ * the catch. Helping a card along is not a new decision: one caught on its way home has to be
+ * carried back out past where it was caught, or across rest, and one caught on its way out has
+ * to be pulled back in.
+ */
+export function hasLeftCatch(heading: Heading, caughtAt: number, x: number, slop: number) {
+  if (heading === null) return true;
+  if (heading === "home") {
+    const side = Math.sign(caughtAt);
+    return side * (x - caughtAt) >= slop || side * x < -slop;
+  }
+  const out = heading === "done" ? 1 : -1;
+  return out * (x - caughtAt) <= -slop;
+}
+
+/**
  * A caught card that is let go without being moved carries on as it was. Catching is not a
  * decision: only moving the card is, and from then on the drag is judged like any other.
  */

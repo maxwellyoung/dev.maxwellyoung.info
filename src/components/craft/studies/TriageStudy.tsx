@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type AnimationPlaybackControls } from "framer-motion";
-import { spring, tap } from "@/lib/motion";
+import { slowSpring, spring, tap } from "@/lib/motion";
 import {
   NO_REACH,
   decideTriage,
+  hasLeftCatch,
   hasRetreated,
   heldOutcome,
   isReversing,
@@ -16,7 +17,7 @@ import {
   type Reach,
   type TriageOutcome,
 } from "@/lib/triage";
-import { Readout, Study, studyButtonClass } from "./Study";
+import { Readout, Study, StudyToggle, studyButtonClass } from "./Study";
 
 type Item = { id: string; text: string };
 type Action = Exclude<TriageOutcome, "return">;
@@ -52,6 +53,7 @@ const STILL_MS = 80;
 const HINT_STAYING = 0.4;
 const HINT_EASE_SECONDS = 0.1;
 const LAST_CARD_RESISTANCE = 0.35;
+const SLOW_FACTOR = 4;
 
 /** Where a card sits in the stack: 0 is in focus, each step back is lower and smaller. */
 // Waiting cards stay opaque, so the ones behind never show through; their text recedes instead.
@@ -69,6 +71,8 @@ function QueueCard({
   enterFrom,
   canLater,
   reduceMotion,
+  slow,
+  plain,
   stageWidth,
   onRelease,
   onCatch,
@@ -85,6 +89,10 @@ function QueueCard({
   enterFrom: Action | null;
   canLater: boolean;
   reduceMotion: boolean;
+  /** How many times slower the springs play, so the handoff from hand to spring can be watched. */
+  slow: number;
+  /** The ordinary version, for comparison: distance alone decides and release speed is thrown away. */
+  plain: boolean;
   stageWidth: () => number;
   onRelease: (action: Action, velocity: number) => void;
   onCatch: () => void;
@@ -134,8 +142,8 @@ function QueueCard({
     samples: { t: number; x: number }[];
     /** What the card was doing when it was caught, which a still release continues. */
     heading: Heading;
-    pressX: number;
-    /** The pointer has travelled since the press, so the drag now decides, not the catch. */
+    caughtAt: number;
+    /** The card has been taken somewhere new since the catch, so the drag now decides. */
     moved: boolean;
   } | null>(null);
   const stillTimer = useRef<ReturnType<typeof setTimeout>>();
@@ -153,7 +161,7 @@ function QueueCard({
   });
 
   const decide = (position: number, velocity: number, retreated = false): TriageOutcome => {
-    const outcome = decideTriage(position, velocity, threshold(), retreated);
+    const outcome = plain ? decideTriage(position, 0, threshold()) : decideTriage(position, velocity, threshold(), retreated);
     // With nothing else waiting there is no "later" to send the last card to.
     return outcome === "later" && !canLater ? "return" : outcome;
   };
@@ -167,7 +175,7 @@ function QueueCard({
     showOutcome("return");
     if (x.get() === 0) return onLive(REST);
     onLive({ ...REST, phase: reduceMotion ? "idle" : "returning" });
-    travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : { ...spring.default, velocity });
+    travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : { ...slowSpring(spring.default, slow), velocity: velocity / slow });
     travel.current.then(() => {
       if (!gesture.current && !flightRef.current) liveRef.current(REST);
     });
@@ -183,11 +191,11 @@ function QueueCard({
       if (reduceMotion) return;
       travel.current?.stop();
       // Aimed well past the edge so the card is still moving when it leaves.
-      travel.current = animate(x, side(flight.action) * (offscreen() + 160), { ...spring.gentle, velocity: flight.velocity });
+      travel.current = animate(x, side(flight.action) * (offscreen() + 160), { ...slowSpring(spring.gentle, slow), velocity: flight.velocity / slow });
     } else if (x.get() !== 0) {
       travel.current?.stop();
       onLive({ ...REST, phase: "returning" });
-      travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : spring.gentle);
+      travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : slowSpring(spring.gentle, slow));
       travel.current.then(() => {
         if (!gesture.current && !flightRef.current) liveRef.current(REST);
       });
@@ -230,7 +238,7 @@ function QueueCard({
       // A new card rises into the back of the stack; one that is already on stage moves between poses.
       initial={enterFrom ? false : { ...stackPose(depth ?? 0), y: stackPose(depth ?? 0).y + 8, opacity: 0 }}
       animate={pose}
-      transition={reduceMotion ? { duration: flight ? 0.15 : 0 } : spring.default}
+      transition={reduceMotion ? { duration: flight ? 0.15 : 0 } : slowSpring(spring.default, slow)}
       onAnimationComplete={() => {
         // Without travel, a committed card has left once it has faded.
         if (reduceMotion && flightRef.current) exitedRef.current();
@@ -248,7 +256,8 @@ function QueueCard({
         travel.current?.stop();
         // A card caught on the move is already being dragged; one at rest waits for sideways intent.
         const engaged = flightRef.current !== null || x.get() !== 0;
-        const heading: Heading = flightRef.current ? flightRef.current.action : x.get() !== 0 ? "home" : null;
+        // The plain version has no memory of what a caught card was doing.
+        const heading: Heading = plain ? null : flightRef.current ? flightRef.current.action : x.get() !== 0 ? "home" : null;
         const outcome = heldOutcome(heading, false, decide(x.get(), 0));
         gesture.current = {
           pointerId: event.pointerId,
@@ -259,7 +268,7 @@ function QueueCard({
           // Samples are the card's own position, so speed is what the card did, resistance included.
           samples: [{ t: event.timeStamp, x: x.get() }],
           heading,
-          pressX: event.clientX,
+          caughtAt: x.get(),
           moved: false,
         };
         showOutcome(engaged ? outcome : "return");
@@ -283,12 +292,15 @@ function QueueCard({
           // is not part of it and must not slow the measured speed.
           active.samples = [{ t: Math.max(active.idleAt, event.timeStamp - FRAME_MS), x: 0 }];
         }
-        if (Math.abs(event.clientX - active.pressX) >= DRAG_SLOP) active.moved = true;
-        // A throw starts at the last moment the card was still, here as at the first move: a pause
-        // mid-drag is not part of the flick that follows it.
         const last = active.samples[active.samples.length - 1];
-        if (event.timeStamp - last.t > STILL_MS) active.samples = [{ t: event.timeStamp - FRAME_MS, x: last.x }];
         x.set(resisted(event.clientX - active.grabOffset));
+        // A throw starts at the last moment the card was still, here as at the first move: a pause
+        // mid-drag is not part of the flick that follows it. A twitch of a few pixels after the
+        // pause is not a flick at all, and starts the measurement afresh with no speed.
+        if (event.timeStamp - last.t > STILL_MS) {
+          active.samples = Math.abs(x.get() - last.x) >= DRAG_SLOP ? [{ t: event.timeStamp - FRAME_MS, x: last.x }] : [];
+        }
+        if (hasLeftCatch(active.heading, active.caughtAt, x.get(), DRAG_SLOP)) active.moved = true;
         active.samples.push({ t: event.timeStamp, x: x.get() });
         if (active.samples.length > 12) active.samples.shift();
         active.reach = trackReach(active.reach, x.get());
@@ -299,9 +311,9 @@ function QueueCard({
           onLive({
             phase: "dragging",
             velocity: speed,
-            landing: projectLanding(x.get(), speed),
+            landing: plain ? x.get() : projectLanding(x.get(), speed),
             outcome,
-            pulledBack: retreated || isReversing(x.get(), speed),
+            pulledBack: !plain && (retreated || isReversing(x.get(), speed)),
           });
         };
         report(releaseVelocity(active.samples));
@@ -319,7 +331,7 @@ function QueueCard({
         clearTimeout(stillTimer.current);
         // A pause before letting go is not a throw.
         const held = event.timeStamp - active.samples[active.samples.length - 1].t > STILL_MS;
-        const velocity = held ? 0 : releaseVelocity(active.samples);
+        const velocity = held || plain ? 0 : releaseVelocity(active.samples);
         if (!active.engaged) return;
         const outcome = heldOutcome(active.heading, active.moved, decide(x.get(), velocity, hasRetreated(active.reach, x.get())));
         if (outcome === "return") goHome(velocity);
@@ -379,6 +391,8 @@ export function TriageStudy() {
   const [epochs, setEpochs] = useState<Record<string, number>>({});
   const [live, setLive] = useState<Live>(REST);
   const [announcement, setAnnouncement] = useState("");
+  const [slow, setSlow] = useState(false);
+  const [plain, setPlain] = useState(false);
 
   // While a card is in the hand the hand decides: a button or key press must not act on the queue underneath it.
   // A ref, because the press can arrive in the same frame as the grab.
@@ -455,7 +469,9 @@ export function TriageStudy() {
   const shown = live.phase === "leaving" && flightList.length === 0 ? REST : live;
   const readout =
     shown.phase === "dragging"
-      ? shown.pulledBack
+      ? plain
+        ? `distance only · ${Math.round(shown.landing)} px · ${shown.outcome === "return" ? "returns" : shown.outcome}`
+        : shown.pulledBack
         ? `${Math.round(shown.velocity)} px/s · pulled back · returns`
         : `${Math.round(shown.velocity)} px/s → ${Math.round(shown.landing)} px · ${shown.outcome === "return" ? "returns" : shown.outcome}`
       : shown.phase === "leaving"
@@ -476,6 +492,22 @@ export function TriageStudy() {
       source="Holdspace"
       href="https://apps.apple.com/nz/app/holdspace/id6758010909"
       note="One item stays in focus while the rest wait. Drag it right when it is done, left to see it later. Where it would land at its release speed decides the outcome, so a flick counts as much as a long drag; pull back before letting go and it stays. A moving card can be caught without a jump, and anything can be undone."
+      controls={
+        <>
+          <StudyToggle
+            label="Slow motion"
+            pressed={slow}
+            onChange={setSlow}
+            explains="Springs play four times slower. The hand is not slowed."
+          />
+          <StudyToggle
+            label="Plain version"
+            pressed={plain}
+            onChange={setPlain}
+            explains="Distance alone decides. A flick is ignored."
+          />
+        </>
+      }
     >
       <div ref={stageRef} className="relative isolate h-40 overflow-hidden">
         {cards.map(({ item, depth }) => (
@@ -487,6 +519,8 @@ export function TriageStudy() {
             enterFrom={depth === 0 && entering?.id === item.id ? entering.from : null}
             canLater={canLater}
             reduceMotion={reduceMotion}
+            slow={slow ? SLOW_FACTOR : 1}
+            plain={plain}
             stageWidth={stageWidth}
             onRelease={(action, velocity) => commit(item, action, velocity)}
             onCatch={() => catchFlight(item)}

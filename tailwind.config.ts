@@ -79,6 +79,10 @@ const config = {
       },
       transitionTimingFunction: {
         brand: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        // Stronger than the built-in keywords: out for things responding, in-out for things
+        // travelling across the screen.
+        "out-strong": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "in-out-strong": "cubic-bezier(0.77, 0, 0.175, 1)",
       },
     },
   },
