@@ -1,12 +1,12 @@
 const springRows = [
   { name: "snappy", use: "study button presses, project row chevrons, carousel slides", value: "stiffness 500 / damping 35" },
-  { name: "default", use: "a released card returning to rest in the queue study", value: "stiffness 300 / damping 30" },
+  { name: "default", use: "in the queue study, a released card returning to rest and waiting cards moving up", value: "stiffness 300 / damping 30" },
   { name: "gentle", use: "a thrown card leaving, and an undone card coming back", value: "stiffness 170 / damping 26" },
 ];
 
 const timingRows = [
   { tier: "Feedback", range: "100-180ms", examples: "press states, hover color, icon changes" },
-  { tier: "State change", range: "220-320ms", examples: "project rows and the media shelf opening and closing, the project gallery, waiting cards moving up" },
+  { tier: "State change", range: "220-320ms", examples: "project rows and the media shelf opening and closing, the project gallery" },
   { tier: "Context shift", range: "350-500ms", examples: "case study and essay entrances, logo reveals" },
 ];
 

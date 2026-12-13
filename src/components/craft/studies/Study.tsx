@@ -1,15 +1,22 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** Shared frame for a study: what it is, where it comes from, then the live demo. */
 export function Study({
   title,
   source,
+  relation = "from",
+  href,
   note,
   children,
 }: {
   title: string;
   /** The project whose problem the study is drawn from. */
   source: string;
+  /** How the study relates to that project. */
+  relation?: string;
+  /** Where the project can be seen: a case study on this site, or the shipped app. */
+  href: string;
   note: string;
   children: ReactNode;
 }) {
@@ -18,7 +25,18 @@ export function Study({
       <div>
         <h3 className="w-fit bg-background text-sm font-medium text-foreground">
           {title}
-          <span className="ml-2 font-normal text-muted-foreground">from {source}</span>
+          <span className="ml-2 font-normal text-muted-foreground">
+            {relation}{" "}
+            {href.startsWith("/") ? (
+              <Link href={href} className={sourceLinkClass}>
+                {source}
+              </Link>
+            ) : (
+              <a href={href} target="_blank" rel="noreferrer" className={sourceLinkClass}>
+                {source}
+              </a>
+            )}
+          </span>
         </h3>
         <p className="mt-1 max-w-prose bg-background text-sm leading-relaxed text-muted-foreground">{note}</p>
       </div>
@@ -26,6 +44,9 @@ export function Study({
     </div>
   );
 }
+
+const sourceLinkClass =
+  "rounded-sm underline decoration-muted-foreground/40 underline-offset-4 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2";
 
 /** One quiet line of live values, so the mechanic is visible while it runs. */
 export function Readout({ children }: { children: ReactNode }) {

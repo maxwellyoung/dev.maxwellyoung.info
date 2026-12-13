@@ -43,13 +43,17 @@ const REST: Live = { phase: "idle", velocity: 0, landing: 0, outcome: "return", 
 
 const HINT_START = 24;
 const DRAG_SLOP = 6;
+const FRAME_MS = 16;
+// A card that has not moved for this long has no speed: the readout, the hints and the release all agree on it.
+const STILL_MS = 80;
 // A card that would stay shows its hint only faintly, however far out it is held.
 const HINT_STAYING = 0.4;
 const HINT_EASE_SECONDS = 0.1;
 const LAST_CARD_RESISTANCE = 0.35;
 
-/** Where a card sits in the stack: 0 is in focus, each step back is lower, smaller and fainter. */
-const stackPose = (depth: number) => ({ y: depth * 10, scale: 1 - depth * 0.06, opacity: 1 - depth * 0.2 });
+/** Where a card sits in the stack: 0 is in focus, each step back is lower and smaller. */
+// Waiting cards stay opaque, so the ones behind never show through; their text recedes instead.
+const stackPose = (depth: number) => ({ y: depth * 10, scale: 1 - depth * 0.06, opacity: 1 });
 
 /**
  * One card for an item's whole time on stage. Waiting, in focus, thrown,
@@ -121,6 +125,8 @@ function QueueCard({
     grabOffset: number;
     /** False until the pointer has clearly moved sideways, so a vertical scroll that starts here does not nudge the card. */
     engaged: boolean;
+    /** When the pointer was last seen without having engaged the card. */
+    idleAt: number;
     /** How far out this drag has been, so a pull back is known even after the card is held still. */
     reach: Reach;
     samples: { t: number; x: number }[];
@@ -236,6 +242,7 @@ function QueueCard({
           pointerId: event.pointerId,
           grabOffset: event.clientX - unresisted(x.get()),
           engaged,
+          idleAt: event.timeStamp,
           reach: trackReach(NO_REACH, x.get()),
           // Samples are the card's own position, so speed is what the card did, resistance included.
           samples: [{ t: event.timeStamp, x: x.get() }],
@@ -249,12 +256,17 @@ function QueueCard({
         const active = gesture.current;
         if (!active || event.pointerId !== active.pointerId) return;
         if (!active.engaged) {
-          if (Math.abs(event.clientX - active.grabOffset) < DRAG_SLOP) return;
-          // Start the drag from here, so the card does not jump by the distance it waited.
+          const travelled = event.clientX - active.grabOffset;
+          if (Math.abs(travelled) < DRAG_SLOP) {
+            active.idleAt = event.timeStamp;
+            return;
+          }
           active.engaged = true;
-          active.grabOffset = event.clientX;
-          // The wait before moving is not part of the throw, so it must not slow the measured speed.
-          active.samples = [{ t: event.timeStamp, x: 0 }];
+          // Only the slop itself is given up: from here the card follows the pointer one to one.
+          active.grabOffset += Math.sign(travelled) * DRAG_SLOP;
+          // The throw starts at the last moment the card was still. A longer wait before moving
+          // is not part of it and must not slow the measured speed.
+          active.samples = [{ t: Math.max(active.idleAt, event.timeStamp - FRAME_MS), x: 0 }];
         }
         x.set(resisted(event.clientX - active.grabOffset));
         active.samples.push({ t: event.timeStamp, x: x.get() });
@@ -277,7 +289,7 @@ function QueueCard({
         clearTimeout(stillTimer.current);
         stillTimer.current = setTimeout(() => {
           if (gesture.current === active) report(0);
-        }, 90);
+        }, STILL_MS);
       }}
       onPointerUp={(event) => {
         const active = gesture.current;
@@ -286,7 +298,7 @@ function QueueCard({
         onHold(false);
         clearTimeout(stillTimer.current);
         // A pause before letting go is not a throw.
-        const held = event.timeStamp - active.samples[active.samples.length - 1].t > 80;
+        const held = event.timeStamp - active.samples[active.samples.length - 1].t > STILL_MS;
         const velocity = held ? 0 : releaseVelocity(active.samples);
         if (!active.engaged) return;
         const outcome = decide(x.get(), velocity, hasRetreated(active.reach, x.get()));
@@ -392,7 +404,9 @@ export function TriageStudy() {
     setFlights((current) => without(current, item.id));
     // A card sent to later rejoins at the back as a new arrival.
     if (flight?.action === "later") bump(item.id);
-    setLive((current) => (current.phase === "leaving" ? REST : current));
+    // The readout stays on the throw until the last card in the air has gone.
+    const stillFlying = Object.keys(flights).some((id) => id !== item.id);
+    if (!stillFlying) setLive((current) => (current.phase === "leaving" ? REST : current));
   };
 
   const undo = () => {
@@ -440,6 +454,7 @@ export function TriageStudy() {
     <Study
       title="Throw, catch, undo"
       source="Holdspace"
+      href="https://apps.apple.com/nz/app/holdspace/id6758010909"
       note="One item stays in focus while the rest wait. Drag it right when it is done, left to see it later. Where it would land at its release speed decides the outcome, so a flick counts as much as a long drag; pull back before letting go and it stays. A moving card can be caught without a jump, and anything can be undone."
     >
       <div ref={stageRef} className="relative isolate h-40 overflow-hidden">

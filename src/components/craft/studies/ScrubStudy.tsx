@@ -31,8 +31,10 @@ const Bars = memo(function Bars({ className }: { className: string }) {
 
 // A little past the last rate change, so the line visibly crosses it.
 const GUIDE_REACH = 164;
-// Half a thumb: closer than this and a press means the playhead, not a new place.
-const GRAB_RADIUS = 22;
+// Closer than this and a press means the playhead, not a new place: half a thumb for touch, a few pixels for a mouse.
+const GRAB_RADIUS_TOUCH = 22;
+const GRAB_RADIUS_MOUSE = 6;
+const TAP_SLOP = 4;
 
 const GRAIN_SECONDS = 0.09;
 const GRAIN_GAP_MS = 55;
@@ -73,6 +75,8 @@ function useScrubSound(onReady: () => void) {
     const created = new Context();
     context.current = created;
     created.onstatechange = () => setRunning(created.state === "running");
+    // Some browsers hand back a context that is already running and never announce it.
+    setRunning(created.state === "running");
     prefetch()
       // decodeAudioData takes ownership of the bytes it is given, so it gets a copy.
       .then((data) => created.decodeAudioData(data.slice(0)))
@@ -139,6 +143,8 @@ export function ScrubStudy() {
   const [mode, setMode] = useState<Mode>("paused");
   const [rate, setRate] = useState<number | null>(null);
   const [overshoot, setOvershoot] = useState(0);
+  // Focus given by a press is not keyboard focus, and must not draw the keyboard's ring.
+  const [pointerFocus, setPointerFocus] = useState(false);
   // How far the pointer has been pulled above (negative) or below the track while scrubbing; only the distance matters.
   const [pull, setPull] = useState(0);
   // The live gesture: where it started, and what to put back if it is cancelled.
@@ -148,6 +154,8 @@ export function ScrubStudy() {
     position: number;
     overshoot: number;
     before: { position: number; playing: boolean };
+    /** Set while the press has not moved: where it was pressed, and the place that press points at. */
+    tap: { x: number; y: number; target: number } | null;
   } | null>(null);
 
   const sound = useScrubSound(() => {
@@ -218,7 +226,8 @@ export function ScrubStudy() {
     setOvershoot(0);
     // A cancelled scrub goes back where it was, and playback is about to take over a released one that was playing.
     if (cancelled || gesture.before.playing) sound.hush();
-    const landing = cancelled ? gesture.before.position : gesture.position;
+    // A press that never moved was a tap: it goes where it was pressed, even right beside the playhead.
+    const landing = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
     setPosition(landing);
     if (gesture.before.playing && landing < DURATION) playFrom(landing);
     else setMode(landing >= DURATION ? "ended" : "paused");
@@ -236,6 +245,8 @@ export function ScrubStudy() {
     <Study
       title="Find the moment"
       source="Liner"
+      relation="prompted by"
+      href="/case-study/liner"
       note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. While you scrub, marks below the playhead show where each slower rate begins. Letting go resumes whatever was happening before."
     >
       <audio
@@ -277,7 +288,8 @@ export function ScrubStudy() {
           aria-valuemax={DURATION}
           aria-valuenow={Math.round(position * 10) / 10}
           aria-valuetext={`${formatClock(position, true)} of ${formatClock(DURATION)}`}
-          className="relative h-16 min-w-0 flex-1 cursor-ew-resize touch-none select-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+          className={`relative h-16 min-w-0 flex-1 cursor-ew-resize touch-none select-none rounded-sm focus-visible:outline-none ${pointerFocus ? "" : "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"}`}
+          onBlur={() => setPointerFocus(false)}
           // A scrub must not start or extend a text selection; focus is given by hand instead.
           onMouseDown={(event) => event.preventDefault()}
           onPointerDown={(event) => {
@@ -290,9 +302,17 @@ export function ScrubStudy() {
             if (playing) audioRef.current?.pause();
             const pressed = Math.min(DURATION, Math.max(0, ((event.clientX - rect.left) / rect.width) * DURATION));
             // A press near the playhead picks it up where it is, so a second pass refines the first instead of undoing it.
-            const nearPlayhead = Math.abs(event.clientX - (rect.left + fraction * rect.width)) <= GRAB_RADIUS;
+            const nearPlayhead = Math.abs(event.clientX - (rect.left + fraction * rect.width)) <= (event.pointerType === "mouse" ? GRAB_RADIUS_MOUSE : GRAB_RADIUS_TOUCH);
             const start = nearPlayhead ? position : pressed;
-            drag.current = { pointerId: event.pointerId, lastX: event.clientX, position: start, overshoot: 0, before };
+            drag.current = {
+              pointerId: event.pointerId,
+              lastX: event.clientX,
+              position: start,
+              overshoot: 0,
+              before,
+              tap: { x: event.clientX, y: event.clientY, target: pressed },
+            };
+            setPointerFocus(true);
             setPosition(start);
             sound.grain(start);
             setMode("scrubbing");
@@ -303,6 +323,7 @@ export function ScrubStudy() {
             const gesture = drag.current;
             if (!gesture || event.pointerId !== gesture.pointerId) return;
             const rect = event.currentTarget.getBoundingClientRect();
+            if (gesture.tap && Math.hypot(event.clientX - gesture.tap.x, event.clientY - gesture.tap.y) > TAP_SLOP) gesture.tap = null;
             const away = event.clientY - (rect.top + rect.height / 2);
             const tier = scrubTier(away);
             setPull(away);
@@ -326,6 +347,7 @@ export function ScrubStudy() {
           onKeyDown={(event) => {
             // The pointer owns the playhead while it is held.
             if (drag.current) return;
+            setPointerFocus(false);
             sound.arm();
             const step = event.shiftKey ? 0.1 : 1;
             const moves: Record<string, number> = {
@@ -402,14 +424,18 @@ export function ScrubStudy() {
         </Readout>
         <p className="w-fit bg-background text-xs text-muted-foreground">1kiss (hook), Maxwell Young</p>
       </div>
-      {/* One hint, for the input in hand. */}
-      <p className="ml-[3.75rem] mt-1 w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:hidden">
+      {/* One hint, for the input in hand. It steps aside during a scrub, when the rate marks need the space. */}
+      <p
+        className={`ml-[3.75rem] mt-1 w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:hidden ${
+          mode === "scrubbing" ? "invisible" : ""
+        }`}
+      >
         Keyboard: arrows move a second, Shift with arrows a tenth.
       </p>
       {/* True only until the sound is on; it keeps its line afterwards so nothing moves. */}
       <p
         className={`ml-[3.75rem] mt-1 hidden w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:block ${
-          sound.running ? "invisible" : ""
+          sound.running || mode === "scrubbing" ? "invisible" : ""
         }`}
       >
         The scrub sound starts on your second touch: browsers hold audio until a first one ends.

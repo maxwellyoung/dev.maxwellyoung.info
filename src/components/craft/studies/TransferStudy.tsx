@@ -16,7 +16,7 @@ import { Study, studyButtonClass } from "./Study";
 
 const UPLOAD_MS = 2600;
 const VERIFY_MS = 1500;
-// Matches the link's transition below.
+// One crossing of half the link, either way. Matches the link's transition below.
 const RECEIPT_TRAVEL_MS = 300;
 
 function ConnectionSwitch({ device, online, onChange }: { device: string; online: boolean; onChange: (online: boolean) => void }) {
@@ -70,6 +70,13 @@ export function TransferStudy() {
     return () => clearTimeout(timer);
   }, [phase, attempt]);
 
+  // The upload has to cross from the relay before the Mac has anything to check.
+  useEffect(() => {
+    if (phase !== "delivering") return;
+    const timer = setTimeout(() => dispatch({ type: "delivered", attempt }), shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS);
+    return () => clearTimeout(timer);
+  }, [phase, attempt, shouldReduceMotion]);
+
   // The receipt has to cross the link before the phone can know.
   useEffect(() => {
     if (phase !== "returning") return;
@@ -80,7 +87,7 @@ export function TransferStudy() {
   const status = transferStatus(state);
   const stepsDone = transferStepsDone(state);
   const confirmed = phase === "received";
-  const inFlight = phase === "sending" || phase === "waiting" || phase === "verifying" || phase === "returning";
+  const inFlight = phase === "sending" || phase === "waiting" || phase === "delivering" || phase === "verifying" || phase === "returning";
   // Retrying needs a connection; pressing it offline would do nothing.
   const blocked = inFlight || (phase === "interrupted" && !state.phoneOnline);
   const onMac = phase === "received" || phase === "returning" || state.receiptHeld;
@@ -94,6 +101,7 @@ export function TransferStudy() {
     <Study
       title="Sent is not received"
       source="Margin"
+      href="/case-study/margin"
       note="An upload finishing does not mean the other device has the note. Send it, then take either device offline at any point. The percentage stops when measuring stops, and only the Mac's receipt produces the check."
     >
       <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
@@ -123,7 +131,8 @@ export function TransferStudy() {
             <h4 className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">Mac</h4>
             <ConnectionSwitch device="Mac" online={state.macOnline} onChange={(online) => dispatch({ type: "mac", online })} />
           </div>
-          <div className="mt-1 flex min-h-[5.25rem] items-center rounded-md border border-dashed border-[hsl(var(--border))] p-3">
+          {/* An empty slot until the Mac has the note. */}
+          <div className={`mt-1 flex min-h-[5.25rem] items-center rounded-md border border-[hsl(var(--border))] p-3 ${onMac ? "" : "border-dashed"}`}>
             {onMac ? (
               <div>
                 <p className="text-sm text-foreground">Voice note, 0:42</p>
@@ -174,7 +183,8 @@ export function TransferStudy() {
           />
           {/* The receipt, the only accent in the study. It starts at the Mac and has to make it back. */}
           <span
-            key={`receipt-${attempt}`}
+            // A receipt cut off on its way back is a new mark at the relay: it never travels backwards.
+            key={`receipt-${attempt}-${state.receiptDrops}`}
             data-link="receipt"
             className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background ease-out motion-reduce:transition-none ${
               // A cleared receipt simply goes; only a live one travels.

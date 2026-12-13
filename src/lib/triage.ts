@@ -29,7 +29,8 @@ export const RETREAT_PX = 24;
 export function trackReach(reach: Reach, x: number): Reach {
   const side = Math.sign(x);
   const distance = Math.abs(x);
-  const crossed = reach.crossed || (side !== reach.side && reach.peak > 0);
+  // Only a real trip out counts: a pixel of wobble on one side must not swallow a flick to the other.
+  const crossed = reach.crossed || (side !== reach.side && reach.peak > RETREAT_PX);
   if (side === 0 || side !== reach.side) return { side, peak: distance, trough: distance, crossed };
   if (distance > reach.peak) return { side, peak: distance, trough: distance, crossed };
   // Heading out again after a pull back is a new decision to go; the earlier retreat no longer counts.
@@ -63,7 +64,12 @@ export function releaseVelocity(samples: readonly { t: number; x: number }[], wi
   // Only the final stretch in one direction counts: averaging across a turn would report
   // an out-and-back as slow travel in the old direction and miss the change of mind.
   let start = samples.length - 1;
-  const heading = Math.sign(last.x - samples[start - 1].x);
+  // The direction of the last sideways movement. Samples with none (the pointer moving only up or
+  // down, or resting) say nothing about direction and must not erase it.
+  let heading = 0;
+  for (let index = samples.length - 1; index > 0 && heading === 0; index -= 1) {
+    heading = Math.sign(samples[index].x - samples[index - 1].x);
+  }
   while (start > 0 && last.t - samples[start - 1].t <= windowMs) {
     const step = Math.sign(samples[start].x - samples[start - 1].x);
     if (step !== 0 && heading !== 0 && step !== heading) break;

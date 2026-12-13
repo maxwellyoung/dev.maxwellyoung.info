@@ -81,3 +81,18 @@ test("a card brought back to rest stays, whichever side it came from and however
     assert.equal(hasRetreated(trackReach(reach, side), side), true);
   }
 });
+
+test("a sample with no sideways movement does not undo a reversal", () => {
+  for (const side of [1, -1]) {
+    const path = [0, 20, 40, 60, 42, 42].map((value) => value * side);
+    const samples = path.map((x, index) => ({ t: index * 16, x }));
+    assert.equal(Math.sign(releaseVelocity(samples)), -side);
+    assert.equal(decideTriage(42 * side, releaseVelocity(samples), 120), "return");
+  }
+});
+
+test("a small wobble one way does not cancel a flick the other way", () => {
+  const reach = reachOf([0, 10, -20]);
+  assert.equal(hasRetreated(reach, -20), false);
+  assert.equal(decideTriage(-20, -506, 120, hasRetreated(reach, -20)), "later");
+});

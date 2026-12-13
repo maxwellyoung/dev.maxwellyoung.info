@@ -7,6 +7,7 @@ export type TransferPhase =
   | "sending" // uploading; progress is measurable
   | "interrupted" // the phone lost its connection mid-upload
   | "waiting" // uploaded; the Mac has not confirmed yet
+  | "delivering" // the relay is handing the upload to the Mac
   | "verifying" // the Mac is checking what it received
   | "returning" // the Mac's receipt is on its way back to the phone
   | "received"; // the Mac's receipt reached the phone
@@ -23,6 +24,8 @@ export type TransferState = {
   atMac: boolean;
   /** The Mac has issued a receipt that the offline phone has not seen yet. */
   receiptHeld: boolean;
+  /** Times a receipt on its way back was cut off. It is then at the relay again, without having travelled there. */
+  receiptDrops: number;
   /** Why the last attempt stopped, for the status line. */
   notice: "cancelled" | "no-connection" | null;
 };
@@ -33,6 +36,7 @@ export type TransferAction =
   | { type: "uploaded-more"; fraction: number }
   | { type: "phone"; online: boolean }
   | { type: "mac"; online: boolean }
+  | { type: "delivered"; attempt: number }
   | { type: "receipt"; attempt: number }
   | { type: "receipt-landed"; attempt: number }
   | { type: "another" };
@@ -45,6 +49,7 @@ export const initialTransfer: TransferState = {
   attempt: 0,
   atMac: false,
   receiptHeld: false,
+  receiptDrops: 0,
   notice: null,
 };
 
@@ -64,15 +69,20 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       if (state.phase !== "sending") return state;
       const progress = Math.min(1, state.progress + Math.max(0, action.fraction));
       if (progress < 1) return { ...state, progress };
-      return { ...state, progress: 1, phase: state.macOnline ? "verifying" : "waiting", atMac: state.macOnline };
+      // The upload has reached the relay. The Mac has nothing until the relay hands it over.
+      return { ...state, progress: 1, phase: state.macOnline ? "delivering" : "waiting" };
     }
+
+    case "delivered":
+      if (action.attempt !== state.attempt || state.phase !== "delivering") return state;
+      return { ...state, phase: "verifying", atMac: true };
 
     case "phone": {
       const next = { ...state, phoneOnline: action.online };
       if (!action.online) {
         if (state.phase === "sending") return { ...next, phase: "interrupted" };
         // A receipt still on its way cannot be delivered to a phone that has just gone offline.
-        if (state.phase === "returning") return { ...next, phase: "waiting", receiptHeld: true };
+        if (state.phase === "returning") return { ...next, phase: "waiting", receiptHeld: true, receiptDrops: state.receiptDrops + 1 };
         return next;
       }
       if (state.receiptHeld) return { ...next, phase: "returning", receiptHeld: false };
@@ -83,8 +93,9 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       const next = { ...state, macOnline: action.online };
       // A receipt already issued does not need the Mac again.
       if (state.receiptHeld) return next;
-      if (!action.online && state.phase === "verifying") return { ...next, phase: "waiting" };
-      if (action.online && state.phase === "waiting") return { ...next, phase: "verifying", atMac: true };
+      // A hand-over cut short leaves the upload at the relay; a check cut short leaves it at the Mac.
+      if (!action.online && (state.phase === "verifying" || state.phase === "delivering")) return { ...next, phase: "waiting" };
+      if (action.online && state.phase === "waiting") return { ...next, phase: state.atMac ? "verifying" : "delivering" };
       return next;
     }
 
@@ -122,6 +133,7 @@ export function transferStatus(state: TransferState): { headline: string; detail
           : "The phone is offline. The original is safe; retry once it is back.",
       };
     case "waiting":
+    case "delivering":
     case "verifying":
     case "returning":
       // The phone knows its upload finished and that no receipt has come. Whether the Mac is
@@ -143,6 +155,7 @@ export function transferStepsDone(state: TransferState): number {
     case "interrupted":
       return 1;
     case "waiting":
+    case "delivering":
     case "verifying":
     case "returning":
       // The phone cannot see the Mac's check until the receipt arrives.
@@ -168,6 +181,7 @@ export function transferLink(state: TransferState): { note: number; receipt: num
     case "waiting":
       // Held at the relay until the Mac has taken it; once there it does not come back.
       return { note: state.atMac ? 1 : 0.5, receipt: null };
+    case "delivering":
     case "verifying":
       return { note: 1, receipt: null };
     case "returning":
