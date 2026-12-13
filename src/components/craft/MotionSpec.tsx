@@ -8,7 +8,7 @@ const springRows = [
 const decisionRows = [
   {
     question: "Should it move?",
-    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion.",
+    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done and Later pressed from the keyboard still throw the card, because where it went is the information.",
   },
   {
     question: "Why does it move?",
@@ -16,11 +16,11 @@ const decisionRows = [
   },
   {
     question: "Which curve?",
-    answer: "Ease-out for anything answering the hand, ease-in-out for anything crossing the screen, a spring for anything that can be caught. Nothing in the studies animates a layout property: movement is transform and opacity, plus colour.",
+    answer: "Ease-out for anything answering the hand, ease-in-out for anything crossing the screen, a spring for anything that can be caught. Curves and springs in the studies only ever drive transform and opacity, plus colour. The scrubber's playhead moves by transform as well; its rate guide and played fill are drawn directly from the pointer or the audio clock, with no transition.",
   },
   {
     question: "How fast?",
-    answer: "Under 300ms for a change in the interface. The slowest tier below is kept for entrances seen once per visit.",
+    answer: "Feedback and changes of state sit at or near 300ms and under. Longer only where the travel is the information or is seen once: an undone card coming back, the receipt's 600ms trip across the transfer link, and entrances.",
   },
 ];
 
@@ -56,8 +56,17 @@ export function MotionSpec() {
           ))}
         </ol>
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
-          The order of these questions is Emil Kowalski&apos;s, from the essays listed under
-          References. The answers are this site&apos;s.
+          The order of these questions is Emil Kowalski&apos;s, from his{" "}
+          <a
+            href="https://aiforui.dev/skills"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-sm underline decoration-muted-foreground/40 underline-offset-4 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          >
+            published design engineering skill
+          </a>
+          ; the essays under References argue the principles behind them. The
+          answers are this site&apos;s.
         </p>
       </div>
 

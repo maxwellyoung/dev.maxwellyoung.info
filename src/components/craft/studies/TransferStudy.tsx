@@ -19,6 +19,8 @@ const VERIFY_MS = 1500;
 // One crossing of half the link, either way. Matches the link's transition below.
 const RECEIPT_TRAVEL_MS = 300;
 const SLOW_FACTOR = 4;
+// Longer than the slowest full crossing.
+const ARRIVAL_FALLBACK_MS = RECEIPT_TRAVEL_MS * 2 * SLOW_FACTOR + 500;
 
 function ConnectionSwitch({ device, online, onChange }: { device: string; online: boolean; onChange: (online: boolean) => void }) {
   return (
@@ -78,27 +80,26 @@ export function TransferStudy() {
     return () => clearTimeout(timer);
   }, [phase, attempt]);
 
-  // The upload has to cross from the relay before the Mac has anything to check.
+  // The upload has to cross from the relay before the Mac has anything to check, and the receipt
+  // has to cross back before the phone can know. Each arrival is the mark itself finishing its
+  // trip (see the link below), so changing speed mid-crossing cannot separate the two. These
+  // timers only cover a mark that does not travel (reduced motion) or never reports arriving.
   useEffect(() => {
-    if (phase !== "delivering") return;
-    const timer = setTimeout(() => dispatch({ type: "delivered", attempt }), travelMs);
+    if (phase !== "delivering" && phase !== "returning") return;
+    const arrived = () => dispatch({ type: phase === "delivering" ? "delivered" : "receipt-landed", attempt });
+    const timer = setTimeout(arrived, shouldReduceMotion ? 0 : ARRIVAL_FALLBACK_MS);
     return () => clearTimeout(timer);
-  }, [phase, attempt, travelMs]);
-
-  // The receipt has to cross the link before the phone can know.
-  useEffect(() => {
-    if (phase !== "returning") return;
-    const timer = setTimeout(() => dispatch({ type: "receipt-landed", attempt }), returnMs);
-    return () => clearTimeout(timer);
-  }, [phase, attempt, returnMs]);
+  }, [phase, attempt, shouldReduceMotion]);
 
   // The plain version, for comparison: it calls the transfer done the moment the upload ends,
   // whatever the Mac has or has not done. Everything else on screen stays true.
-  const optimistic = plain && state.progress >= 1 && phase !== "saved" && phase !== "sending" && phase !== "interrupted";
+  const optimistic =
+    plain && state.progress >= 1 && phase !== "saved" && phase !== "sending" && phase !== "interrupted" && phase !== "received";
   const status = optimistic
     ? { headline: "Sent", detail: "The upload finished, so the plain version says done. Compare the Mac." }
     : transferStatus(state);
-  const stepsDone = optimistic ? TRANSFER_STEPS.length : transferStepsDone(state);
+  // It ticks what it did itself and claims nothing about the Mac: it never asks.
+  const stepsDone = optimistic ? Math.max(2, transferStepsDone(state)) : transferStepsDone(state);
   const confirmed = phase === "received";
   const inFlight = phase === "sending" || phase === "waiting" || phase === "delivering" || phase === "verifying" || phase === "returning";
   // Sending needs a connection. Offline, a retry would do nothing, and neither would a second
@@ -109,7 +110,7 @@ export function TransferStudy() {
   const link = transferLink(state);
   const percent = Math.round(state.progress * 100);
   const primaryLabel =
-    confirmed ? "Start over" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
+    confirmed ? "Start over" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : optimistic ? "Sent" : inFlight ? "Waiting" : "Send to Mac";
 
   return (
     <Study
@@ -123,13 +124,13 @@ export function TransferStudy() {
             label="Slow motion"
             pressed={slow}
             onChange={setSlow}
-            explains="The note and the receipt cross the link four times slower."
+            explains={shouldReduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "The note and the receipt cross the link four times slower."}
           />
           <StudyToggle
             label="Plain version"
             pressed={plain}
             onChange={setPlain}
-            explains="The phone says done when the upload ends."
+            explains="The phone says done when the upload ends, without waiting for the receipt."
           />
         </>
       }
@@ -218,6 +219,9 @@ export function TransferStudy() {
               transform: `translateX(${link.note * 100}%)`,
               transitionDuration: `${phase === "sending" || phase === "waiting" ? 0 : travelMs}ms`,
             }}
+            onTransitionEnd={(event) => {
+              if (event.target === event.currentTarget && event.propertyName === "transform") dispatch({ type: "delivered", attempt });
+            }}
           >
             <span
               data-link="note"
@@ -238,6 +242,9 @@ export function TransferStudy() {
             style={{
               transform: `translateX(${(link.receipt ?? 1) * 100}%)`,
               transitionDuration: `${link.receipt === null ? 0 : returnMs}ms`,
+            }}
+            onTransitionEnd={(event) => {
+              if (event.target === event.currentTarget && event.propertyName === "transform") dispatch({ type: "receipt-landed", attempt });
             }}
           >
             <span
@@ -303,8 +310,9 @@ export function TransferStudy() {
         </div>
         <p className="min-w-0 flex-1 basis-56 text-sm">
           <span className="font-medium text-foreground">
-            {/* The one check in the study, and it belongs to the phone: it appears when the receipt arrives. */}
-            {confirmed ? <Check className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-accent" aria-hidden="true" /> : null}
+            {/* The one check in the study, and it belongs to the phone: it appears when the receipt arrives.
+                The plain version draws it as soon as the upload ends, which is the mistake on show. */}
+            {confirmed || optimistic ? <Check className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-accent" aria-hidden="true" /> : null}
             {status.headline}
             {phase === "sending" ? <span className="ml-1.5 font-mono text-xs font-normal text-muted-foreground">{percent}%</span> : null}
           </span>

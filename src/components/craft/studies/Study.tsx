@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 /** Shared frame for a study: what it is, where it comes from, then the live demo. */
 export function Study({
@@ -66,8 +66,8 @@ export const studyButtonClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:text-muted-foreground aria-disabled:opacity-50 aria-disabled:hover:border-[hsl(var(--border))]";
 
 /**
- * A quiet switch under a study. It changes how the study behaves, never what is in it, and its
- * explanation keeps its line whether on or off so nothing moves when it is pressed.
+ * A quiet switch under a study. It changes how the study behaves, never what is in it. What it
+ * does is always written under it: the reason to press it should not be hidden behind pressing it.
  */
 export function StudyToggle({
   label,
@@ -81,13 +81,15 @@ export function StudyToggle({
   /** What is different while this is on. */
   explains: string;
 }) {
+  const explanation = useId();
   return (
     <div className="min-w-0">
       <button
         type="button"
         aria-pressed={pressed}
+        aria-describedby={explanation}
         onClick={() => onChange(!pressed)}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-sm text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        className={`inline-flex min-h-11 items-center gap-2 rounded-sm bg-background text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
           pressed ? "text-foreground" : "text-muted-foreground hover:text-foreground"
         }`}
       >
@@ -99,7 +101,9 @@ export function StudyToggle({
         />
         {label}
       </button>
-      <p className={`-mt-2 pb-1 text-xs text-muted-foreground ${pressed ? "" : "invisible"}`}>{explains}</p>
+      <p id={explanation} className="-mt-2 w-fit bg-background pb-1 text-xs text-muted-foreground">
+        {explains}
+      </p>
     </div>
   );
 }
