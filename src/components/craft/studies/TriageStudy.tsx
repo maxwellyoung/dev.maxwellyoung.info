@@ -132,6 +132,8 @@ const FocusCard = forwardRef<
       aria-label={`In focus: ${item.text}`}
       style={{ x, rotate: reduceMotion ? 0 : rotate, opacity, width: CARD_WIDTH }}
       className="absolute left-1/2 top-3 -ml-[136px] flex h-28 cursor-grab touch-pan-y select-none flex-col justify-between rounded-lg border border-[hsl(var(--border))] bg-card p-4 shadow-sm active:cursor-grabbing"
+      // A drag must not start or extend a text selection elsewhere on the page.
+      onMouseDown={(event) => event.preventDefault()}
       onPointerDown={(event) => {
         // One finger owns the card; a second touch is ignored.
         if (event.button !== 0 || gesture.current) return;
@@ -252,14 +254,17 @@ export function TriageStudy() {
           <div
             key={item.id}
             aria-hidden="true"
-            className="absolute left-1/2 top-3 -ml-[136px] h-28 rounded-lg border border-[hsl(var(--border))] bg-card motion-safe:transition-transform motion-safe:duration-[250ms]"
+            className="absolute left-1/2 top-3 -ml-[136px] h-28 select-none rounded-lg border border-[hsl(var(--border))] bg-card p-4 text-sm leading-snug text-muted-foreground motion-safe:transition-transform motion-safe:duration-[250ms]"
             style={{
               width: CARD_WIDTH,
               zIndex: -index,
               transform: `translateY(${(index + 1) * 10}px) scale(${1 - (index + 1) * 0.06})`,
               opacity: 1 - (index + 1) * 0.3,
             }}
-          />
+          >
+            {/* The next item shows through as the card in focus is pulled aside. */}
+            {index === 0 ? item.text : null}
+          </div>
         ))}
         {focus ? (
           <FocusCard

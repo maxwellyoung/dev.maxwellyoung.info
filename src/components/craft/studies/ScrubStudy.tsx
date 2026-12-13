@@ -138,8 +138,11 @@ export function ScrubStudy() {
           aria-valuenow={Math.round(position * 10) / 10}
           aria-valuetext={`${formatClock(position)} of ${formatClock(DURATION)}`}
           className="relative h-16 min-w-0 flex-1 cursor-ew-resize touch-none select-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+          // A scrub must not start or extend a text selection; focus is given by hand instead.
+          onMouseDown={(event) => event.preventDefault()}
           onPointerDown={(event) => {
             if (event.button !== 0 || drag.current) return;
+            event.currentTarget.focus({ preventScroll: true });
             const rect = event.currentTarget.getBoundingClientRect();
             event.currentTarget.setPointerCapture(event.pointerId);
             const before = { position, playing };

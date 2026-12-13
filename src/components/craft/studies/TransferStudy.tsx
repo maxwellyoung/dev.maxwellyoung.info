@@ -73,7 +73,7 @@ export function TransferStudy() {
   const onMac = phase === "received" || state.receiptHeld;
   const percent = Math.round(state.progress * 100);
   const primaryLabel =
-    phase === "received" ? "Send another" : phase === "interrupted" ? "Retry" : inFlight ? "Sending" : "Send to Mac";
+    phase === "received" ? "Send another" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
 
   return (
     <Study
