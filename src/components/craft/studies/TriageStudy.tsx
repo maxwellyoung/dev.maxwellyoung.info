@@ -289,6 +289,7 @@ export function TriageStudy() {
     if (flights[last.item.id]) {
       // Still in the air: it turns round from where it is.
       setFlights((current) => without(current, last.item.id));
+      setLive(REST);
     } else {
       setEntering((current) => ({ ...current, [last.item.id]: last.action }));
       bump(last.item.id);
