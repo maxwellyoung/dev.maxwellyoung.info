@@ -73,6 +73,8 @@ export function hasLeftCatch(heading: Heading, caughtAt: number, x: number, slop
   if (heading === null) return true;
   if (heading === "home") {
     const side = Math.sign(caughtAt);
+    // Guided all the way to rest, there is no side left to come from: any move out is a new one.
+    if (side === 0) return Math.abs(x) >= slop;
     return side * (x - caughtAt) >= slop || side * x < -slop;
   }
   const out = heading === "done" ? 1 : -1;
