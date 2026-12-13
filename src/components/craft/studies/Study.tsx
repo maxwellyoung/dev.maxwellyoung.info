@@ -1,0 +1,40 @@
+import type { ReactNode } from "react";
+
+/** Shared frame for a study: what it is, where it comes from, then the live demo. */
+export function Study({
+  title,
+  source,
+  note,
+  children,
+}: {
+  title: string;
+  /** The project whose problem the study is drawn from. */
+  source: string;
+  note: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="space-y-3">
+      <div>
+        <h3 className="text-sm font-medium text-foreground">
+          {title}
+          <span className="ml-2 font-normal text-muted-foreground">from {source}</span>
+        </h3>
+        <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">{note}</p>
+      </div>
+      <div className="border-t border-[hsl(var(--border))]/50 pt-6 pb-2">{children}</div>
+    </div>
+  );
+}
+
+/** One quiet line of live values, so the mechanic is visible while it runs. */
+export function Readout({ children }: { children: ReactNode }) {
+  return (
+    <p aria-hidden="true" className="min-h-[1.25rem] font-mono text-xs text-muted-foreground">
+      {children}
+    </p>
+  );
+}
+
+export const studyButtonClass =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:text-muted-foreground aria-disabled:hover:border-[hsl(var(--border))]";

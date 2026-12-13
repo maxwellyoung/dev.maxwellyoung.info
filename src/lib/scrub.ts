@@ -1,0 +1,62 @@
+/**
+ * Variable-rate scrubbing: the further the pointer is pulled away from the
+ * track, the less each pixel of travel moves the playhead.
+ */
+export const SCRUB_TIERS = [
+  { within: 40, rate: 1, label: "full speed" },
+  { within: 90, rate: 0.5, label: "half speed" },
+  { within: 150, rate: 0.25, label: "quarter speed" },
+  { within: Infinity, rate: 0.1, label: "fine" },
+] as const;
+
+export function scrubTier(distanceFromTrack: number) {
+  const distance = Math.abs(distanceFromTrack);
+  return SCRUB_TIERS.find((tier) => distance <= tier.within) ?? SCRUB_TIERS[SCRUB_TIERS.length - 1];
+}
+
+const MAX_OVERSHOOT_PX = 14;
+const OVERSHOOT_RESISTANCE = 0.25;
+
+/**
+ * Moves the playhead by a pointer delta. Movement is relative, so changing
+ * rate mid-drag never makes the playhead jump. Travel past either end is
+ * returned as a small resisted overshoot for the track to lean into.
+ */
+export function scrubStep(
+  position: number,
+  overshootPx: number,
+  deltaPx: number,
+  trackWidthPx: number,
+  duration: number,
+  rate: number,
+) {
+  if (trackWidthPx <= 0) return { position, overshootPx: 0 };
+
+  // Leaving an end first unwinds the overshoot, then moves the playhead.
+  let remainingPx = deltaPx;
+  let overshoot = overshootPx;
+  if (overshoot !== 0 && Math.sign(remainingPx) !== Math.sign(overshoot)) {
+    const unwind = Math.min(Math.abs(overshoot) / OVERSHOOT_RESISTANCE, Math.abs(remainingPx));
+    overshoot -= Math.sign(overshoot) * unwind * OVERSHOOT_RESISTANCE;
+    remainingPx -= Math.sign(remainingPx) * unwind;
+    if (Math.abs(overshoot) < 0.01) overshoot = 0;
+  }
+
+  const wanted = position + (remainingPx / trackWidthPx) * duration * rate;
+  const clamped = Math.min(duration, Math.max(0, wanted));
+  if (wanted !== clamped) {
+    const pastPx = ((wanted - clamped) / (duration * rate)) * trackWidthPx;
+    overshoot = Math.max(
+      -MAX_OVERSHOOT_PX,
+      Math.min(MAX_OVERSHOOT_PX, overshoot + pastPx * OVERSHOOT_RESISTANCE),
+    );
+  }
+  return { position: clamped, overshootPx: overshoot };
+}
+
+export function formatClock(seconds: number, tenths = false) {
+  const safe = Math.max(0, seconds);
+  const whole = Math.floor(safe);
+  const base = `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+  return tenths ? `${base}.${Math.floor((safe - whole) * 10)}` : base;
+}

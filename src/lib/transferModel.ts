@@ -1,0 +1,140 @@
+/**
+ * A transfer is complete when the receiver acknowledges it, not when the
+ * upload finishes. This models the phone's view of sending one note to a Mac.
+ */
+export type TransferPhase =
+  | "saved" // on the phone only
+  | "sending" // uploading; progress is measurable
+  | "interrupted" // the phone lost its connection mid-upload
+  | "waiting" // uploaded; the Mac has not confirmed yet
+  | "verifying" // the Mac is checking what it received
+  | "received"; // the Mac's receipt reached the phone
+
+export type TransferState = {
+  phase: TransferPhase;
+  /** Upload progress, 0 to 1. Only meaningful while sending or interrupted. */
+  progress: number;
+  phoneOnline: boolean;
+  macOnline: boolean;
+  /** Each send is a new attempt, so a late receipt from an old one is ignored. */
+  attempt: number;
+  /** The Mac has issued a receipt that the offline phone has not seen yet. */
+  receiptHeld: boolean;
+  /** Why the last attempt stopped, for the status line. */
+  notice: "cancelled" | "no-connection" | null;
+};
+
+export type TransferAction =
+  | { type: "send" }
+  | { type: "cancel" }
+  | { type: "uploaded-more"; fraction: number }
+  | { type: "phone"; online: boolean }
+  | { type: "mac"; online: boolean }
+  | { type: "receipt"; attempt: number }
+  | { type: "another" };
+
+export const initialTransfer: TransferState = {
+  phase: "saved",
+  progress: 0,
+  phoneOnline: true,
+  macOnline: true,
+  attempt: 0,
+  receiptHeld: false,
+  notice: null,
+};
+
+export function transferReducer(state: TransferState, action: TransferAction): TransferState {
+  switch (action.type) {
+    case "send":
+      // A repeated press while a transfer is in flight does nothing.
+      if (state.phase !== "saved" && state.phase !== "interrupted") return state;
+      if (!state.phoneOnline) return { ...state, notice: "no-connection" };
+      return { ...state, phase: "sending", progress: 0, attempt: state.attempt + 1, receiptHeld: false, notice: null };
+
+    case "cancel":
+      if (state.phase !== "sending" && state.phase !== "interrupted") return state;
+      return { ...state, phase: "saved", progress: 0, notice: "cancelled" };
+
+    case "uploaded-more": {
+      if (state.phase !== "sending") return state;
+      const progress = Math.min(1, state.progress + action.fraction);
+      if (progress < 1) return { ...state, progress };
+      return { ...state, progress: 1, phase: state.macOnline ? "verifying" : "waiting" };
+    }
+
+    case "phone": {
+      const next = { ...state, phoneOnline: action.online };
+      if (!action.online) {
+        return state.phase === "sending" ? { ...next, phase: "interrupted" } : next;
+      }
+      if (state.receiptHeld) return { ...next, phase: "received", receiptHeld: false };
+      return state.notice === "no-connection" ? { ...next, notice: null } : next;
+    }
+
+    case "mac": {
+      const next = { ...state, macOnline: action.online };
+      // A receipt already issued does not need the Mac again.
+      if (state.receiptHeld) return next;
+      if (!action.online && state.phase === "verifying") return { ...next, phase: "waiting" };
+      if (action.online && state.phase === "waiting") return { ...next, phase: "verifying" };
+      return next;
+    }
+
+    case "receipt":
+      // Late or duplicate receipts, and receipts for a cancelled attempt, change nothing.
+      if (action.attempt !== state.attempt || state.phase !== "verifying") return state;
+      if (!state.phoneOnline) return { ...state, phase: "waiting", receiptHeld: true };
+      return { ...state, phase: "received" };
+
+    case "another":
+      if (state.phase !== "received") return state;
+      return { ...state, phase: "saved", progress: 0, notice: null };
+  }
+}
+
+/** What the phone can honestly say right now. The first line is announced to screen readers. */
+export function transferStatus(state: TransferState): { headline: string; detail: string } {
+  switch (state.phase) {
+    case "saved":
+      if (state.notice === "cancelled") return { headline: "Cancelled", detail: "The original is still on this phone." };
+      if (state.notice === "no-connection") return { headline: "No connection", detail: "Saved on this phone. Send when it is back online." };
+      return { headline: "Saved on this phone", detail: "Nothing has been sent." };
+    case "sending":
+      return { headline: "Uploading", detail: "The original stays on this phone until the Mac confirms." };
+    case "interrupted":
+      return {
+        headline: "Upload interrupted",
+        detail: state.phoneOnline
+          ? "The phone went offline. The original is safe; retry when ready."
+          : "The phone is offline. The original is safe; retry once it is back.",
+      };
+    case "waiting":
+      if (state.receiptHeld) return { headline: "Uploaded, not confirmed", detail: "The phone is offline, so it cannot hear back from the Mac." };
+      return {
+        headline: "Uploaded, not confirmed",
+        detail: state.macOnline ? "Waiting for the Mac." : "The Mac is offline. This will finish when it comes back.",
+      };
+    case "verifying":
+      return { headline: "Uploaded, not confirmed", detail: "The Mac is checking what it received." };
+    case "received":
+      return { headline: "Received by the Mac", detail: "Its receipt came back, so this is done." };
+  }
+}
+
+export const TRANSFER_STEPS = ["Saved on phone", "Uploaded", "Checked by Mac", "Receipt returned"] as const;
+
+/** How many of the four steps the phone knows are complete. */
+export function transferStepsDone(state: TransferState): number {
+  switch (state.phase) {
+    case "saved":
+    case "sending":
+    case "interrupted":
+      return 1;
+    case "waiting":
+    case "verifying":
+      // The phone cannot see the Mac's check until the receipt arrives.
+      return 2;
+    case "received":
+      return 4;
+  }
+}

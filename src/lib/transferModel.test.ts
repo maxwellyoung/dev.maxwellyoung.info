@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  initialTransfer,
+  transferReducer,
+  transferStatus,
+  transferStepsDone,
+  type TransferAction,
+  type TransferState,
+} from "./transferModel";
+
+const run = (actions: TransferAction[], from: TransferState = initialTransfer) =>
+  actions.reduce(transferReducer, from);
+const upload: TransferAction = { type: "uploaded-more", fraction: 1 };
+
+test("only the receipt completes a transfer", () => {
+  const uploaded = run([{ type: "send" }, upload]);
+  assert.equal(uploaded.phase, "verifying");
+  assert.equal(transferStepsDone(uploaded), 2);
+  const done = run([{ type: "receipt", attempt: 1 }], uploaded);
+  assert.equal(done.phase, "received");
+  assert.equal(transferStepsDone(done), 4);
+});
+
+test("an offline Mac leaves the upload waiting until it returns", () => {
+  const waiting = run([{ type: "mac", online: false }, { type: "send" }, upload]);
+  assert.equal(waiting.phase, "waiting");
+  assert.match(transferStatus(waiting).detail, /Mac is offline/);
+  assert.equal(run([{ type: "mac", online: true }], waiting).phase, "verifying");
+});
+
+test("the Mac dropping out mid-check discards that check", () => {
+  const dropped = run([{ type: "send" }, upload, { type: "mac", online: false }]);
+  assert.equal(dropped.phase, "waiting");
+  assert.equal(run([{ type: "receipt", attempt: 1 }], dropped).phase, "waiting");
+});
+
+test("the phone going offline mid-upload is a retryable failure that keeps the original", () => {
+  const stopped = run([{ type: "send" }, { type: "uploaded-more", fraction: 0.4 }, { type: "phone", online: false }]);
+  assert.equal(stopped.phase, "interrupted");
+  assert.equal(run([{ type: "send" }], stopped).notice, "no-connection");
+  const retried = run([{ type: "phone", online: true }, { type: "send" }], stopped);
+  assert.equal(retried.phase, "sending");
+  assert.equal(retried.progress, 0);
+  assert.equal(retried.attempt, 2);
+});
+
+test("a receipt the offline phone cannot hear is held until it reconnects", () => {
+  const held = run([{ type: "send" }, upload, { type: "phone", online: false }, { type: "receipt", attempt: 1 }]);
+  assert.equal(held.phase, "waiting");
+  assert.equal(held.receiptHeld, true);
+  assert.equal(run([{ type: "mac", online: false }, { type: "phone", online: true }], held).phase, "received");
+});
+
+test("repeated presses, cancelled attempts and late receipts change nothing", () => {
+  const sending = run([{ type: "send" }, { type: "uploaded-more", fraction: 0.5 }]);
+  assert.deepEqual(run([{ type: "send" }], sending), sending);
+
+  const cancelled = run([{ type: "cancel" }], sending);
+  assert.equal(cancelled.phase, "saved");
+  assert.equal(cancelled.notice, "cancelled");
+  assert.deepEqual(run([{ type: "receipt", attempt: 1 }], cancelled), cancelled);
+
+  const second = run([{ type: "send" }, upload], cancelled);
+  assert.deepEqual(run([{ type: "receipt", attempt: 1 }], second), second);
+  const done = run([{ type: "receipt", attempt: 2 }], second);
+  assert.deepEqual(run([{ type: "receipt", attempt: 2 }], done), done);
+});
