@@ -138,7 +138,7 @@ export function TransferStudy() {
       title="Sent is not received"
       source="Margin"
       href="/case-study/margin"
-      note="An upload finishing does not mean the other device has the note. Send it, then take either device offline at any point. Try the phone just after the upload: the Mac imports a note the phone cannot confirm until it is back."
+      note="An upload finishing does not mean the other device has the note. Send it, then take either device offline at any point. Try the phone the moment the button reads Waiting: the Mac imports a note the phone cannot confirm until it is back."
       controls={
         <>
           <StudyToggle
@@ -190,7 +190,7 @@ export function TransferStudy() {
                 <p className="text-sm text-foreground">Voice note, 0:42</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {/* Only what the Mac can know: it sent a receipt, or it could not. Never whether it arrived. */}
-                  {state.receiptAtMac ? "Checked and imported. Offline, so the receipt has not left." : "Checked and imported. Receipt sent."}
+                  {state.receiptAtMac ? "Checked and imported. Offline, so the receipt did not get through." : "Checked and imported. Receipt sent."}
                 </p>
               </div>
             ) : (

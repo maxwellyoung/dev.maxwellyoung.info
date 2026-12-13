@@ -236,8 +236,14 @@ function QueueCard({
         if (travel.current !== thrown || !flightRef.current || gesture.current) return;
         if (Math.abs(x.get()) < offscreen()) x.set(side(flightRef.current.action) * offscreen());
       });
-    } else if (x.get() !== 0) {
+    } else {
+      // Stopped even at rest: an undo in the same frame as the commit finds the throw started but
+      // not yet moved, and it must not be left to run with no flight to end it.
       travel.current?.stop();
+      if (x.get() === 0) {
+        onLive(REST);
+        return;
+      }
       onLive({ ...REST, phase: "returning" });
       travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : slowSpring(spring.gentle, slow));
       travel.current.then(() => {
@@ -393,12 +399,18 @@ function QueueCard({
         if (event.timeStamp - last.t > STILL_MS) {
           active.samples = Math.abs(x.get() - last.x) >= DRAG_SLOP ? [{ t: event.timeStamp - FRAME_MS, x: last.x }] : [];
         }
+        // Helped home, the point a returning card was caught at comes home with it: guiding it in is
+        // never a new decision, and taking it back out from anywhere along the way is.
+        if (active.heading === "home" && !active.moved) {
+          const from = Math.sign(active.caughtAt);
+          if (from * x.get() >= 0 && from * x.get() < from * active.caughtAt) active.caughtAt = x.get();
+        }
         if (hasLeftCatch(active.heading, active.caughtAt, x.get(), DRAG_SLOP)) active.moved = true;
         active.samples.push({ t: event.timeStamp, x: x.get() });
         if (active.samples.length > 12) active.samples.shift();
         active.reach = trackReach(active.reach, x.get());
         // Carried further and then clearly brought back is a change of mind, whatever the card was doing when caught.
-        if (hasRetreated(active.reach, x.get())) active.moved = true;
+        if (active.heading !== "home" && hasRetreated(active.reach, x.get())) active.moved = true;
         const report = (speed: number) => {
           const retreated = hasRetreated(active.reach, x.get());
           const outcome = heldOutcome(active.heading, active.moved, decide(x.get(), speed, retreated));
@@ -554,10 +566,16 @@ export function TriageStudy() {
     if (flights[last.item.id]) {
       // Still in the air: it turns round from where it is.
       setFlights((current) => without(current, last.item.id));
-      setLive(REST);
+      // Said at once, so the readout never reads idle between the throw and the turn.
+      setLive(reduceMotion ? REST : { ...REST, phase: "returning" });
+    } else if (homing[last.item.id]) {
+      // Already on its way home from an earlier undo: it carries on from where it is, now in front.
+      setLive({ ...REST, phase: "returning" });
     } else {
       setEntering({ id: last.item.id, from: last.action });
       bump(last.item.id);
+      // It is on its way in from the first frame, so the readout says so from the first frame.
+      if (!reduceMotion) setLive({ ...REST, phase: "returning" });
     }
     setAnnouncement(`Brought back: ${last.item.text}.`);
   };
@@ -613,7 +631,7 @@ export function TriageStudy() {
       title="Throw, catch, undo"
       source="Holdspace"
       href="https://apps.apple.com/nz/app/holdspace/id6758010909"
-      note="One item stays in focus while the rest wait. Drag it right when it is done, left to see it later. Where it would land at its release speed decides the outcome, so a flick counts as much as a long drag; pull back before letting go and it stays. A moving card can be caught without a jump, and anything can be undone."
+      note="Throw the card in focus right when it is done, left to see it later; the rest wait behind it. Where it would land at its release speed decides the outcome, so a flick counts as much as a long drag; pull back before letting go and it stays. A moving card can be caught without a jump, and anything can be undone."
       controls={
         <>
           <StudyToggle

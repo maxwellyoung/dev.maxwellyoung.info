@@ -184,6 +184,8 @@ export function ScrubStudy() {
     before: { position: number; playing: boolean; fine: boolean };
     /** Set while the press has not moved: where it was pressed, and the place that press points at. */
     tap: { x: number; y: number; target: number } | null;
+    /** The press picked the playhead up where it was, so it is still on the place found before. */
+    onPlayhead: boolean;
   } | null>(null);
 
   const sound = useScrubSound(() => {
@@ -254,7 +256,8 @@ export function ScrubStudy() {
     // By key as by hand: a step that lands where the clock reads the end has reached it.
     const clamped = settleAtEnd(rounded, DURATION, keepFine && fine);
     setPosition(clamped);
-    if (!keepFine) setFine(false);
+    // Hundredths belong to a place found slowly; the end is the end at any precision.
+    if (!keepFine || clamped >= DURATION) setFine(false);
     const audio = audioRef.current;
     if (mode === "playing") setPlayedFrom(clamped);
     if (mode === "playing" && audio) {
@@ -281,7 +284,7 @@ export function ScrubStudy() {
     const keepsFine = cancelled ? gesture.before.fine : !gesture.tap && rate !== null && rate <= 0.25;
     const landing = cancelled ? released : settleAtEnd(released, DURATION, keepsFine);
     setPosition(landing);
-    setFine(keepsFine);
+    setFine(keepsFine && landing < DURATION);
     // A tap beside the playhead was first heard at the playhead; let the place it went to be heard too.
     if (!cancelled && landing !== gesture.position && !gesture.before.playing && !plain) sound.grain(landing);
     if (gesture.before.playing && landing < DURATION) playFrom(landing);
@@ -291,9 +294,13 @@ export function ScrubStudy() {
   const playing = mode === "playing";
   // A scrub over a playing clip resumes on release, so the button keeps saying what a press would do then.
   // A press held where the clock reads the end is at the end, whatever it interrupted.
-  const atEnd = settleAtEnd(position, DURATION, false) >= DURATION;
+  // In the slow tiers a tenth of a second is too coarse to show the playhead moving. A press that
+  // has not moved keeps the precision of the place it was made on.
+  const hundredths = mode === "scrubbing" ? (dragging ? rate !== null && rate <= 0.25 : fine && drag.current?.onPlayhead === true) : mode === "paused" && fine;
+  // Judged at the precision the clock is showing, so "ended" never sits beside a time short of the end.
+  const atEnd = settleAtEnd(position, DURATION, hundredths) >= DURATION;
   const resumes = playing || (mode === "scrubbing" && drag.current?.before.playing === true && !atEnd);
-  const playLabel = resumes ? "Pause" : mode === "ended" ? "Play again" : "Play";
+  const playLabel = resumes ? "Pause" : mode === "ended" || (mode === "scrubbing" && atEnd) ? "Play again" : "Play";
   // Held across the end of the clip, a press that began on Pause must not start it again.
   const playPress = useSamePress(playLabel);
   const guideLength = Math.min(Math.abs(pull), GUIDE_REACH);
@@ -308,8 +315,6 @@ export function ScrubStudy() {
   const stateText =
     // A press that has not moved is not yet a scrub, so it reads as whatever it interrupted.
     mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : atEnd ? "ended" : drag.current?.before.playing ? "playing" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
-  // In the slow tiers a tenth of a second is too coarse to show the playhead moving.
-  const hundredths = (mode === "scrubbing" && rate !== null && rate <= 0.25) || (mode === "paused" && fine) || (mode === "scrubbing" && !dragging && fine);
   const clock = hundredths ? formatClockFine(position) : formatClock(position, true);
 
   return (
@@ -397,6 +402,7 @@ export function ScrubStudy() {
               overshoot: 0,
               before,
               tap: { x: event.clientX, y: event.clientY, target: pressed },
+              onPlayhead: nearPlayhead,
             };
             setPointerFocus(true);
             setPosition(start);
