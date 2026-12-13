@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useReducer } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
@@ -70,23 +70,20 @@ export function TransferStudy() {
     return () => clearTimeout(timer);
   }, [phase, attempt]);
 
-  // The receipt has to cross the link before the phone can know. Until it lands, the phone's side
-  // (status, steps, check, button) still shows what it knew a moment ago.
-  const [landed, setLanded] = useState(0);
+  // The receipt has to cross the link before the phone can know.
   useEffect(() => {
-    if (phase !== "received") return;
-    const timer = setTimeout(() => setLanded(attempt), shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS);
+    if (phase !== "returning") return;
+    const timer = setTimeout(() => dispatch({ type: "receipt-landed", attempt }), shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS);
     return () => clearTimeout(timer);
   }, [phase, attempt, shouldReduceMotion]);
-  const phoneView = phase === "received" && landed !== attempt ? { ...state, phase: "verifying" as const } : state;
 
-  const status = transferStatus(phoneView);
-  const stepsDone = transferStepsDone(phoneView);
-  const confirmed = phoneView.phase === "received";
-  const inFlight = phase === "sending" || phase === "waiting" || phase === "verifying" || (phase === "received" && !confirmed);
+  const status = transferStatus(state);
+  const stepsDone = transferStepsDone(state);
+  const confirmed = phase === "received";
+  const inFlight = phase === "sending" || phase === "waiting" || phase === "verifying" || phase === "returning";
   // Retrying needs a connection; pressing it offline would do nothing.
   const blocked = inFlight || (phase === "interrupted" && !state.phoneOnline);
-  const onMac = phase === "received" || state.receiptHeld;
+  const onMac = phase === "received" || phase === "returning" || state.receiptHeld;
   const cancellable = phase === "sending" || phase === "interrupted";
   const link = transferLink(state);
   const percent = Math.round(state.progress * 100);

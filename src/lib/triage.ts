@@ -22,21 +22,25 @@ export function isReversing(x: number, velocity: number) {
  * come since. A pull back is a change of mind however slowly it is made and however long the
  * card is then held, which release velocity alone cannot see.
  */
-export type Reach = { side: number; peak: number; trough: number };
-export const NO_REACH: Reach = { side: 0, peak: 0, trough: 0 };
+export type Reach = { side: number; peak: number; trough: number; /** The card has been out and come back through rest. */ crossed: boolean };
+export const NO_REACH: Reach = { side: 0, peak: 0, trough: 0, crossed: false };
 export const RETREAT_PX = 24;
 
 export function trackReach(reach: Reach, x: number): Reach {
   const side = Math.sign(x);
   const distance = Math.abs(x);
-  if (side === 0 || side !== reach.side) return { side, peak: distance, trough: distance };
-  if (distance > reach.peak) return { side, peak: distance, trough: distance };
+  const crossed = reach.crossed || (side !== reach.side && reach.peak > 0);
+  if (side === 0 || side !== reach.side) return { side, peak: distance, trough: distance, crossed };
+  if (distance > reach.peak) return { side, peak: distance, trough: distance, crossed };
   // Heading out again after a pull back is a new decision to go; the earlier retreat no longer counts.
-  if (distance > reach.trough + RETREAT_PX) return { side, peak: distance, trough: distance };
-  return { side, peak: reach.peak, trough: Math.min(reach.trough, distance) };
+  if (distance > reach.trough + RETREAT_PX) return { side, peak: distance, trough: distance, crossed };
+  return { side, peak: reach.peak, trough: Math.min(reach.trough, distance), crossed };
 }
 
 export function hasRetreated(reach: Reach, x: number) {
+  // Brought back to rest, or barely past it, is still the pull back: the speed of the return is
+  // not a throw the other way until the card has clearly been carried across.
+  if (reach.crossed && Math.abs(x) <= RETREAT_PX) return true;
   return Math.sign(x) === reach.side && reach.peak - Math.abs(x) > RETREAT_PX;
 }
 

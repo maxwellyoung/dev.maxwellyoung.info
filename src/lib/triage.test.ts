@@ -69,3 +69,15 @@ test("crossing to the other side starts a new reach", () => {
   const reach = reachOf([0, 200, 60, -40, -150]);
   assert.equal(hasRetreated(reach, -150), false);
 });
+
+test("a card brought back to rest stays, whichever side it came from and however fast", () => {
+  for (const side of [1, -1]) {
+    const path = [0, 20, 40, 20, 0].map((value) => value * side);
+    const samples = path.map((x, index) => ({ t: index * 16, x }));
+    const reach = reachOf(path);
+    assert.equal(decideTriage(0, releaseVelocity(samples), 120, hasRetreated(reach, 0)), "return");
+    // A pixel either side of rest is the same gesture.
+    assert.equal(hasRetreated(trackReach(reach, -side), -side), true);
+    assert.equal(hasRetreated(trackReach(reach, side), side), true);
+  }
+});

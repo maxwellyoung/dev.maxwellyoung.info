@@ -8,6 +8,7 @@ export type TransferPhase =
   | "interrupted" // the phone lost its connection mid-upload
   | "waiting" // uploaded; the Mac has not confirmed yet
   | "verifying" // the Mac is checking what it received
+  | "returning" // the Mac's receipt is on its way back to the phone
   | "received"; // the Mac's receipt reached the phone
 
 export type TransferState = {
@@ -33,6 +34,7 @@ export type TransferAction =
   | { type: "phone"; online: boolean }
   | { type: "mac"; online: boolean }
   | { type: "receipt"; attempt: number }
+  | { type: "receipt-landed"; attempt: number }
   | { type: "another" };
 
 export const initialTransfer: TransferState = {
@@ -68,9 +70,12 @@ export function transferReducer(state: TransferState, action: TransferAction): T
     case "phone": {
       const next = { ...state, phoneOnline: action.online };
       if (!action.online) {
-        return state.phase === "sending" ? { ...next, phase: "interrupted" } : next;
+        if (state.phase === "sending") return { ...next, phase: "interrupted" };
+        // A receipt still on its way cannot be delivered to a phone that has just gone offline.
+        if (state.phase === "returning") return { ...next, phase: "waiting", receiptHeld: true };
+        return next;
       }
-      if (state.receiptHeld) return { ...next, phase: "received", receiptHeld: false };
+      if (state.receiptHeld) return { ...next, phase: "returning", receiptHeld: false };
       return state.notice === "no-connection" ? { ...next, notice: null } : next;
     }
 
@@ -87,6 +92,11 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       // Late or duplicate receipts, and receipts for a cancelled attempt, change nothing.
       if (action.attempt !== state.attempt || state.phase !== "verifying") return state;
       if (!state.phoneOnline) return { ...state, phase: "waiting", receiptHeld: true };
+      return { ...state, phase: "returning" };
+
+    case "receipt-landed":
+      // Only now does the phone know.
+      if (action.attempt !== state.attempt || state.phase !== "returning") return state;
       return { ...state, phase: "received" };
 
     case "another":
@@ -113,13 +123,11 @@ export function transferStatus(state: TransferState): { headline: string; detail
       };
     case "waiting":
     case "verifying":
-      // An offline phone knows only that it cannot hear back. It cannot report on the Mac.
+    case "returning":
+      // The phone knows its upload finished and that no receipt has come. Whether the Mac is
+      // checking, offline or already done is the Mac's business until the receipt says so.
       if (!state.phoneOnline) return { headline: "Uploaded, not confirmed", detail: "The phone is offline, so it cannot hear back from the Mac." };
-      if (state.phase === "verifying") return { headline: "Uploaded, not confirmed", detail: "The Mac is checking what it received." };
-      return {
-        headline: "Uploaded, not confirmed",
-        detail: state.macOnline ? "Waiting for the Mac." : "The Mac is offline. This will finish when it comes back.",
-      };
+      return { headline: "Uploaded, not confirmed", detail: "No receipt from the Mac yet. The original stays here until one arrives." };
     case "received":
       return { headline: "Received by the Mac", detail: "Its receipt came back, so this is done." };
   }
@@ -136,6 +144,7 @@ export function transferStepsDone(state: TransferState): number {
       return 1;
     case "waiting":
     case "verifying":
+    case "returning":
       // The phone cannot see the Mac's check until the receipt arrives.
       return 2;
     case "received":
@@ -161,6 +170,7 @@ export function transferLink(state: TransferState): { note: number; receipt: num
       return { note: state.atMac ? 1 : 0.5, receipt: null };
     case "verifying":
       return { note: 1, receipt: null };
+    case "returning":
     case "received":
       return { note: 1, receipt: 0 };
   }

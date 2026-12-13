@@ -43,6 +43,9 @@ const REST: Live = { phase: "idle", velocity: 0, landing: 0, outcome: "return", 
 
 const HINT_START = 24;
 const DRAG_SLOP = 6;
+// A card that would stay shows its hint only faintly, however far out it is held.
+const HINT_STAYING = 0.4;
+const HINT_EASE_SECONDS = 0.1;
 const LAST_CARD_RESISTANCE = 0.35;
 
 /** Where a card sits in the stack: 0 is in focus, each step back is lower, smaller and fainter. */
@@ -93,11 +96,25 @@ function QueueCard({
   // Each hint sits on the trailing edge, so it stays on stage as the card leaves.
   // They are fully lit exactly where a slow release would commit, and dim when the card is far enough
   // out but being pulled back, so the card itself says what letting go would do.
-  const intent = useMotionValue(1);
-  const hint = (distance: number, strength: number) =>
-    Math.min(1, Math.max(0, (distance - HINT_START) / (threshold() - HINT_START))) * strength;
-  const doneHint = useTransform([x, intent], ([position, strength]: number[]) => hint(position, strength));
-  const laterHint = useTransform([x, intent], ([position, strength]: number[]) => hint(-position, strength));
+  const commitment = useMotionValue(0);
+  const committedTo = useRef(0);
+  // The same value as state, for colour: the accent is kept for a release that would commit.
+  const [committed, setCommitted] = useState(0);
+  const hint = (distance: number, committed: number) => {
+    const reach = Math.min(1, Math.max(0, (distance - HINT_START) / (threshold() - HINT_START))) * HINT_STAYING;
+    return reach + Math.max(0, committed) * (1 - reach);
+  };
+  const doneHint = useTransform([x, commitment], ([position, committed]: number[]) => hint(position, committed));
+  const laterHint = useTransform([x, commitment], ([position, committed]: number[]) => hint(-position, -committed));
+  /** Tells the hints what letting go would do: 1 for done, -1 for later, 0 for staying. Eased, as the outcome can flicker in a slow flick. */
+  const showOutcome = (outcome: TriageOutcome) => {
+    const target = outcome === "done" ? 1 : outcome === "later" ? -1 : 0;
+    if (target === committedTo.current) return;
+    committedTo.current = target;
+    setCommitted(target);
+    if (reduceMotion) commitment.set(target);
+    else animate(commitment, target, { duration: HINT_EASE_SECONDS });
+  };
   const travel = useRef<AnimationPlaybackControls | null>(null);
   const gesture = useRef<{
     pointerId: number;
@@ -131,6 +148,7 @@ function QueueCard({
 
   const goHome = (velocity: number) => {
     travel.current?.stop();
+    showOutcome("return");
     if (x.get() === 0) return onLive(REST);
     onLive({ ...REST, phase: reduceMotion ? "idle" : "returning" });
     travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : { ...spring.default, velocity });
@@ -144,6 +162,7 @@ function QueueCard({
   const flightAction = flight?.action ?? null;
   useEffect(() => {
     if (gesture.current) return;
+    showOutcome(flight?.action ?? "return");
     if (flight) {
       if (reduceMotion) return;
       travel.current?.stop();
@@ -200,7 +219,7 @@ function QueueCard({
         // Without travel, a committed card has left once it has faded.
         if (reduceMotion && flightRef.current) exitedRef.current();
       }}
-      className={`absolute left-1/2 top-3 -ml-[136px] flex h-28 select-none flex-col justify-between rounded-lg border border-[hsl(var(--border))] bg-card p-4 ${
+      className={`absolute left-1/2 top-3 -ml-[136px] flex h-28 select-none flex-col justify-between rounded-lg border border-[hsl(var(--border))] bg-card p-4 dark:border-foreground/20 ${
         interactive ? "cursor-grab touch-pan-y shadow-sm active:cursor-grabbing" : "pointer-events-none"
       }`}
       // A drag must not start or extend a text selection elsewhere on the page.
@@ -221,7 +240,7 @@ function QueueCard({
           // Samples are the card's own position, so speed is what the card did, resistance included.
           samples: [{ t: event.timeStamp, x: x.get() }],
         };
-        intent.set(1);
+        showOutcome(engaged ? decide(x.get(), 0) : "return");
         onHold(true);
         if (flightRef.current) onCatch();
         if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome: decide(x.get(), 0), pulledBack: false });
@@ -234,6 +253,8 @@ function QueueCard({
           // Start the drag from here, so the card does not jump by the distance it waited.
           active.engaged = true;
           active.grabOffset = event.clientX;
+          // The wait before moving is not part of the throw, so it must not slow the measured speed.
+          active.samples = [{ t: event.timeStamp, x: 0 }];
         }
         x.set(resisted(event.clientX - active.grabOffset));
         active.samples.push({ t: event.timeStamp, x: x.get() });
@@ -242,7 +263,7 @@ function QueueCard({
         const report = (speed: number) => {
           const retreated = hasRetreated(active.reach, x.get());
           const outcome = decide(x.get(), speed, retreated);
-          intent.set(outcome === "return" && Math.abs(x.get()) >= threshold() ? 0.35 : 1);
+          showOutcome(outcome);
           onLive({
             phase: "dragging",
             velocity: speed,
@@ -270,10 +291,7 @@ function QueueCard({
         if (!active.engaged) return;
         const outcome = decide(x.get(), velocity, hasRetreated(active.reach, x.get()));
         if (outcome === "return") goHome(velocity);
-        else {
-          intent.set(1);
-          onRelease(outcome, velocity);
-        }
+        else onRelease(outcome, velocity);
       }}
       onPointerCancel={(event) => {
         // The browser took the gesture, usually to scroll the page: put the card back.
@@ -288,11 +306,19 @@ function QueueCard({
         {depth !== null && depth > 1 && !flight ? null : item.text}
       </p>
       <div aria-hidden="true" className="flex justify-between text-xs font-medium uppercase tracking-[0.08em]">
-        <motion.span style={{ opacity: doneHint }} className="text-accent">
+        <motion.span
+          data-hint="done"
+          style={{ opacity: doneHint }}
+          className={`transition-colors duration-100 ${committed === 1 ? "text-accent" : "text-muted-foreground"}`}
+        >
           Done
         </motion.span>
         {/* No hint for an outcome that is not on offer. */}
-        <motion.span style={{ opacity: laterHint }} className={`text-muted-foreground ${canLater ? "" : "invisible"}`}>
+        <motion.span
+          data-hint="later"
+          style={{ opacity: laterHint }}
+          className={`transition-colors duration-100 ${committed === -1 ? "text-foreground" : "text-muted-foreground"} ${canLater ? "" : "invisible"}`}
+        >
           Later
         </motion.span>
       </div>
@@ -399,7 +425,11 @@ export function TriageStudy() {
         ? `${Math.round(live.velocity)} px/s · pulled back · returns`
         : `${Math.round(live.velocity)} px/s → ${Math.round(live.landing)} px · ${live.outcome === "return" ? "returns" : live.outcome}`
       : live.phase === "leaving"
-        ? `thrown ${live.outcome} at ${Math.round(live.velocity)} px/s`
+        ? live.velocity === 0
+          ? live.outcome === "done"
+            ? "done"
+            : "moved to later"
+          : `thrown ${live.outcome} at ${Math.round(live.velocity)} px/s`
         : live.phase === "returning"
           ? "returning · can be caught"
           : focus
@@ -479,7 +509,7 @@ export function TriageStudy() {
           Undo
         </motion.button>
       </div>
-      <div className="mt-3 text-center">
+      <div className="mt-3 flex justify-center">
         <Readout>{readout}</Readout>
       </div>
       <span className="sr-only" aria-live="polite">

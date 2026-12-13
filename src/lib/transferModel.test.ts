@@ -18,7 +18,11 @@ test("only the receipt completes a transfer", () => {
   const uploaded = run([{ type: "send" }, upload]);
   assert.equal(uploaded.phase, "verifying");
   assert.equal(transferStepsDone(uploaded), 2);
-  const done = run([{ type: "receipt", attempt: 1 }], uploaded);
+  // Issued is not delivered either: the receipt has to reach the phone.
+  const issued = run([{ type: "receipt", attempt: 1 }], uploaded);
+  assert.equal(issued.phase, "returning");
+  assert.equal(transferStepsDone(issued), 2);
+  const done = run([{ type: "receipt-landed", attempt: 1 }], issued);
   assert.equal(done.phase, "received");
   assert.equal(transferStepsDone(done), 4);
 });
@@ -26,7 +30,9 @@ test("only the receipt completes a transfer", () => {
 test("an offline Mac leaves the upload waiting until it returns", () => {
   const waiting = run([{ type: "mac", online: false }, { type: "send" }, upload]);
   assert.equal(waiting.phase, "waiting");
-  assert.match(transferStatus(waiting).detail, /Mac is offline/);
+  // The phone has no way to know why: it only knows no receipt has come.
+  assert.match(transferStatus(waiting).detail, /No receipt from the Mac yet/);
+  assert.equal(transferStatus(waiting).detail, transferStatus(run([{ type: "send" }, upload])).detail);
   assert.equal(run([{ type: "mac", online: true }], waiting).phase, "verifying");
 });
 
@@ -51,7 +57,9 @@ test("a receipt the offline phone cannot hear is held until it reconnects", () =
   assert.equal(held.phase, "waiting");
   assert.equal(held.receiptHeld, true);
   assert.match(transferStatus(held).detail, /phone is offline/);
-  assert.equal(run([{ type: "mac", online: false }, { type: "phone", online: true }], held).phase, "received");
+  const back = run([{ type: "mac", online: false }, { type: "phone", online: true }], held);
+  assert.equal(back.phase, "returning");
+  assert.equal(run([{ type: "receipt-landed", attempt: 1 }], back).phase, "received");
 });
 
 test("an offline phone never reports on the Mac", () => {
@@ -96,4 +104,13 @@ test("a package the Mac has taken stays at the Mac when it drops off mid-check",
   assert.equal(dropped.phase, "waiting");
   assert.deepEqual(transferLink(dropped), { note: 1, receipt: null });
   assert.equal(run([{ type: "mac", online: true }], dropped).phase, "verifying");
+});
+
+test("a phone that drops off while the receipt is on its way does not receive it", () => {
+  const returning = run([{ type: "send" }, upload, { type: "receipt", attempt: 1 }]);
+  const dropped = run([{ type: "phone", online: false }], returning);
+  assert.equal(dropped.phase, "waiting");
+  assert.equal(dropped.receiptHeld, true);
+  assert.equal(run([{ type: "receipt-landed", attempt: 1 }], dropped).phase, "waiting");
+  assert.equal(transferStepsDone(dropped), 2);
 });
