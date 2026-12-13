@@ -4,6 +4,7 @@ import { useEffect, useReducer, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
+import { useHydrated } from "@/lib/useHydrated";
 import {
   TRANSFER_STEPS,
   initialTransfer,
@@ -55,6 +56,7 @@ export function TransferStudy() {
   const { phase, attempt, receiptFromRelay } = state;
   const [slow, setSlow] = useState(false);
   const [plain, setPlain] = useState(false);
+  const hydrated = useHydrated();
   // Only the two crossings of the link are slowed: they are the part too quick to watch.
   const travelMs = shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS * (slow ? SLOW_FACTOR : 1);
 
@@ -98,8 +100,8 @@ export function TransferStudy() {
         headline: "Sent",
         detail:
           phase === "received"
-            ? "The upload finished, so the plain version never checked. Try it with the Mac offline."
-            : "The upload finished, so the plain version says done. Compare the Mac.",
+            ? "It happened to be right this time. Start over with the Mac offline."
+            : "The upload finished, so this version says done. Compare the Mac.",
       }
     : transferStatus(state);
   // It ticks what it did itself and claims nothing about the Mac: it never asks.
@@ -131,7 +133,7 @@ export function TransferStudy() {
             label="Slow motion"
             pressed={slow}
             onChange={setSlow}
-            explains={shouldReduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "The hand-over to the Mac and the receipt's trip back play four times slower."}
+            explains={hydrated && shouldReduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "The hand-over to the Mac and the receipt's trip back play four times slower."}
           />
           <StudyToggle
             label="Plain version"

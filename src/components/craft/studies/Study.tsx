@@ -90,17 +90,20 @@ export function StudyToggle({
         aria-describedby={explanation}
         onClick={() => onChange(!pressed)}
         // The label sits at the foot of its 44px target, close to the line that explains it.
-        className={`inline-flex min-h-11 items-end gap-2 rounded-sm bg-background pb-1.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        className={`inline-flex min-h-11 items-end rounded-sm pb-1.5 text-xs transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
           pressed ? "text-foreground" : "text-muted-foreground hover:text-foreground"
         }`}
       >
-        <span
-          aria-hidden="true"
-          className={`mb-1 h-2 w-2 rounded-[2px] border transition-colors duration-150 ${
-            pressed ? "border-foreground bg-foreground" : "border-muted-foreground/60"
-          }`}
-        />
-        {label}
+        {/* Only the label is opaque: the empty top of the target must not hide what passes behind it. */}
+        <span className="inline-flex items-center gap-2 bg-background">
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-[2px] border transition-colors duration-150 ${
+              pressed ? "border-foreground bg-foreground" : "border-muted-foreground/60"
+            }`}
+          />
+          {label}
+        </span>
       </button>
       <p id={explanation} className="w-fit bg-background pb-1 text-xs text-muted-foreground">
         {explains}

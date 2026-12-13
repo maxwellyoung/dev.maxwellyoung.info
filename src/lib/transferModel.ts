@@ -159,8 +159,8 @@ export function transferStatus(state: TransferState): { headline: string; detail
       return {
         headline: "Upload interrupted",
         detail: state.phoneOnline
-          ? "The phone went offline. The original is safe; Retry starts the upload again."
-          : "The phone is offline. The original is safe; once it is back, Retry starts the upload again.",
+          ? "The original is safe. Retry starts the upload again."
+          : "The original is safe. Retry once the phone is back.",
       };
     case "waiting":
     case "delivering":

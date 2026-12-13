@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { rubberBand, rubberBandInverse, NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
+import { resistLeft, rubberBand, rubberBandInverse, NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
 
 test("a short flick commits where a slow short drag returns", () => {
   assert.equal(decideTriage(30, 900, 120), "done");
@@ -145,4 +145,20 @@ test("resistance can be undone exactly, so a resisting card is caught where it i
   for (const pull of [0, 12, 100, 350, 800]) {
     assert.ok(Math.abs(rubberBandInverse(rubberBand(pull, 240), 240) - pull) < 1e-6);
   }
+});
+
+test("the last card resists from where it was picked up and never passes the limit", () => {
+  // From rest it is the plain rubber band.
+  assert.equal(resistLeft(-200, 0, 240), -rubberBand(200, 240));
+  assert.equal(resistLeft(80, 0, 240), 80);
+  // Caught on its way back: home is one to one, with no jump at the catch.
+  assert.equal(resistLeft(-209, -209, 240), -209);
+  assert.equal(resistLeft(-109, -209, 240), -109);
+  assert.equal(resistLeft(91, -209, 240), 91);
+  // Further out it resists inside the room that is left.
+  const out = resistLeft(-1209, -209, 240);
+  assert.ok(out < -209 && out > -240);
+  // Already past the limit: it goes no further.
+  assert.equal(resistLeft(-500, -300, 240), -300);
+  assert.equal(resistLeft(-200, -300, 240), -200);
 });
