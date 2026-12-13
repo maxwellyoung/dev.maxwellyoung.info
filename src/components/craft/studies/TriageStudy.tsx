@@ -574,6 +574,8 @@ export function TriageStudy() {
     } else {
       setEntering({ id: last.item.id, from: last.action });
       bump(last.item.id);
+      // It is on its way in from the first frame, so the readout says so from the first frame.
+      if (!reduceMotion) setLive({ ...REST, phase: "returning" });
     }
     setAnnouncement(`Brought back: ${last.item.text}.`);
   };
