@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
-import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubStep, scrubTier, settleAtEnd } from "@/lib/scrub";
+import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubRateAlong, scrubStep, scrubTier, settleAtEnd } from "@/lib/scrub";
 import { Readout, Study, StudyToggle, useSamePress } from "./Study";
 
 // How long playback may stay silent before the readout admits it is waiting.
@@ -179,6 +179,8 @@ export function ScrubStudy() {
   const drag = useRef<{
     pointerId: number;
     lastX: number;
+    /** Distance from the track at the last step, so a move across a rate boundary is charged for both sides. */
+    lastAway: number;
     position: number;
     overshoot: number;
     before: { position: number; playing: boolean; fine: boolean; loading: boolean };
@@ -294,7 +296,10 @@ export function ScrubStudy() {
     setFine(keepsFine && landing < DURATION);
     // A tap beside the playhead was first heard at the playhead; let the place it went to be heard too.
     if (!cancelled && landing !== gesture.position && !gesture.before.playing && !plain) sound.grain(landing);
-    if (gesture.before.playing && landing < DURATION) playFrom(landing);
+    if (gesture.before.playing && landing < DURATION) {
+      setStillLoading(gesture.before.loading);
+      playFrom(landing);
+    }
     else setMode(landing >= DURATION ? "ended" : "paused");
   };
 
@@ -314,6 +319,11 @@ export function ScrubStudy() {
   const fraction = position / DURATION;
   // Sound takes a frame or two to start even from a loaded clip. Only a real wait is called loading.
   const [waiting, setWaiting] = useState(false);
+  // A scrub made while the clip was still loading hands back to a clip that is still loading: no second grace period.
+  const [stillLoading, setStillLoading] = useState(false);
+  useEffect(() => {
+    if (mode !== "playing" || audible) setStillLoading(false);
+  }, [mode, audible]);
   useEffect(() => {
     if (mode !== "playing" || audible) return setWaiting(false);
     const timer = setTimeout(() => setWaiting(true), LOADING_AFTER_MS);
@@ -321,7 +331,7 @@ export function ScrubStudy() {
   }, [mode, audible]);
   const stateText =
     // A press that has not moved is not yet a scrub, so it reads as whatever it interrupted.
-    mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : atEnd ? "ended" : drag.current?.before.loading ? "loading" : drag.current?.before.playing ? "playing" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
+    mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : atEnd ? "ended" : drag.current?.before.loading ? "loading" : drag.current?.before.playing ? "playing" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting || stillLoading ? "loading" : "playing") : mode;
   const clock = hundredths ? formatClockFine(position) : formatClock(position, true);
 
   return (
@@ -406,6 +416,7 @@ export function ScrubStudy() {
             drag.current = {
               pointerId: event.pointerId,
               lastX: event.clientX,
+              lastAway: plain ? 0 : event.clientY - (rect.top + rect.height / 2),
               position: start,
               overshoot: 0,
               before,
@@ -436,8 +447,9 @@ export function ScrubStudy() {
             const away = plain ? 0 : event.clientY - (rect.top + rect.height / 2);
             const tier = scrubTier(away);
             setPull(away);
-            const step = scrubStep(gesture.position, gesture.overshoot, event.clientX - gesture.lastX, rect.width, DURATION, tier.rate);
+            const step = scrubStep(gesture.position, gesture.overshoot, event.clientX - gesture.lastX, rect.width, DURATION, scrubRateAlong(gesture.lastAway, away));
             gesture.lastX = event.clientX;
+            gesture.lastAway = away;
             if (step.position !== gesture.position && !plain) sound.grain(step.position);
             gesture.position = step.position;
             gesture.overshoot = step.overshootPx;
@@ -579,7 +591,7 @@ export function ScrubStudy() {
           plain || sound.running || dragging ? "invisible" : ""
         }`}
       >
-        The first scrub can be silent. The next one sounds.
+        The first scrub can be silent. Lift and scrub again.
       </p>
       <span className="sr-only" aria-live="polite">
         {mode === "unavailable" ? "Audio could not be played." : ""}

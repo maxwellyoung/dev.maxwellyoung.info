@@ -25,7 +25,7 @@ const decisionRows = [
 ];
 
 const curveRows = [
-  { name: "out", use: "the scrubber track settling, switch thumbs", value: "cubic-bezier(0.23, 1, 0.32, 1)" },
+  { name: "out", use: "the scrubber track settling, switch thumbs, card hints", value: "cubic-bezier(0.23, 1, 0.32, 1)" },
   { name: "in-out", use: "the note and the receipt crossing the transfer link", value: "cubic-bezier(0.77, 0, 0.175, 1)" },
   { name: "standard", use: "colour on buttons, toggles and links", value: "cubic-bezier(0.4, 0, 0.2, 1)" },
 ];

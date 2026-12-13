@@ -17,6 +17,27 @@ export function scrubTier(distanceFromTrack: number) {
   return SCRUB_TIERS.find((tier) => distance <= tier.within) ?? SCRUB_TIERS[SCRUB_TIERS.length - 1];
 }
 
+/**
+ * The rate for a move whose distance from the track went from one value to another. A move that
+ * crosses a boundary is charged each rate for the part of it spent there, so where a drag lands
+ * does not depend on how many pointer events it happened to arrive in.
+ */
+export function scrubRateAlong(fromDistance: number, toDistance: number) {
+  const a = Math.abs(fromDistance);
+  const b = Math.abs(toDistance);
+  // Across the track itself, the path runs in to it and out again.
+  const spans = Math.sign(fromDistance) * Math.sign(toDistance) < 0 ? [[0, a], [0, b]] : [[Math.min(a, b), Math.max(a, b)]];
+  const length = spans.reduce((sum, [lo, hi]) => sum + hi - lo, 0);
+  if (length === 0) return scrubTier(b).rate;
+  let weighted = 0;
+  let from = 0;
+  for (const tier of SCRUB_TIERS) {
+    for (const [lo, hi] of spans) weighted += Math.max(0, Math.min(hi, tier.within) - Math.max(lo, from)) * tier.rate;
+    from = tier.within;
+  }
+  return weighted / length;
+}
+
 const MAX_OVERSHOOT_PX = 8;
 const OVERSHOOT_RESISTANCE = 0.25;
 

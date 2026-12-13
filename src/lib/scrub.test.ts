@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatClock, formatClockFine, scrubStep, scrubTier, settleAtEnd } from "./scrub";
+import { formatClock, formatClockFine, scrubRateAlong, scrubStep, scrubTier, settleAtEnd } from "./scrub";
 
 test("scrub rate falls as the pointer leaves the track", () => {
   assert.equal(scrubTier(0).rate, 1);
@@ -48,4 +48,20 @@ test("a position the clock would show as the end is the end", () => {
   // In hundredths the clock can tell them apart, so only the last half hundredth settles.
   assert.equal(settleAtEnd(17.979, 18, true), 17.979);
   assert.equal(settleAtEnd(17.996, 18, true), 18);
+});
+
+test("a move across a rate boundary is charged each rate for its own part", () => {
+  assert.equal(scrubRateAlong(10, 30), 1);
+  assert.equal(scrubRateAlong(60, 60), 0.5);
+  // 20 to 60: half the way at full speed, half at half speed.
+  assert.equal(scrubRateAlong(20, 60), 0.75);
+  assert.equal(scrubRateAlong(60, 20), 0.75);
+  assert.equal(scrubRateAlong(-20, -60), 0.75);
+  // Through the track and out the other side, all inside the first tier.
+  assert.equal(scrubRateAlong(-20, 30), 1);
+  // One move or many, the same path moves the playhead the same amount.
+  const whole = scrubRateAlong(0, 160) * 160;
+  let parts = 0;
+  for (let y = 0; y < 160; y += 16) parts += scrubRateAlong(y, y + 16) * 16;
+  assert.ok(Math.abs(whole - parts) < 1e-9);
 });
