@@ -212,10 +212,10 @@ export function TransferStudy() {
       <div aria-hidden="true" className="mt-5">
         <p className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
           <span className="whitespace-nowrap font-medium uppercase tracking-[0.08em]">Where it actually is</span>
-          {/* The ring is named only while it is stopped somewhere, which is when it needs explaining.
+          {/* The ring is named while it is out: on its way back, or stopped somewhere along it.
               Short enough to share the line at 320px, so its arrival moves nothing below it. */}
           <span className="whitespace-nowrap">
-            {state.receiptHeld ? "Receipt at the relay" : state.receiptAtMac ? "Receipt at the Mac" : ""}
+            {state.receiptHeld ? "Receipt at the relay" : state.receiptAtMac ? "Receipt at the Mac" : phase === "returning" ? "Receipt returning" : ""}
           </span>
         </p>
         <div data-link-row className="relative mx-1 mt-3 h-2">

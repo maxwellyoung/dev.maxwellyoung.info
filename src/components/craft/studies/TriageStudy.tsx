@@ -403,7 +403,12 @@ function QueueCard({
         // never a new decision, and taking it back out from anywhere along the way is.
         if (active.heading === "home" && !active.moved) {
           const from = Math.sign(active.caughtAt);
-          if (from * x.get() >= 0 && from * x.get() < from * active.caughtAt) active.caughtAt = x.get();
+          if (from * x.get() >= 0 && from * x.get() < from * active.caughtAt) {
+            active.caughtAt = x.get();
+            // How far out it had been before is no longer a pull back to measure against: a
+            // flick back out from here counts like any other.
+            active.reach = trackReach(NO_REACH, x.get());
+          }
         }
         if (hasLeftCatch(active.heading, active.caughtAt, x.get(), DRAG_SLOP)) active.moved = true;
         active.samples.push({ t: event.timeStamp, x: x.get() });
@@ -597,7 +602,9 @@ export function TriageStudy() {
   // themselves, so two cards leaving at once cannot each think the other is still going.
   // While more than one is going, it describes the newest of those still in the air, not the last one thrown.
   const newest = flightList.reduce<Flight | null>((latest, flight) => (latest && latest.order > flight.order ? latest : flight), null);
-  const shown = live.phase !== "leaving" ? live : newest ? { ...live, velocity: newest.velocity, outcome: newest.action } : REST;
+  // Once the last throw has gone, a card still coming home in front is what there is to describe.
+  const settled: Live = focus && homing[focus.id] ? { ...REST, phase: "returning" } : REST;
+  const shown = live.phase !== "leaving" ? live : newest ? { ...live, velocity: newest.velocity, outcome: newest.action } : settled;
   // Slowed down, there is time to catch a card on its way out, so the readout says so.
   const catchable = slow && !reduceMotion ? " · can be caught" : "";
   const readout =
@@ -631,7 +638,7 @@ export function TriageStudy() {
       title="Throw, catch, undo"
       source="Holdspace"
       href="https://apps.apple.com/nz/app/holdspace/id6758010909"
-      note="Throw the card in focus right when it is done, left to see it later; the rest wait behind it. Where it would land at its release speed decides the outcome, so a flick counts as much as a long drag; pull back before letting go and it stays. A moving card can be caught without a jump, and anything can be undone."
+      note="Throw the card in focus right when it is done, left to see it later; the rest wait behind it. Where it would land at its release speed decides the outcome, so a flick counts as much as a long drag; pull back before letting go and it stays. Anything can be undone, and a card on its way back can be caught without a jump."
       controls={
         <>
           <StudyToggle
