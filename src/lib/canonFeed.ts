@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-13",
-  "sourceSyncedAt": "2026-12-13T00:27:51.699Z",
+  "sourceSyncedAt": "2026-12-13T03:33:50.627Z",
   "totalWorks": 6090,
   "regionCount": 22,
   "regions": [
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-13T00:27:58.568Z",
-      "importAttemptAt": "2026-12-13T00:27:58.568Z",
+      "syncedAt": "2026-12-13T03:33:59.885Z",
+      "importAttemptAt": "2026-12-13T03:33:59.885Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -68,18 +68,23 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "steam:2492670",
+      "id": "steam:730",
       "verb": "playing",
       "medium": "game",
-      "title": "METAL GEAR SOLID 4: Guns of the Patriots - Master Collection Version",
-      "creator": "KONAMI",
+      "title": "Counter-Strike 2",
+      "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-10T01:56:55.000Z",
-      "syncedAt": "2026-12-13T00:27:53.032Z",
-      "importAttemptAt": "2026-12-13T00:27:53.032Z",
+      "activityAt": "2026-12-13T03:18:14.000Z",
+      "syncedAt": "2026-12-13T03:33:51.998Z",
+      "importAttemptAt": "2026-12-13T03:33:51.998Z",
       "syncStatus": "ok",
-      "href": "https://store.steampowered.com/app/2492670/"
+      "href": "https://store.steampowered.com/app/730/",
+      "art": {
+        "src": "/canon/playing.jpg",
+        "w": 240,
+        "h": 360
+      }
     },
     {
       "id": "applebooks:A34514D746DD2654D51B1FDEE419E199",
@@ -90,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-13T00:27:51.699Z",
-      "importAttemptAt": "2026-12-13T00:27:51.699Z",
+      "syncedAt": "2026-12-13T03:33:50.627Z",
+      "importAttemptAt": "2026-12-13T03:33:50.627Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -108,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Various Artists",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-13T00:27:52.200Z",
-      "syncedAt": "2026-12-13T00:27:52.228Z",
-      "importAttemptAt": "2026-12-13T00:27:52.228Z",
+      "activityAt": "2026-12-13T03:33:51.093Z",
+      "syncedAt": "2026-12-13T03:33:51.116Z",
+      "importAttemptAt": "2026-12-13T03:33:51.116Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Greensleeves%20Rhythm%20Album%20No.%2045%3A%20Coolie%20Dance%20Various%20Artists%202003",
       "art": {
