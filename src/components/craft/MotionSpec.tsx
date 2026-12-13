@@ -8,7 +8,7 @@ const springRows = [
 const decisionRows = [
   {
     question: "Should it move?",
-    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done, Later and Undo pressed from the keyboard still move the card, because where it went, or came back from, is the information. The transfer's marks cross the link however Send was pressed, for the same reason, and an action button pressed with Enter still dips and a switch still slides its thumb (150ms), which is its change of state.",
+    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done, Later and Undo pressed from the keyboard still move the card, because where it went, or came back from, is the information. The transfer's marks cross the link however Send was pressed, for the same reason, and an action button that stays enabled still dips on Enter and a switch still slides its thumb (150ms), which is its change of state.",
   },
   {
     question: "Why does it move?",
@@ -59,7 +59,7 @@ export function MotionSpec() {
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
           The order of these questions is Emil Kowalski&apos;s, from his{" "}
           <a
-            href="https://aiforui.dev/skills"
+            href="https://aiforui.dev/skills/emil-design-eng"
             target="_blank"
             rel="noreferrer"
             className="rounded-sm underline decoration-muted-foreground/40 underline-offset-4 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
@@ -87,8 +87,8 @@ export function MotionSpec() {
         <p className="text-sm text-muted-foreground leading-relaxed max-w-prose">
           Thrown and returning cards carry their release velocity into these springs. Three more
           are defined and unused: content does not animate in as you scroll. Slow motion in the
-          studies divides stiffness by sixteen and damping by four, which stretches the same
-          curve over four times as long.
+          queue divides stiffness by sixteen and damping by four, which stretches the same curve
+          over four times as long; in the transfer it makes each crossing four times as long.
         </p>
       </div>
 

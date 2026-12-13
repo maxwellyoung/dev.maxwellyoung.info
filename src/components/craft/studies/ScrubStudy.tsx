@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
 import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubStep, scrubTier } from "@/lib/scrub";
-import { Readout, Study, StudyToggle } from "./Study";
+import { Readout, Study, StudyToggle, oncePerPress } from "./Study";
 
 // How long playback may stay silent before the readout admits it is waiting.
 const LOADING_AFTER_MS = 150;
@@ -168,6 +168,9 @@ export function ScrubStudy() {
   // The paused clock keeps hundredths after a scrub that ended in the slow tiers.
   const [fine, setFine] = useState(false);
   const [overshoot, setOvershoot] = useState(0);
+  // A press becomes a scrub once it has moved. Until then it may be a tap, and a tap shows none
+  // of the scrub's furniture: no rate badge, no guide, and the hint stays where it is.
+  const [dragging, setDragging] = useState(false);
   // Focus given by a press is not keyboard focus, and must not draw the keyboard's ring.
   const [pointerFocus, setPointerFocus] = useState(false);
   // How far the pointer has been pulled above (negative) or below the track while scrubbing; only the distance matters.
@@ -202,6 +205,9 @@ export function ScrubStudy() {
     return () => observer.disconnect();
   }, [prefetch]);
   const pendingStart = useRef<number | null>(null);
+  // Where the current stretch of playback began. While it plays the slider reports this, not the
+  // moving clock: a value that changes ten times a second would be read out over the music.
+  const [playedFrom, setPlayedFrom] = useState(0);
 
   const playFrom = useCallback((from: number) => {
     const audio = audioRef.current;
@@ -211,6 +217,7 @@ export function ScrubStudy() {
     if (audio.readyState >= 1) audio.currentTime = start;
     else pendingStart.current = start;
     setPosition(start);
+    setPlayedFrom(start);
     setFine(false);
     setAudible(false);
     setMode("playing");
@@ -242,6 +249,7 @@ export function ScrubStudy() {
     setPosition(clamped);
     if (!keepFine) setFine(false);
     const audio = audioRef.current;
+    if (mode === "playing") setPlayedFrom(clamped);
     if (mode === "playing" && audio) {
       // A seek made before the file has loaded replaces the start that is waiting for it.
       if (audio.readyState >= 1) audio.currentTime = clamped;
@@ -256,14 +264,19 @@ export function ScrubStudy() {
     const gesture = drag.current;
     if (!gesture) return;
     drag.current = null;
+    setDragging(false);
     setOvershoot(0);
     // A cancelled scrub goes back where it was, and playback is about to take over a released one that was playing.
     if (cancelled || gesture.before.playing) sound.hush();
     // A press that never moved was a tap: it goes where it was pressed, even right beside the playhead.
-    const landing = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
-    setPosition(landing);
+    const released = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
     // A place found in the slow tiers keeps the precision it was found with.
-    setFine(cancelled ? gesture.before.fine : !gesture.tap && rate !== null && rate <= 0.25);
+    const keepsFine = cancelled ? gesture.before.fine : !gesture.tap && rate !== null && rate <= 0.25;
+    // Let go so close to the end that the clock would read the end, it is the end: the clock
+    // never says a clip is over while a press of Play would still run its last few milliseconds.
+    const landing = !cancelled && DURATION - released <= (keepsFine ? 0.005 : 0.05) ? DURATION : released;
+    setPosition(landing);
+    setFine(keepsFine);
     // A tap beside the playhead was first heard at the playhead; let the place it went to be heard too.
     if (!cancelled && landing !== gesture.position && !gesture.before.playing && !plain) sound.grain(landing);
     if (gesture.before.playing && landing < DURATION) playFrom(landing);
@@ -322,6 +335,7 @@ export function ScrubStudy() {
       <div className="flex items-center gap-4">
         <motion.button
           type="button"
+          onKeyDown={oncePerPress}
           onClick={() => {
             // Any press here is a gesture the browser accepts for starting audio, so scrubbing is ready after it.
             sound.arm();
@@ -345,9 +359,9 @@ export function ScrubStudy() {
           aria-label="Position in 1kiss"
           aria-valuemin={0}
           aria-valuemax={DURATION}
-          aria-valuenow={hundredths ? Math.round(position * 100) / 100 : Math.round(position * 10) / 10}
-          // The same precision as the clock on screen.
-          aria-valuetext={`${clock} of ${formatClock(DURATION)}`}
+          aria-valuenow={mode === "playing" ? Math.round(playedFrom * 10) / 10 : hundredths ? Math.round(position * 100) / 100 : Math.round(position * 10) / 10}
+          // The same precision as the clock on screen, and still while the clip plays.
+          aria-valuetext={mode === "playing" ? `Playing from ${formatClock(playedFrom, true)} of ${formatClock(DURATION)}` : `${clock} of ${formatClock(DURATION)}`}
           className={`relative h-16 min-w-0 flex-1 cursor-ew-resize touch-none select-none rounded-sm focus-visible:outline-none ${pointerFocus ? "" : "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"}`}
           onBlur={() => setPointerFocus(false)}
           // A scrub must not start or extend a text selection; focus is given by hand instead.
@@ -383,7 +397,10 @@ export function ScrubStudy() {
             const gesture = drag.current;
             if (!gesture || event.pointerId !== gesture.pointerId) return;
             const rect = event.currentTarget.getBoundingClientRect();
-            if (gesture.tap && Math.hypot(event.clientX - gesture.tap.x, event.clientY - gesture.tap.y) > TAP_SLOP) gesture.tap = null;
+            if (gesture.tap && Math.hypot(event.clientX - gesture.tap.x, event.clientY - gesture.tap.y) > TAP_SLOP) {
+              gesture.tap = null;
+              setDragging(true);
+            }
             // Still a tap: a few pixels of wobble must not move the playhead, or releasing would snap it back.
             if (gesture.tap) {
               gesture.lastX = event.clientX;
@@ -476,7 +493,7 @@ export function ScrubStudy() {
             >
             <span className="absolute inset-y-0 left-full w-px bg-foreground">
               {/* The current rate rides above the playhead, clear of a thumb pulling downward. */}
-              {mode === "scrubbing" && !plain && rate !== null ? (
+              {dragging && !plain && rate !== null ? (
                 <span
                   // Slides from left-aligned at the start to right-aligned at the end, so it never leaves the track.
                   className="absolute bottom-full left-0 mb-1 whitespace-nowrap rounded-sm bg-foreground px-1 py-px font-mono text-xs leading-4 text-background"
@@ -491,7 +508,7 @@ export function ScrubStudy() {
           {/* The slower rates as places: a line grows with the pull in either direction, and each mark it passes
               is a rate change. Always drawn below the track, where there is room for it.
               The line passes behind the page's text; the marks stay on top, so none is ever hidden. */}
-          {mode === "scrubbing" && !plain ? (
+          {dragging && !plain ? (
             <span
               data-scrub-guide
               aria-hidden="true"
@@ -524,7 +541,7 @@ export function ScrubStudy() {
       {/* One hint, for the input in hand. It steps aside during a scrub, when the rate marks need the space. */}
       <p
         className={`ml-[3.75rem] mt-1 w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:hidden ${
-          mode === "scrubbing" ? "invisible" : ""
+          dragging ? "invisible" : ""
         }`}
       >
         Keyboard: arrows move a second, Shift with arrows a tenth, Space plays.
@@ -532,7 +549,7 @@ export function ScrubStudy() {
       {/* True only until the sound is on; it keeps its line afterwards so nothing moves. */}
       <p
         className={`ml-[3.75rem] mt-1 hidden w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:block ${
-          plain || sound.running || mode === "scrubbing" ? "invisible" : ""
+          plain || sound.running || dragging ? "invisible" : ""
         }`}
       >
         If it is silent, lift and scrub again.

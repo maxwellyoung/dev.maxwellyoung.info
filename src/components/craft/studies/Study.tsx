@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useId, type ReactNode } from "react";
+import { useId, type KeyboardEvent, type ReactNode } from "react";
 
 /** Shared frame for a study: what it is, where it comes from, then the live demo. */
 export function Study({
@@ -61,6 +61,11 @@ export function Readout({ children }: { children: ReactNode }) {
     </p>
   );
 }
+
+/** A held key is one press, on a button as on the waveform: key repeat must not clear the queue. */
+export const oncePerPress = (event: KeyboardEvent<HTMLElement>) => {
+  if (event.repeat && (event.key === "Enter" || event.key === " ")) event.preventDefault();
+};
 
 export const studyButtonClass =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:text-muted-foreground aria-disabled:opacity-50 aria-disabled:hover:border-[hsl(var(--border))]";
