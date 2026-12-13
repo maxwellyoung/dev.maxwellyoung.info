@@ -29,7 +29,8 @@ function ConnectionSwitch({ device, online, onChange }: { device: string; online
       type="button"
       role="switch"
       aria-checked={online}
-      aria-label={`${device} online`}
+      // The name carries the word on show, so "click Offline" finds it by voice.
+      aria-label={`${device} connection: ${online ? "Online" : "Offline"}`}
       onClick={() => onChange(!online)}
       className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     >
@@ -115,6 +116,7 @@ export function TransferStudy() {
   const blocked = !restartable && (inFlight || (!state.phoneOnline && (phase === "interrupted" || state.notice === "no-connection")));
   const onMac = phase === "received" || phase === "returning" || state.receiptHeld || state.receiptAtMac;
   const cancellable = phase === "sending" || phase === "interrupted";
+  const resettable = !restartable && inFlight && phase !== "sending";
   const drawn = transferLink(state);
   // Under reduced motion the note does not ride the upload: it is at the phone until the upload
   // has finished, then at the relay. The bar and the percentage still show the progress.
@@ -201,7 +203,13 @@ export function TransferStudy() {
 
       {/* The whole picture, which neither device has: where the note is, and where its receipt is. */}
       <div aria-hidden="true" className="mt-5">
-        <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">Where it actually is</p>
+        <p className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
+          <span className="font-medium uppercase tracking-[0.08em]">Where it actually is</span>
+          {/* The ring is named only while it is stopped somewhere, which is when it needs explaining. */}
+          <span className="whitespace-nowrap">
+            {state.receiptHeld ? "Receipt held at the relay" : state.receiptAtMac ? "Receipt still at the Mac" : ""}
+          </span>
+        </p>
         <div data-link-row className="relative mx-1 mt-3 h-2">
           <span
             className={`absolute left-0 top-1/2 w-1/2 -translate-y-1/2 border-t ${state.phoneOnline ? "border-foreground/30" : "border-dashed border-muted-foreground/40"}`}
@@ -222,9 +230,11 @@ export function TransferStudy() {
           {/* The carriers reach a full link-width past the Mac when they are there; this window keeps
               that out of the page's width while leaving room for the marks at either end. */}
           <div className="absolute -inset-x-2 -inset-y-1 overflow-hidden">
+          {/* The original. It never leaves the phone: what travels is a copy. */}
+          <span data-link="original" className="absolute left-2 top-1/2 z-10 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
           <span
             key={phase === "saved" ? "resting" : `attempt-${attempt}`}
-            className={`absolute inset-x-2 top-1/2 h-0 motion-reduce:transition-none ${
+            className={`absolute inset-x-2 top-1/2 z-10 h-0 motion-reduce:transition-none ${
               phase === "sending" || phase === "waiting" ? "" : "transition-transform ease-in-out-strong"
             }`}
             // No duration without the transition: the note must follow the upload exactly, and go back at once.
@@ -265,11 +275,9 @@ export function TransferStudy() {
             <span
               data-link="receipt"
               // A ring, wider than the note, so the note still shows inside it while both are at the Mac.
-              // Clear while it shares the Mac's side with the note; filled once it has left the note
-              // behind, so a stop's tick does not show through it.
-              className={`absolute left-0 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent ${
-                state.receiptHeld || (phase === "returning" && receiptFromRelay) || phase === "received" ? "bg-background" : ""
-              }`}
+              // Filled, so the link and its ticks never show through it. Both notes are drawn above
+              // it, so it closes around the copy at the Mac and around the original at the phone.
+              className="absolute left-0 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background"
             />
           </span>
           </div>
@@ -319,13 +327,18 @@ export function TransferStudy() {
           {/* Always present, so the status beside it never moves and focus is never left on a button that has gone. */}
           <motion.button
             type="button"
-            className={studyButtonClass}
-            aria-disabled={!cancellable}
-            whileTap={shouldReduceMotion || !cancellable ? undefined : tap.press}
+            className={`${studyButtonClass} min-w-[5.5rem]`}
+            aria-disabled={!cancellable && !resettable}
+            whileTap={shouldReduceMotion || (!cancellable && !resettable) ? undefined : tap.press}
             transition={spring.snappy}
-            onClick={() => dispatch({ type: "cancel" })}
+            onClick={() => {
+              if (resettable) dispatch({ type: "another" });
+              else dispatch({ type: "cancel" });
+            }}
           >
-            Cancel
+            {/* An upload can be cancelled. Once it has ended there is nothing to cancel, only this
+                demonstration to put back, so a wait on an absent Mac is never a dead end. */}
+            {resettable ? "Reset" : "Cancel"}
           </motion.button>
         </div>
         <p className="min-w-0 flex-1 basis-56 text-sm">
