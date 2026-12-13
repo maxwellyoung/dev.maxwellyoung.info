@@ -9,6 +9,8 @@ import {
   hasLeftCatch,
   hasRetreated,
   heldOutcome,
+  rubberBand,
+  rubberBandInverse,
   isReversing,
   projectLanding,
   releaseVelocity,
@@ -52,7 +54,8 @@ const STILL_MS = 80;
 // A card that would stay shows its hint only faintly, however far out it is held.
 const HINT_STAYING = 0.4;
 const HINT_EASE_SECONDS = 0.1;
-const LAST_CARD_RESISTANCE = 0.35;
+// The furthest the last card can be pulled towards an outcome it does not have.
+const LAST_CARD_LIMIT = 240;
 const SLOW_FACTOR = 4;
 
 /** Where a card sits in the stack: 0 is in focus, each step back is lower and smaller. */
@@ -167,8 +170,8 @@ function QueueCard({
   };
 
   // With nothing else waiting the last card cannot go left, and it resists being taken there.
-  const resisted = (raw: number) => (raw < 0 && !canLater ? raw * LAST_CARD_RESISTANCE : raw);
-  const unresisted = (position: number) => (position < 0 && !canLater ? position / LAST_CARD_RESISTANCE : position);
+  const resisted = (raw: number) => (raw < 0 && !canLater ? -rubberBand(-raw, LAST_CARD_LIMIT) : raw);
+  const unresisted = (position: number) => (position < 0 && !canLater ? -rubberBandInverse(-position, LAST_CARD_LIMIT) : position);
 
   const goHome = (velocity: number) => {
     travel.current?.stop();
@@ -225,6 +228,25 @@ function QueueCard({
     },
     [],
   );
+
+  // Escape gives a held card up, as it does a scrub: the card goes back and nothing is decided.
+  const cancelRef = useRef<() => void>(() => undefined);
+  useEffect(() => {
+    cancelRef.current = () => {
+      if (!gesture.current) return;
+      gesture.current = null;
+      onHold(false);
+      clearTimeout(stillTimer.current);
+      goHome(0);
+    };
+  });
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && gesture.current) cancelRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const interactive = depth === 0 || flight !== null;
   const pose = flight ? { y: 0, scale: 1, opacity: reduceMotion ? 0 : 1 } : stackPose(depth ?? 0);
@@ -304,6 +326,8 @@ function QueueCard({
         active.samples.push({ t: event.timeStamp, x: x.get() });
         if (active.samples.length > 12) active.samples.shift();
         active.reach = trackReach(active.reach, x.get());
+        // Carried further and then clearly brought back is a change of mind, whatever the card was doing when caught.
+        if (hasRetreated(active.reach, x.get())) active.moved = true;
         const report = (speed: number) => {
           const retreated = hasRetreated(active.reach, x.get());
           const outcome = heldOutcome(active.heading, active.moved, decide(x.get(), speed, retreated));
@@ -313,7 +337,8 @@ function QueueCard({
             velocity: speed,
             landing: plain ? x.get() : projectLanding(x.get(), speed),
             outcome,
-            pulledBack: !plain && (retreated || isReversing(x.get(), speed)),
+            // Said only when it is also what will happen.
+            pulledBack: !plain && outcome === "return" && (retreated || isReversing(x.get(), speed)),
           });
         };
         report(releaseVelocity(active.samples));
@@ -339,11 +364,7 @@ function QueueCard({
       }}
       onPointerCancel={(event) => {
         // The browser took the gesture, usually to scroll the page: put the card back.
-        if (event.pointerId !== gesture.current?.pointerId) return;
-        gesture.current = null;
-        onHold(false);
-        clearTimeout(stillTimer.current);
-        goHome(0);
+        if (event.pointerId === gesture.current?.pointerId) cancelRef.current();
       }}
     >
       <p className={`text-sm leading-snug ${depth === 0 || flight ? "text-foreground" : "text-muted-foreground"}`}>
@@ -498,7 +519,7 @@ export function TriageStudy() {
             label="Slow motion"
             pressed={slow}
             onChange={setSlow}
-            explains="Springs play four times slower. The hand is not slowed."
+            explains={reduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "Springs play four times slower. The hand is not slowed."}
           />
           <StudyToggle
             label="Plain version"

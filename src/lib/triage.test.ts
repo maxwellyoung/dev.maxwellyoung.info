@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
+import { rubberBand, rubberBandInverse, NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
 
 test("a short flick commits where a slow short drag returns", () => {
   assert.equal(decideTriage(30, 900, 120), "done");
@@ -128,4 +128,21 @@ test("a caught card taken against its heading is a new drag", () => {
   assert.equal(hasLeftCatch("done", 300, 292, 6), true);
   assert.equal(hasLeftCatch("done", 300, 298, 6), false);
   assert.equal(hasLeftCatch("later", -300, -292, 6), true);
+});
+
+test("past a boundary, the more it is pulled the less it moves", () => {
+  const steps = [100, 200, 300, 400, 500].map((pull) => rubberBand(pull, 240));
+  for (let index = 1; index < steps.length; index += 1) {
+    assert.ok(steps[index] > steps[index - 1]);
+    // Each further hundred pixels of pull buys less travel than the one before.
+    if (index > 1) assert.ok(steps[index] - steps[index - 1] < steps[index - 1] - steps[index - 2]);
+  }
+  assert.ok(rubberBand(100000, 240) < 240);
+  assert.equal(rubberBand(0, 240), 0);
+});
+
+test("resistance can be undone exactly, so a resisting card is caught where it is", () => {
+  for (const pull of [0, 12, 100, 350, 800]) {
+    assert.ok(Math.abs(rubberBandInverse(rubberBand(pull, 240), 240) - pull) < 1e-6);
+  }
 });

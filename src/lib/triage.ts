@@ -110,3 +110,17 @@ export function releaseVelocity(samples: readonly { t: number; x: number }[], wi
   const elapsed = last.t - first.t;
   return elapsed > 0 ? ((last.x - first.x) / elapsed) * 1000 : 0;
 }
+
+/**
+ * Resistance past a boundary: the further the pull, the less each extra pixel moves, and the
+ * card never passes `limit`. `rubberBandInverse` is its exact inverse, so a card caught while
+ * resisting can be picked up without a jump.
+ */
+export function rubberBand(distance: number, limit: number, stiffness = 0.55) {
+  return (1 - 1 / ((distance * stiffness) / limit + 1)) * limit;
+}
+
+export function rubberBandInverse(moved: number, limit: number, stiffness = 0.55) {
+  const fraction = Math.min(moved / limit, 0.999);
+  return (limit / stiffness) * (1 / (1 - fraction) - 1);
+}

@@ -281,7 +281,7 @@ export function ScrubStudy() {
           label="Plain version"
           pressed={plain}
           onChange={setPlain}
-          explains="One rate wherever the pointer goes, and no sound."
+          explains="One rate wherever the pointer goes, and no scrub sound."
         />
       }
     >
@@ -428,13 +428,17 @@ export function ScrubStudy() {
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${(1 - fraction) * 100}% 0 0)` }}>
               <Bars className="bg-accent" />
             </div>
+            {/* The playhead rides the right edge of a carrier as wide as the track, so its position is
+                a transform. The carrier lies to the left of the track at the start and never reaches
+                past its right edge, so it cannot widen the page. */}
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 w-px bg-foreground"
-              style={{ left: `${fraction * 100}%` }}
+              className="pointer-events-none absolute inset-y-0 right-full w-full"
+              style={{ transform: `translateX(${fraction * 100}%)` }}
             >
+            <span className="absolute inset-y-0 left-full w-px bg-foreground">
               {/* The current rate rides above the playhead, clear of a thumb pulling downward. */}
-              {mode === "scrubbing" && rate !== null ? (
+              {mode === "scrubbing" && !plain && rate !== null ? (
                 <span
                   // Slides from left-aligned at the start to right-aligned at the end, so it never leaves the track.
                   className="absolute bottom-full left-0 mb-1 whitespace-nowrap rounded-sm bg-foreground px-1 py-px font-mono text-xs leading-4 text-background"
@@ -443,6 +447,7 @@ export function ScrubStudy() {
                   {rate}×
                 </span>
               ) : null}
+            </span>
             </span>
           </div>
           {/* The slower rates as places: a line grows with the pull in either direction, and each mark it passes
@@ -497,8 +502,8 @@ export function ScrubStudy() {
       <span className="sr-only" aria-live="polite">
         {mode === "unavailable" ? "Audio could not be played." : ""}
       </span>
-      {/* Room for the last rate mark, so it never lands beside the next study's heading. */}
-      <div aria-hidden="true" className="h-8" />
+      {/* Room for the last rate mark, so it never lands on the control below. */}
+      <div aria-hidden="true" className="h-12" />
     </Study>
   );
 }
