@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
@@ -13,7 +13,7 @@ import {
   transferStatus,
   transferStepsDone,
 } from "@/lib/transferModel";
-import { Study, StudyToggle, studyButtonClass } from "./Study";
+import { Study, StudyToggle, studyButtonClass, oncePerPress } from "./Study";
 
 const UPLOAD_MS = 2600;
 const VERIFY_MS = 1500;
@@ -116,7 +116,12 @@ export function TransferStudy() {
   const blocked = !restartable && (inFlight || (!state.phoneOnline && (phase === "interrupted" || state.notice === "no-connection")));
   const onMac = phase === "received" || phase === "returning" || state.receiptHeld || state.receiptAtMac;
   const cancellable = phase === "sending" || phase === "interrupted";
-  const resettable = !restartable && inFlight && phase !== "sending";
+  // Only a stalled transfer can be put back: the Mac is away, or the receipt is held somewhere.
+  // A send with nothing wrong never shows it.
+  const resettable = !restartable && phase === "waiting";
+  // What the second button said when the pointer went down on it. If the upload ends under a
+  // press, the release must not run an action the press never saw.
+  const pressedAs = useRef<"reset" | "cancel" | null>(null);
   const drawn = transferLink(state);
   // Under reduced motion the note does not ride the upload: it is at the phone until the upload
   // has finished, then at the relay. The bar and the percentage still show the progress.
@@ -204,10 +209,11 @@ export function TransferStudy() {
       {/* The whole picture, which neither device has: where the note is, and where its receipt is. */}
       <div aria-hidden="true" className="mt-5">
         <p className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
-          <span className="font-medium uppercase tracking-[0.08em]">Where it actually is</span>
-          {/* The ring is named only while it is stopped somewhere, which is when it needs explaining. */}
+          <span className="whitespace-nowrap font-medium uppercase tracking-[0.08em]">Where it actually is</span>
+          {/* The ring is named only while it is stopped somewhere, which is when it needs explaining.
+              Short enough to share the line at 320px, so its arrival moves nothing below it. */}
           <span className="whitespace-nowrap">
-            {state.receiptHeld ? "Receipt held at the relay" : state.receiptAtMac ? "Receipt still at the Mac" : ""}
+            {state.receiptHeld ? "Receipt at the relay" : state.receiptAtMac ? "Receipt at the Mac" : ""}
           </span>
         </p>
         <div data-link-row className="relative mx-1 mt-3 h-2">
@@ -231,7 +237,7 @@ export function TransferStudy() {
               that out of the page's width while leaving room for the marks at either end. */}
           <div className="absolute -inset-x-2 -inset-y-1 overflow-hidden">
           {/* The original. It never leaves the phone: what travels is a copy. */}
-          <span data-link="original" className="absolute left-2 top-1/2 z-10 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
+          <span data-link="original" className="absolute left-2 top-1/2 z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground" />
           <span
             key={phase === "saved" ? "resting" : `attempt-${attempt}`}
             className={`absolute inset-x-2 top-1/2 z-10 h-0 motion-reduce:transition-none ${
@@ -314,6 +320,7 @@ export function TransferStudy() {
         <div className="flex gap-2">
           <motion.button
             type="button"
+            onKeyDown={oncePerPress}
             className={`${studyButtonClass} min-w-[7.5rem]`}
             aria-disabled={blocked}
             whileTap={shouldReduceMotion || blocked ? undefined : tap.press}
@@ -327,13 +334,20 @@ export function TransferStudy() {
           {/* Always present, so the status beside it never moves and focus is never left on a button that has gone. */}
           <motion.button
             type="button"
+            onKeyDown={oncePerPress}
             className={`${studyButtonClass} min-w-[5.5rem]`}
             aria-disabled={!cancellable && !resettable}
             whileTap={shouldReduceMotion || (!cancellable && !resettable) ? undefined : tap.press}
             transition={spring.snappy}
+            onPointerDown={() => {
+              pressedAs.current = resettable ? "reset" : "cancel";
+            }}
             onClick={() => {
-              if (resettable) dispatch({ type: "another" });
-              else dispatch({ type: "cancel" });
+              const now = resettable ? "reset" : "cancel";
+              const pressed = pressedAs.current ?? now;
+              pressedAs.current = null;
+              if (pressed !== now) return;
+              dispatch(resettable ? { type: "another" } : { type: "cancel" });
             }}
           >
             {/* An upload can be cancelled. Once it has ended there is nothing to cancel, only this

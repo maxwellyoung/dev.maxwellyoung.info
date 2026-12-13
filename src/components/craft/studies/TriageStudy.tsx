@@ -19,7 +19,7 @@ import {
   type Reach,
   type TriageOutcome,
 } from "@/lib/triage";
-import { Readout, Study, StudyToggle, studyButtonClass } from "./Study";
+import { Readout, Study, StudyToggle, studyButtonClass, oncePerPress } from "./Study";
 
 type Item = { id: string; text: string };
 type Action = Exclude<TriageOutcome, "return">;
@@ -82,6 +82,7 @@ function QueueCard({
   stageWidth,
   onRelease,
   onCatch,
+  onFront,
   onExited,
   onLive,
   onHold,
@@ -103,6 +104,8 @@ function QueueCard({
   stageWidth: () => number;
   onRelease: (action: Action, velocity: number) => void;
   onCatch: () => void;
+  /** A card still coming home behind the one in focus has been picked up, and is in focus again. */
+  onFront: () => void;
   onExited: () => void;
   onLive: (live: Live) => void;
   /** Told the moment a pointer takes or lets go of the card, before any state has had time to render. */
@@ -271,7 +274,11 @@ function QueueCard({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const interactive = depth === 0 || flight !== null;
+  // A card still travelling home can be caught even after another has taken the focus from it
+  // (two undos in a row), and catching it puts it in focus.
+  const [away, setAway] = useState(false);
+  useEffect(() => x.on("change", (latest) => setAway(latest !== 0)), [x]);
+  const interactive = depth === 0 || flight !== null || (away && depth !== null);
   const pose = flight ? { y: 0, scale: 1, opacity: reduceMotion ? 0 : 1 } : stackPose(depth ?? 0);
 
   return (
@@ -320,7 +327,8 @@ function QueueCard({
         showOutcome(engaged ? outcome : "return");
         onHold(true);
         if (flightRef.current) onCatch();
-        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false, resisted: !canLater && x.get() < 0 });
+        else if (depth !== 0) onFront();
+        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false, resisted: false });
       }}
       onPointerMove={(event) => {
         const active = gesture.current;
@@ -343,6 +351,8 @@ function QueueCard({
         // As the card comes home the point it resists from comes with it, so a card brought
         // partway back and pushed out again resists at once, and from rest once it is there.
         if (raw > active.origin) active.origin = Math.min(0, raw);
+        // Resisting only while it is being taken further out than it was: coming home it follows the hand.
+        const resisting = !canLater && raw < active.origin;
         x.set(resisted(raw, active.origin));
         // A throw starts at the last moment the card was still, here as at the first move: a pause
         // mid-drag is not part of the flick that follows it. A twitch of a few pixels after the
@@ -367,7 +377,7 @@ function QueueCard({
             outcome,
             // Said only when it is also what will happen.
             pulledBack: !plain && outcome === "return" && (retreated || isReversing(x.get(), speed)),
-            resisted: !canLater && x.get() < 0,
+            resisted: resisting,
           });
         };
         report(releaseVelocity(active.samples));
@@ -594,6 +604,10 @@ export function TriageStudy() {
             stageWidth={stageWidth}
             onRelease={(action, velocity) => commit(item, action, velocity)}
             onCatch={() => catchFlight(item)}
+            onFront={() => {
+              toFront(item);
+              setAnnouncement(`Caught: ${item.text}.`);
+            }}
             onExited={() => exited(item)}
             onHold={(value) => {
               held.current = value;
@@ -612,6 +626,7 @@ export function TriageStudy() {
         {/* Three fixed slots, so nothing shifts and focus is never left on a button that has gone. */}
         <motion.button
           type="button"
+          onKeyDown={oncePerPress}
           className={`${studyButtonClass} min-w-[4.75rem]`}
           aria-disabled={!empty && !canLater}
           whileTap={reduceMotion || (!empty && !canLater) ? undefined : tap.press}
@@ -630,6 +645,7 @@ export function TriageStudy() {
         </motion.button>
         <motion.button
           type="button"
+          onKeyDown={oncePerPress}
           className={`${studyButtonClass} min-w-[4.75rem]`}
           aria-disabled={!focus}
           whileTap={reduceMotion || !focus ? undefined : tap.press}
@@ -640,6 +656,7 @@ export function TriageStudy() {
         </motion.button>
         <motion.button
           type="button"
+          onKeyDown={oncePerPress}
           className={`${studyButtonClass} min-w-[4.75rem]`}
           aria-disabled={history.length === 0}
           whileTap={reduceMotion || history.length === 0 ? undefined : tap.press}
