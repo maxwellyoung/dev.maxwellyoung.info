@@ -12,12 +12,41 @@ export function projectLanding(x: number, velocity: number) {
   return x + velocity * PROJECTION_SECONDS;
 }
 
-export function decideTriage(x: number, velocity: number, threshold: number): TriageOutcome {
+/** True when the card is being pulled back toward rest fast enough to mean it. */
+export function isReversing(x: number, velocity: number) {
+  return x !== 0 && Math.sign(velocity) === -Math.sign(x) && Math.abs(velocity) > REVERSAL_SPEED;
+}
+
+/**
+ * The path of a drag on one side of rest: how far out it has been, and how far back it has
+ * come since. A pull back is a change of mind however slowly it is made and however long the
+ * card is then held, which release velocity alone cannot see.
+ */
+export type Reach = { side: number; peak: number; trough: number };
+export const NO_REACH: Reach = { side: 0, peak: 0, trough: 0 };
+export const RETREAT_PX = 24;
+
+export function trackReach(reach: Reach, x: number): Reach {
+  const side = Math.sign(x);
+  const distance = Math.abs(x);
+  if (side === 0 || side !== reach.side) return { side, peak: distance, trough: distance };
+  if (distance > reach.peak) return { side, peak: distance, trough: distance };
+  // Heading out again after a pull back is a new decision to go; the earlier retreat no longer counts.
+  if (distance > reach.trough + RETREAT_PX) return { side, peak: distance, trough: distance };
+  return { side, peak: reach.peak, trough: Math.min(reach.trough, distance) };
+}
+
+export function hasRetreated(reach: Reach, x: number) {
+  return Math.sign(x) === reach.side && reach.peak - Math.abs(x) > RETREAT_PX;
+}
+
+export function decideTriage(x: number, velocity: number, threshold: number, retreated = false): TriageOutcome {
+  if (retreated) return "return";
   const landing = projectLanding(x, velocity);
   // Pulling back before letting go is a change of mind, however far the card travelled and
   // however briskly it is pulled: a firmer "no" must never turn into the opposite action.
   // A card that has actually been carried across the centre is no longer pulling back.
-  if (x !== 0 && Math.sign(velocity) === -Math.sign(x) && Math.abs(velocity) > REVERSAL_SPEED) return "return";
+  if (isReversing(x, velocity)) return "return";
   if (landing >= threshold) return "done";
   if (landing <= -threshold) return "later";
   return "return";
@@ -27,7 +56,16 @@ export function decideTriage(x: number, velocity: number, threshold: number): Tr
 export function releaseVelocity(samples: readonly { t: number; x: number }[], windowMs = 100) {
   if (samples.length < 2) return 0;
   const last = samples[samples.length - 1];
-  const first = samples.find((sample) => last.t - sample.t <= windowMs) ?? last;
+  // Only the final stretch in one direction counts: averaging across a turn would report
+  // an out-and-back as slow travel in the old direction and miss the change of mind.
+  let start = samples.length - 1;
+  const heading = Math.sign(last.x - samples[start - 1].x);
+  while (start > 0 && last.t - samples[start - 1].t <= windowMs) {
+    const step = Math.sign(samples[start].x - samples[start - 1].x);
+    if (step !== 0 && heading !== 0 && step !== heading) break;
+    start -= 1;
+  }
+  const first = samples[start];
   const elapsed = last.t - first.t;
   return elapsed > 0 ? ((last.x - first.x) / elapsed) * 1000 : 0;
 }

@@ -46,6 +46,8 @@ function useScrubSound(onReady: () => void) {
   const buffer = useRef<AudioBuffer | null>(null);
   const bytes = useRef<Promise<ArrayBuffer> | null>(null);
   const lastGrain = useRef(0);
+  const trailing = useRef<ReturnType<typeof setTimeout>>();
+  const grainRef = useRef<(position: number) => void>(() => undefined);
   const ready = useRef(onReady);
   useEffect(() => {
     ready.current = onReady;
@@ -83,8 +85,16 @@ function useScrubSound(onReady: () => void) {
     const audio = context.current;
     const clip = buffer.current;
     const now = performance.now();
+    clearTimeout(trailing.current);
     // A context the browser has not yet allowed to run would queue every slice and play them all at once later.
-    if (!audio || audio.state !== "running" || !clip || now - lastGrain.current < GRAIN_GAP_MS) return;
+    if (!audio || audio.state !== "running" || !clip) return;
+    const wait = GRAIN_GAP_MS - (now - lastGrain.current);
+    if (wait > 0) {
+      // Too soon for another slice. If no later move replaces it, this position is still heard,
+      // so the last sound is always from where the playhead stopped.
+      trailing.current = setTimeout(() => grainRef.current(position), wait);
+      return;
+    }
     lastGrain.current = now;
     const start = Math.min(Math.max(0, position), clip.duration - GRAIN_SECONDS);
     const source = audio.createBufferSource();
@@ -98,9 +108,21 @@ function useScrubSound(onReady: () => void) {
     source.connect(gain).connect(audio.destination);
     source.start(audio.currentTime, start, GRAIN_SECONDS);
   }, []);
+  useEffect(() => {
+    grainRef.current = grain;
+  }, [grain]);
 
-  useEffect(() => () => void context.current?.close(), []);
-  return { arm, grain, prefetch };
+  /** Drops a slice that is waiting its turn: the gesture it belonged to is over. */
+  const hush = useCallback(() => clearTimeout(trailing.current), []);
+
+  useEffect(
+    () => () => {
+      clearTimeout(trailing.current);
+      void context.current?.close();
+    },
+    [],
+  );
+  return { arm, grain, hush, prefetch };
 }
 
 type Mode = "paused" | "playing" | "scrubbing" | "ended" | "unavailable";
@@ -179,7 +201,8 @@ export function ScrubStudy() {
     setPosition(clamped);
     const audio = audioRef.current;
     if (mode === "playing" && audio && audio.readyState >= 1) audio.currentTime = clamped;
-    if (mode === "ended" && clamped < DURATION) setMode("paused");
+    // Reaching or leaving the end by key is the same as getting there any other way.
+    if (mode === "paused" || mode === "ended") setMode(clamped >= DURATION ? "ended" : "paused");
     if (mode !== "playing") sound.grain(clamped);
   };
 
@@ -188,6 +211,8 @@ export function ScrubStudy() {
     if (!gesture) return;
     drag.current = null;
     setOvershoot(0);
+    // A cancelled scrub goes back where it was, and playback is about to take over a released one that was playing.
+    if (cancelled || gesture.before.playing) sound.hush();
     const landing = cancelled ? gesture.before.position : gesture.position;
     setPosition(landing);
     if (gesture.before.playing && landing < DURATION) playFrom(landing);
@@ -195,9 +220,10 @@ export function ScrubStudy() {
   };
 
   const playing = mode === "playing";
+  const guideLength = Math.min(Math.abs(pull), GUIDE_REACH);
   const fraction = position / DURATION;
   const stateText =
-    mode === "scrubbing" ? `scrubbing ${rate ?? 1}×` : mode === "unavailable" ? "audio unavailable" : mode;
+    mode === "scrubbing" ? `${rate ?? 1}×` : mode === "unavailable" ? "no audio" : mode;
   // In the slow tiers a tenth of a second is too coarse to show the playhead moving.
   const clock = mode === "scrubbing" && rate !== null && rate <= 0.25 ? formatClockFine(position) : formatClock(position, true);
 
@@ -205,7 +231,7 @@ export function ScrubStudy() {
     <Study
       title="Find the moment"
       source="Liner"
-      note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. The marks under the playhead are where each slower rate begins. Letting go resumes whatever was happening before. On a touchscreen the scrub sound starts with the second touch, because a browser allows no audio until a first one has ended."
+      note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. While you scrub, marks beside the playhead show where each slower rate begins. Letting go resumes whatever was happening before."
     >
       <audio
         ref={audioRef}
@@ -290,6 +316,8 @@ export function ScrubStudy() {
             if (event.pointerId === drag.current?.pointerId) endGesture(true);
           }}
           onKeyDown={(event) => {
+            // The pointer owns the playhead while it is held.
+            if (drag.current) return;
             sound.arm();
             const step = event.shiftKey ? 0.1 : 1;
             const moves: Record<string, number> = {
@@ -324,40 +352,53 @@ export function ScrubStudy() {
               {/* The current rate rides above the playhead, clear of a thumb pulling downward. */}
               {mode === "scrubbing" && rate !== null ? (
                 <span
-                  // Anchored to whichever side keeps it inside the track.
-                  className={`absolute bottom-full mb-1 whitespace-nowrap rounded-sm bg-foreground px-1 py-px font-mono text-xs leading-4 text-background ${
-                    fraction > 0.92 ? "right-0" : fraction < 0.08 ? "left-0" : "left-1/2 -translate-x-1/2"
-                  }`}
+                  // Slides from left-aligned at the start to right-aligned at the end, so it never leaves the track.
+                  className="absolute bottom-full left-0 mb-1 whitespace-nowrap rounded-sm bg-foreground px-1 py-px font-mono text-xs leading-4 text-background"
+                  style={{ transform: `translateX(-${fraction * 100}%)` }}
                 >
                   {rate}×
                 </span>
               ) : null}
-              {/* The slower rates as places: a line follows the pull, and each mark it passes is a rate change. */}
-              {mode === "scrubbing" ? (
-                <span data-scrub-guide className={`absolute left-0 top-1/2 ${pull < 0 ? "rotate-180" : ""}`}>
-                  <span className="absolute left-0 top-0 w-px bg-foreground/50" style={{ height: Math.min(Math.abs(pull), GUIDE_REACH) }} />
-                  {SCRUB_BOUNDARIES.map((distance) => (
-                    <span
-                      key={distance}
-                      className={`absolute -left-[4px] h-px w-[9px] ${Math.abs(pull) > distance ? "bg-foreground" : "bg-muted-foreground/50"}`}
-                      style={{ top: distance }}
-                    />
-                  ))}
-                </span>
-              ) : null}
             </span>
           </div>
+          {/* The slower rates as places: a line follows the pull, and each mark it passes is a rate change.
+              It sits behind the page's text, which it would otherwise cross. */}
+          {mode === "scrubbing" ? (
+            <span
+              data-scrub-guide
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 -z-10"
+              style={{ left: `calc(${fraction * 100}% + ${overshoot}px)` }}
+            >
+              <span
+                className="absolute left-0 w-px bg-foreground/50"
+                style={{ height: guideLength, top: pull < 0 ? -guideLength : 0 }}
+              />
+              {SCRUB_BOUNDARIES.map((distance) => (
+                <span
+                  key={distance}
+                  className={`absolute -left-[4px] h-px w-[9px] ${Math.abs(pull) > distance ? "bg-foreground" : "bg-muted-foreground/50"}`}
+                  style={{ top: pull < 0 ? -distance : distance }}
+                />
+              ))}
+            </span>
+          ) : null}
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pl-[3.75rem]">
+      {/* Two rows until there is room for both on one, so the line count never changes mid-scrub. */}
+      <div className="mt-3 flex flex-col gap-x-4 gap-y-1 pl-[3.75rem] sm:flex-row sm:items-baseline sm:justify-between">
         <Readout>
           {clock} / {formatClock(DURATION)} · {stateText}
         </Readout>
-        <p className="text-xs text-muted-foreground">1kiss (hook), Maxwell Young</p>
+        <p className="w-fit bg-background text-xs text-muted-foreground">1kiss (hook), Maxwell Young</p>
       </div>
-      <p className="mt-1 pl-[3.75rem] text-xs text-muted-foreground">
+      {/* One hint, for the input in hand. */}
+      <p className="ml-[3.75rem] mt-1 w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:hidden">
         Keyboard: arrows move a second, Shift with arrows a tenth.
+      </p>
+      <p className="ml-[3.75rem] mt-1 hidden w-fit bg-background text-xs text-muted-foreground [@media(pointer:coarse)]:block">
+        The scrub sound starts on your second touch: browsers hold audio until a first one ends.
       </p>
       <span className="sr-only" aria-live="polite">
         {mode === "unavailable" ? "Audio could not be played." : ""}

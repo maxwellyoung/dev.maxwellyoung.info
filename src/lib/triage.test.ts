@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decideTriage, projectLanding, releaseVelocity } from "./triage";
+import { NO_REACH, decideTriage, hasRetreated, projectLanding, releaseVelocity, trackReach } from "./triage";
 
 test("a short flick commits where a slow short drag returns", () => {
   assert.equal(decideTriage(30, 900, 120), "done");
@@ -34,4 +34,38 @@ test("projection and velocity sampling", () => {
   ];
   assert.equal(releaseVelocity(samples), 500);
   assert.equal(releaseVelocity([{ t: 0, x: 0 }]), 0);
+});
+
+test("an out-and-back reads as the way back, not the average", () => {
+  const samples = [
+    { t: 0, x: 0 },
+    { t: 16, x: 80 },
+    { t: 32, x: 160 },
+    { t: 48, x: 122 },
+    { t: 64, x: 84 },
+  ];
+  const velocity = releaseVelocity(samples);
+  assert.equal(velocity, -2375);
+  assert.equal(decideTriage(84, velocity, 120), "return");
+});
+
+const reachOf = (path: number[]) => path.reduce(trackReach, NO_REACH);
+
+test("a card pulled back stays, however slowly and however long it is then held", () => {
+  const reach = reachOf([0, 130, 260, 220, 160]);
+  assert.equal(hasRetreated(reach, 160), true);
+  // Held still past the commit point, with no speed left to read.
+  assert.equal(decideTriage(160, 0, 120, hasRetreated(reach, 160)), "return");
+  assert.equal(hasRetreated(reachOf([0, 260, 250, 245]), 245), false);
+});
+
+test("heading out again after a pull back is a fresh throw", () => {
+  const reach = reachOf([0, 260, 160, 170, 200]);
+  assert.equal(hasRetreated(reach, 200), false);
+  assert.equal(decideTriage(200, 0, 120, hasRetreated(reach, 200)), "done");
+});
+
+test("crossing to the other side starts a new reach", () => {
+  const reach = reachOf([0, 200, 60, -40, -150]);
+  assert.equal(hasRetreated(reach, -150), false);
 });

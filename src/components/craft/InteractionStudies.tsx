@@ -15,7 +15,8 @@ export function InteractionStudies() {
         </p>
       </div>
 
-      <div className="space-y-12">
+      {/* One stacking context, so the scrubber's rate line can pass behind the text of the studies around it. */}
+      <div className="isolate space-y-12">
         <ScrubStudy />
         <TriageStudy />
         <TransferStudy />

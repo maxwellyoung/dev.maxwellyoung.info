@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
@@ -16,6 +16,8 @@ import { Study, studyButtonClass } from "./Study";
 
 const UPLOAD_MS = 2600;
 const VERIFY_MS = 1500;
+// Matches the link's transition below.
+const RECEIPT_TRAVEL_MS = 300;
 
 function ConnectionSwitch({ device, online, onChange }: { device: string; online: boolean; onChange: (online: boolean) => void }) {
   return (
@@ -68,9 +70,20 @@ export function TransferStudy() {
     return () => clearTimeout(timer);
   }, [phase, attempt]);
 
-  const status = transferStatus(state);
-  const stepsDone = transferStepsDone(state);
-  const inFlight = phase === "sending" || phase === "waiting" || phase === "verifying";
+  // The receipt has to cross the link before the phone can know. Until it lands, the phone's side
+  // (status, steps, check, button) still shows what it knew a moment ago.
+  const [landed, setLanded] = useState(0);
+  useEffect(() => {
+    if (phase !== "received") return;
+    const timer = setTimeout(() => setLanded(attempt), shouldReduceMotion ? 0 : RECEIPT_TRAVEL_MS);
+    return () => clearTimeout(timer);
+  }, [phase, attempt, shouldReduceMotion]);
+  const phoneView = phase === "received" && landed !== attempt ? { ...state, phase: "verifying" as const } : state;
+
+  const status = transferStatus(phoneView);
+  const stepsDone = transferStepsDone(phoneView);
+  const confirmed = phoneView.phase === "received";
+  const inFlight = phase === "sending" || phase === "waiting" || phase === "verifying" || (phase === "received" && !confirmed);
   // Retrying needs a connection; pressing it offline would do nothing.
   const blocked = inFlight || (phase === "interrupted" && !state.phoneOnline);
   const onMac = phase === "received" || state.receiptHeld;
@@ -78,7 +91,7 @@ export function TransferStudy() {
   const link = transferLink(state);
   const percent = Math.round(state.progress * 100);
   const primaryLabel =
-    phase === "received" ? "Send another" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
+    confirmed ? "Send another" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
 
   return (
     <Study
@@ -123,7 +136,13 @@ export function TransferStudy() {
               </div>
             ) : (
               <p className="text-xs text-muted-foreground">
-                {phase === "verifying" ? "Checking a package from the phone" : state.macOnline ? "Nothing received" : "Offline"}
+                {phase === "verifying"
+                  ? "Checking a package from the phone"
+                  : state.macOnline
+                    ? "Nothing received"
+                    : state.atMac
+                      ? "Offline. Package here, check paused"
+                      : "Offline"}
               </p>
             )}
           </div>
@@ -160,8 +179,9 @@ export function TransferStudy() {
           <span
             key={`receipt-${attempt}`}
             data-link="receipt"
-            className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background transition-[left,opacity] duration-300 ease-out motion-reduce:transition-none ${
-              link.receipt === null ? "opacity-0" : "opacity-100"
+            className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background ease-out motion-reduce:transition-none ${
+              // A cleared receipt simply goes; only a live one travels.
+              link.receipt === null ? "opacity-0" : "opacity-100 transition-[left,opacity] duration-300"
             }`}
             style={{ left: `${(link.receipt ?? 1) * 100}%` }}
           />
@@ -203,7 +223,7 @@ export function TransferStudy() {
             whileTap={shouldReduceMotion || blocked ? undefined : tap.press}
             transition={spring.snappy}
             onClick={() => {
-              if (!blocked) dispatch(phase === "received" ? { type: "another" } : { type: "send" });
+              if (!blocked) dispatch(confirmed ? { type: "another" } : { type: "send" });
             }}
           >
             {primaryLabel}
@@ -223,11 +243,12 @@ export function TransferStudy() {
         <p className="min-w-0 flex-1 basis-56 text-sm">
           <span className="font-medium text-foreground">
             {/* The one check in the study, and it belongs to the phone: it appears when the receipt arrives. */}
-            {phase === "received" ? <Check className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-accent" aria-hidden="true" /> : null}
+            {confirmed ? <Check className="mr-1.5 inline h-3.5 w-3.5 -translate-y-px text-accent" aria-hidden="true" /> : null}
             {status.headline}
             {phase === "sending" ? <span className="ml-1.5 font-mono text-xs font-normal text-muted-foreground">{percent}%</span> : null}
           </span>
-          <span className="block text-muted-foreground">{status.detail}</span>
+          {/* Room for two lines always, so a longer detail does not move the page. */}
+          <span className="block min-h-10 text-muted-foreground">{status.detail}</span>
         </p>
       </div>
       <span className="sr-only" aria-live="polite">

@@ -18,6 +18,8 @@ export type TransferState = {
   macOnline: boolean;
   /** Each send is a new attempt, so a late receipt from an old one is ignored. */
   attempt: number;
+  /** The upload has reached the Mac. It stays there if the Mac drops off before finishing its check. */
+  atMac: boolean;
   /** The Mac has issued a receipt that the offline phone has not seen yet. */
   receiptHeld: boolean;
   /** Why the last attempt stopped, for the status line. */
@@ -39,6 +41,7 @@ export const initialTransfer: TransferState = {
   phoneOnline: true,
   macOnline: true,
   attempt: 0,
+  atMac: false,
   receiptHeld: false,
   notice: null,
 };
@@ -49,7 +52,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       // A repeated press while a transfer is in flight does nothing.
       if (state.phase !== "saved" && state.phase !== "interrupted") return state;
       if (!state.phoneOnline) return { ...state, notice: "no-connection" };
-      return { ...state, phase: "sending", progress: 0, attempt: state.attempt + 1, receiptHeld: false, notice: null };
+      return { ...state, phase: "sending", progress: 0, attempt: state.attempt + 1, atMac: false, receiptHeld: false, notice: null };
 
     case "cancel":
       if (state.phase !== "sending" && state.phase !== "interrupted") return state;
@@ -59,7 +62,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       if (state.phase !== "sending") return state;
       const progress = Math.min(1, state.progress + Math.max(0, action.fraction));
       if (progress < 1) return { ...state, progress };
-      return { ...state, progress: 1, phase: state.macOnline ? "verifying" : "waiting" };
+      return { ...state, progress: 1, phase: state.macOnline ? "verifying" : "waiting", atMac: state.macOnline };
     }
 
     case "phone": {
@@ -76,7 +79,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
       // A receipt already issued does not need the Mac again.
       if (state.receiptHeld) return next;
       if (!action.online && state.phase === "verifying") return { ...next, phase: "waiting" };
-      if (action.online && state.phase === "waiting") return { ...next, phase: "verifying" };
+      if (action.online && state.phase === "waiting") return { ...next, phase: "verifying", atMac: true };
       return next;
     }
 
@@ -88,7 +91,7 @@ export function transferReducer(state: TransferState, action: TransferAction): T
 
     case "another":
       if (state.phase !== "received") return state;
-      return { ...state, phase: "saved", progress: 0, notice: null };
+      return { ...state, phase: "saved", progress: 0, atMac: false, notice: null };
   }
 }
 
@@ -154,7 +157,8 @@ export function transferLink(state: TransferState): { note: number; receipt: num
     case "interrupted":
       return { note: state.progress / 2, receipt: null };
     case "waiting":
-      return { note: 0.5, receipt: null };
+      // Held at the relay until the Mac has taken it; once there it does not come back.
+      return { note: state.atMac ? 1 : 0.5, receipt: null };
     case "verifying":
       return { note: 1, receipt: null };
     case "received":

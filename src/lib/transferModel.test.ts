@@ -90,3 +90,10 @@ test("the link shows where the note and the receipt actually are", () => {
   assert.deepEqual(transferLink(held), { note: 1, receipt: 0.5 });
   assert.deepEqual(transferLink(run([{ type: "phone", online: true }], held)), { note: 1, receipt: 0 });
 });
+
+test("a package the Mac has taken stays at the Mac when it drops off mid-check", () => {
+  const dropped = run([{ type: "send" }, upload, { type: "mac", online: false }]);
+  assert.equal(dropped.phase, "waiting");
+  assert.deepEqual(transferLink(dropped), { note: 1, receipt: null });
+  assert.equal(run([{ type: "mac", online: true }], dropped).phase, "verifying");
+});
