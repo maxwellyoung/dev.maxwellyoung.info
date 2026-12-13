@@ -49,7 +49,16 @@ test("a receipt the offline phone cannot hear is held until it reconnects", () =
   const held = run([{ type: "send" }, upload, { type: "phone", online: false }, { type: "receipt", attempt: 1 }]);
   assert.equal(held.phase, "waiting");
   assert.equal(held.receiptHeld, true);
+  assert.match(transferStatus(held).detail, /phone is offline/);
   assert.equal(run([{ type: "mac", online: false }, { type: "phone", online: true }], held).phase, "received");
+});
+
+test("an offline phone never reports on the Mac", () => {
+  const bothOff = run([{ type: "mac", online: false }, { type: "send" }, upload, { type: "phone", online: false }]);
+  assert.match(transferStatus(bothOff).detail, /phone is offline/);
+  const macBack = run([{ type: "mac", online: true }], bothOff);
+  assert.equal(macBack.phase, "verifying");
+  assert.match(transferStatus(macBack).detail, /phone is offline/);
 });
 
 test("repeated presses, cancelled attempts and late receipts change nothing", () => {

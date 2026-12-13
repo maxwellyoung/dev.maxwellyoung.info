@@ -109,13 +109,14 @@ export function transferStatus(state: TransferState): { headline: string; detail
           : "The phone is offline. The original is safe; retry once it is back.",
       };
     case "waiting":
-      if (state.receiptHeld) return { headline: "Uploaded, not confirmed", detail: "The phone is offline, so it cannot hear back from the Mac." };
+    case "verifying":
+      // An offline phone knows only that it cannot hear back. It cannot report on the Mac.
+      if (!state.phoneOnline) return { headline: "Uploaded, not confirmed", detail: "The phone is offline, so it cannot hear back from the Mac." };
+      if (state.phase === "verifying") return { headline: "Uploaded, not confirmed", detail: "The Mac is checking what it received." };
       return {
         headline: "Uploaded, not confirmed",
         detail: state.macOnline ? "Waiting for the Mac." : "The Mac is offline. This will finish when it comes back.",
       };
-    case "verifying":
-      return { headline: "Uploaded, not confirmed", detail: "The Mac is checking what it received." };
     case "received":
       return { headline: "Received by the Mac", detail: "Its receipt came back, so this is done." };
   }

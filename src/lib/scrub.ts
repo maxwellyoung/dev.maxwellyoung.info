@@ -55,8 +55,9 @@ export function scrubStep(
 }
 
 export function formatClock(seconds: number, tenths = false) {
-  const safe = Math.max(0, seconds);
-  const whole = Math.floor(safe);
+  // Rounded once to whole tenths, so 5.1 never reads as 5.0 and every display agrees.
+  const totalTenths = Math.round(Math.max(0, seconds) * 10);
+  const whole = Math.floor(totalTenths / 10);
   const base = `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
-  return tenths ? `${base}.${Math.floor((safe - whole) * 10)}` : base;
+  return tenths ? `${base}.${totalTenths % 10}` : base;
 }

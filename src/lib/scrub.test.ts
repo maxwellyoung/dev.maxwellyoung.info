@@ -32,6 +32,8 @@ test("travel past an end is resisted and capped, and unwinds before moving", () 
 
 test("clock formatting", () => {
   assert.equal(formatClock(7.36), "0:07");
-  assert.equal(formatClock(7.36, true), "0:07.3");
+  assert.equal(formatClock(7.36, true), "0:07.4");
+  assert.equal(formatClock(5.1, true), "0:05.1");
+  assert.equal(formatClock(0.1 + 0.2 + 4.8, true), "0:05.1");
   assert.equal(formatClock(75), "1:15");
 });

@@ -13,11 +13,12 @@ export function projectLanding(x: number, velocity: number) {
 }
 
 export function decideTriage(x: number, velocity: number, threshold: number): TriageOutcome {
-  // Pulling back before letting go is a change of mind, however far the card travelled.
-  if (x !== 0 && Math.sign(velocity) === -Math.sign(x) && Math.abs(velocity) > REVERSAL_SPEED) {
-    return "return";
-  }
   const landing = projectLanding(x, velocity);
+  // Pulling back before letting go is a change of mind, however far the card travelled,
+  // unless the pull is itself a throw that would carry the card across to the other side.
+  const pullingBack = x !== 0 && Math.sign(velocity) === -Math.sign(x) && Math.abs(velocity) > REVERSAL_SPEED;
+  if (pullingBack && Math.abs(landing) < threshold) return "return";
+  if (pullingBack && Math.sign(landing) === Math.sign(x)) return "return";
   if (landing >= threshold) return "done";
   if (landing <= -threshold) return "later";
   return "return";

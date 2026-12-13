@@ -87,7 +87,7 @@ export function TransferStudy() {
             <h4 className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">Phone</h4>
             <ConnectionSwitch device="Phone" online={state.phoneOnline} onChange={(online) => dispatch({ type: "phone", online })} />
           </div>
-          <div className="mt-1 rounded-md border border-[hsl(var(--border))] p-3">
+          <div className="mt-1 min-h-[5.25rem] rounded-md border border-[hsl(var(--border))] p-3">
             <p className="text-sm text-foreground">Voice note, 0:42</p>
             <p className="mt-0.5 text-xs text-muted-foreground">Original kept on this phone</p>
             {/* Present only while there is something to measure. */}
@@ -115,7 +115,9 @@ export function TransferStudy() {
                   <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   Voice note, 0:42
                 </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Checked and imported</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {state.receiptHeld ? "Checked and imported. Receipt sent; the phone has not seen it." : "Checked and imported"}
+                </p>
               </div>
             ) : (
               <p className="text-xs text-muted-foreground">

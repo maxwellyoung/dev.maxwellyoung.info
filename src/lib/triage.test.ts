@@ -18,6 +18,11 @@ test("reversing before release returns the card even past the commit point", () 
   assert.equal(decideTriage(-200, 400, 120), "return");
 });
 
+test("a pull back hard enough to carry the card across commits to the other side", () => {
+  assert.equal(decideTriage(22, -1061, 120), "later");
+  assert.equal(decideTriage(-22, 1061, 120), "done");
+});
+
 test("projection and velocity sampling", () => {
   assert.equal(projectLanding(10, 500), 110);
   const samples = [

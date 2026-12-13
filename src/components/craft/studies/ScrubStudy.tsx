@@ -29,6 +29,61 @@ const Bars = memo(function Bars({ className }: { className: string }) {
   );
 });
 
+const GRAIN_SECONDS = 0.09;
+const GRAIN_GAP_MS = 55;
+const GRAIN_FADE = 0.012;
+
+/**
+ * Sound under the playhead while scrubbing: a short slice of the clip each
+ * time the playhead moves, faded in and out so slices never click.
+ */
+function useScrubSound() {
+  const context = useRef<AudioContext | null>(null);
+  const buffer = useRef<AudioBuffer | null>(null);
+  const lastGrain = useRef(0);
+
+  // Called from the gesture itself: browsers only start audio from user input.
+  const arm = useCallback(() => {
+    if (context.current) {
+      void context.current.resume();
+      return;
+    }
+    const Context = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Context) return;
+    const created = new Context();
+    context.current = created;
+    fetch(SRC)
+      .then((response) => response.arrayBuffer())
+      .then((data) => created.decodeAudioData(data))
+      .then((decoded) => {
+        buffer.current = decoded;
+      })
+      // Scrubbing stays silent if the clip cannot be decoded; the playhead still works.
+      .catch(() => undefined);
+  }, []);
+
+  const grain = useCallback((position: number) => {
+    const audio = context.current;
+    const clip = buffer.current;
+    const now = performance.now();
+    if (!audio || !clip || now - lastGrain.current < GRAIN_GAP_MS) return;
+    lastGrain.current = now;
+    const start = Math.min(Math.max(0, position), clip.duration - GRAIN_SECONDS);
+    const source = audio.createBufferSource();
+    const gain = audio.createGain();
+    source.buffer = clip;
+    gain.gain.setValueAtTime(0, audio.currentTime);
+    gain.gain.linearRampToValueAtTime(0.9, audio.currentTime + GRAIN_FADE);
+    gain.gain.setValueAtTime(0.9, audio.currentTime + GRAIN_SECONDS - GRAIN_FADE);
+    gain.gain.linearRampToValueAtTime(0, audio.currentTime + GRAIN_SECONDS);
+    source.connect(gain).connect(audio.destination);
+    source.start(audio.currentTime, start, GRAIN_SECONDS);
+  }, []);
+
+  useEffect(() => () => void context.current?.close(), []);
+  return { arm, grain };
+}
+
 type Mode = "paused" | "playing" | "scrubbing" | "ended" | "unavailable";
 
 export function ScrubStudy() {
@@ -48,6 +103,8 @@ export function ScrubStudy() {
     before: { position: number; playing: boolean };
   } | null>(null);
 
+  const sound = useScrubSound();
+
   const playFrom = useCallback((from: number) => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -57,7 +114,10 @@ export function ScrubStudy() {
     else audio.addEventListener("loadedmetadata", () => (audio.currentTime = start), { once: true });
     setPosition(start);
     setMode("playing");
-    audio.play().catch(() => setMode("unavailable"));
+    // A play() interrupted by a pause or a scrub rejects too; only a real failure is reported.
+    audio.play().catch((error: unknown) => {
+      if ((error as { name?: string } | null)?.name !== "AbortError") setMode("unavailable");
+    });
   }, []);
 
   const pause = useCallback(() => {
@@ -82,6 +142,7 @@ export function ScrubStudy() {
     const audio = audioRef.current;
     if (mode === "playing" && audio && audio.readyState >= 1) audio.currentTime = clamped;
     if (mode === "ended" && clamped < DURATION) setMode("paused");
+    if (mode !== "playing") sound.grain(clamped);
   };
 
   const endGesture = (cancelled: boolean) => {
@@ -105,7 +166,7 @@ export function ScrubStudy() {
     <Study
       title="Find the moment"
       source="Liner"
-      note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, so a moment can be found by hand. Letting go resumes whatever was happening before."
+      note="Grab the waveform anywhere. Pull the pointer away from the track and the same travel moves the playhead less, down to a tenth, and you hear the sound under the playhead as it moves, so a moment can be found by ear. Letting go resumes whatever was happening before."
     >
       <audio
         ref={audioRef}
@@ -136,7 +197,7 @@ export function ScrubStudy() {
           aria-valuemin={0}
           aria-valuemax={DURATION}
           aria-valuenow={Math.round(position * 10) / 10}
-          aria-valuetext={`${formatClock(position)} of ${formatClock(DURATION)}`}
+          aria-valuetext={`${formatClock(position, true)} of ${formatClock(DURATION)}`}
           className="relative h-16 min-w-0 flex-1 cursor-ew-resize touch-none select-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
           // A scrub must not start or extend a text selection; focus is given by hand instead.
           onMouseDown={(event) => event.preventDefault()}
@@ -146,10 +207,12 @@ export function ScrubStudy() {
             const rect = event.currentTarget.getBoundingClientRect();
             event.currentTarget.setPointerCapture(event.pointerId);
             const before = { position, playing };
+            sound.arm();
             if (playing) audioRef.current?.pause();
             const start = Math.min(DURATION, Math.max(0, ((event.clientX - rect.left) / rect.width) * DURATION));
             drag.current = { pointerId: event.pointerId, lastX: event.clientX, position: start, overshoot: 0, before };
             setPosition(start);
+            sound.grain(start);
             setMode("scrubbing");
             setRateLabel(scrubTier(0).label);
           }}
@@ -160,6 +223,7 @@ export function ScrubStudy() {
             const tier = scrubTier(event.clientY - (rect.top + rect.height / 2));
             const step = scrubStep(gesture.position, gesture.overshoot, event.clientX - gesture.lastX, rect.width, DURATION, tier.rate);
             gesture.lastX = event.clientX;
+            if (step.position !== gesture.position) sound.grain(step.position);
             gesture.position = step.position;
             gesture.overshoot = step.overshootPx;
             setPosition(step.position);
@@ -173,6 +237,7 @@ export function ScrubStudy() {
             if (event.pointerId === drag.current?.pointerId) endGesture(true);
           }}
           onKeyDown={(event) => {
+            sound.arm();
             const step = event.shiftKey ? 0.1 : 1;
             const moves: Record<string, number> = {
               ArrowRight: position + step,
