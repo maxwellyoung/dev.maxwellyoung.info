@@ -8,7 +8,7 @@ const springRows = [
 const decisionRows = [
   {
     question: "Should it move?",
-    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done, Later and Undo pressed from the keyboard still move the card, because where it went, or came back from, is the information. The transfer's marks cross the link however Send was pressed, for the same reason, and a button pressed with Enter still dips and a switch still slides its thumb (150ms), which is its change of state.",
+    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done, Later and Undo pressed from the keyboard still move the card, because where it went, or came back from, is the information. The transfer's marks cross the link however Send was pressed, for the same reason, and an action button pressed with Enter still dips and a switch still slides its thumb (150ms), which is its change of state.",
   },
   {
     question: "Why does it move?",
@@ -16,7 +16,7 @@ const decisionRows = [
   },
   {
     question: "Which curve?",
-    answer: "Ease-out for movement answering the hand, ease-in-out for movement crossing the screen, a spring for anything that can be caught. Most colour changes keep the standard 150ms curve. Curves and springs in the studies only ever drive transform and opacity, plus colour. The scrubber's playhead moves by transform as well; its rate guide and played fill are drawn directly from the pointer or the audio clock, with no transition.",
+    answer: "A spring for presses, cards and anything that can be caught; ease-out for the scrubber track settling and switch thumbs; ease-in-out for movement crossing the screen. Most colour changes keep the standard 150ms curve. Curves and springs in the studies only ever drive transform and opacity, plus colour. The scrubber's playhead moves by transform as well; its rate guide and played fill are drawn directly from the pointer or the audio clock, with no transition.",
   },
   {
     question: "How fast?",

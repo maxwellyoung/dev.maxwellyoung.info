@@ -285,8 +285,8 @@ export function ScrubStudy() {
   const stateText =
     mode === "scrubbing" ? `${rate ?? 1}×` : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
   // In the slow tiers a tenth of a second is too coarse to show the playhead moving.
-  const clock =
-    (mode === "scrubbing" && rate !== null && rate <= 0.25) || (mode === "paused" && fine) ? formatClockFine(position) : formatClock(position, true);
+  const hundredths = (mode === "scrubbing" && rate !== null && rate <= 0.25) || (mode === "paused" && fine);
+  const clock = hundredths ? formatClockFine(position) : formatClock(position, true);
 
   return (
     <Study
@@ -345,7 +345,7 @@ export function ScrubStudy() {
           aria-label="Position in 1kiss"
           aria-valuemin={0}
           aria-valuemax={DURATION}
-          aria-valuenow={Math.round(position * 10) / 10}
+          aria-valuenow={hundredths ? Math.round(position * 100) / 100 : Math.round(position * 10) / 10}
           // The same precision as the clock on screen.
           aria-valuetext={`${clock} of ${formatClock(DURATION)}`}
           className={`relative h-16 min-w-0 flex-1 cursor-ew-resize touch-none select-none rounded-sm focus-visible:outline-none ${pointerFocus ? "" : "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"}`}
@@ -420,8 +420,9 @@ export function ScrubStudy() {
               if (event.key === "Escape") {
                 event.preventDefault();
                 endGesture(true);
-              } else if (event.key === " " || SLIDER_KEYS.has(event.key)) {
+              } else if (event.key === " " || event.key === "Tab" || SLIDER_KEYS.has(event.key)) {
                 // Its own keys do nothing meanwhile, and must not scroll the page under the hand.
+                // Tab stays here too: focus that left would take Escape with it.
                 event.preventDefault();
               }
               return;

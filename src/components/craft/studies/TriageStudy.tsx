@@ -23,7 +23,8 @@ import { Readout, Study, StudyToggle, studyButtonClass } from "./Study";
 
 type Item = { id: string; text: string };
 type Action = Exclude<TriageOutcome, "return">;
-type Flight = { item: Item; action: Action; velocity: number };
+/** `order` rises with each commit, so the newest card still in the air can be told from the rest. */
+type Flight = { item: Item; action: Action; velocity: number; order: number };
 
 const ITEMS: Item[] = [
   { id: "venue", text: "Confirm load-in time with the venue" },
@@ -43,8 +44,10 @@ type Live = {
   outcome: TriageOutcome;
   /** The card is staying because it was pulled back, whatever its landing point says. */
   pulledBack: boolean;
+  /** The last card is being taken left, where there is nowhere to send it: it is resisting, not deciding. */
+  resisted: boolean;
 };
-const REST: Live = { phase: "idle", velocity: 0, landing: 0, outcome: "return", pulledBack: false };
+const REST: Live = { phase: "idle", velocity: 0, landing: 0, outcome: "return", pulledBack: false, resisted: false };
 
 const HINT_START = 24;
 const DRAG_SLOP = 6;
@@ -118,7 +121,8 @@ function QueueCard({
   // out but being pulled back, so the card itself says what letting go would do.
   const commitment = useMotionValue(0);
   const committedTo = useRef(0);
-  // The same value as state, for colour: the accent is kept for a release that would commit.
+  // The same value as state, for colour: a hint darkens when a release would commit. Both use the
+  // foreground, since red on a swipe card reads as delete.
   const [committed, setCommitted] = useState(0);
   const hint = (distance: number, committed: number) => {
     const reach = Math.min(1, Math.max(0, (distance - HINT_START) / (threshold() - HINT_START))) * HINT_STAYING;
@@ -316,7 +320,7 @@ function QueueCard({
         showOutcome(engaged ? outcome : "return");
         onHold(true);
         if (flightRef.current) onCatch();
-        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false });
+        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome, pulledBack: false, resisted: !canLater && x.get() < 0 });
       }}
       onPointerMove={(event) => {
         const active = gesture.current;
@@ -363,6 +367,7 @@ function QueueCard({
             outcome,
             // Said only when it is also what will happen.
             pulledBack: !plain && outcome === "return" && (retreated || isReversing(x.get(), speed)),
+            resisted: !canLater && x.get() < 0,
           });
         };
         report(releaseVelocity(active.samples));
@@ -403,7 +408,7 @@ function QueueCard({
         <motion.span
           data-hint="done"
           style={{ opacity: doneHint }}
-          className={`transition-colors duration-150 ${committed === 1 ? "text-accent" : "text-muted-foreground"}`}
+          className={`transition-colors duration-150 ${committed === 1 ? "text-foreground" : "text-muted-foreground"}`}
         >
           Done
         </motion.span>
@@ -455,13 +460,15 @@ export function TriageStudy() {
   const toFront = (item: Item) => setQueue((current) => [item, ...current.filter((other) => other.id !== item.id)]);
 
   // The queue changes at the moment of release, so the next card is ready for the next input at once.
+  const commits = useRef(0);
   const commit = (item: Item, action: Action, velocity: number) => {
     const rest = queue.filter((other) => other.id !== item.id);
     setQueue(action === "later" ? [...rest, item] : rest);
     setHistory((past) => [...past, { item, action }]);
     const nextQueue = action === "later" ? [...rest, item] : rest;
+    const order = (commits.current += 1);
     setFlights((current) => {
-      const next = { ...current, [item.id]: { item, action, velocity } };
+      const next = { ...current, [item.id]: { item, action, velocity, order } };
       // A card still on its way to "later" that is now the one in focus turns round instead of leaving and coming back.
       const nextFocus = nextQueue[0];
       if (nextFocus && nextFocus.id !== item.id) delete next[nextFocus.id];
@@ -517,12 +524,16 @@ export function TriageStudy() {
 
   // The readout stays on a throw exactly as long as a card is in the air. Read from the flights
   // themselves, so two cards leaving at once cannot each think the other is still going.
-  const shown = live.phase === "leaving" && flightList.length === 0 ? REST : live;
+  // While more than one is going, it describes the newest of those still in the air, not the last one thrown.
+  const newest = flightList.reduce<Flight | null>((latest, flight) => (latest && latest.order > flight.order ? latest : flight), null);
+  const shown = live.phase !== "leaving" ? live : newest ? { ...live, velocity: newest.velocity, outcome: newest.action } : REST;
   // Slowed down, there is time to catch a card on its way out, so the readout says so.
   const catchable = slow && !reduceMotion ? " · can be caught" : "";
   const readout =
     shown.phase === "dragging"
-      ? plain
+      ? shown.resisted
+        ? "last card · resists · returns"
+        : plain
         ? `distance only · ${Math.round(shown.landing)} px · ${shown.outcome === "return" ? "returns" : shown.outcome}`
         : shown.pulledBack
         ? `${Math.round(shown.velocity)} px/s · pulled back · returns`
