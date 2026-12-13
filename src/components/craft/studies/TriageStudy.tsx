@@ -60,6 +60,8 @@ const STILL_MS = 80;
 // A card that would stay shows its hint only faintly, however far out it is held.
 const HINT_STAYING = 0.4;
 const HINT_EASE_SECONDS = 0.1;
+// The spec's "out" curve, so the hints fade on a curve the page lists.
+const HINT_EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
 // The furthest the last card can be pulled towards an outcome it does not have.
 const LAST_CARD_LIMIT = 240;
 const SLOW_FACTOR = 4;
@@ -107,7 +109,8 @@ function QueueCard({
   /** The ordinary version, for comparison: distance alone decides and release speed is thrown away. */
   plain: boolean;
   stageWidth: () => number;
-  onRelease: (action: Action, velocity: number) => void;
+  /** `resumed`: a caught card let go unmoved, carrying on with the throw it already had. */
+  onRelease: (action: Action, velocity: number, resumed?: boolean) => void;
   onCatch: () => void;
   /** A card still coming home behind the one in focus has been picked up, and is in focus again. */
   onFront: (live: Live) => void;
@@ -141,7 +144,7 @@ function QueueCard({
   const inHand = useMotionValue(0);
   const setInHand = (value: 0 | 1) => {
     if (reduceMotion || value === 1) inHand.set(value);
-    else animate(inHand, value, { duration: HINT_EASE_SECONDS });
+    else animate(inHand, value, { duration: HINT_EASE_SECONDS, ease: HINT_EASE });
   };
   const hint = (distance: number, committed: number, held: number) => {
     const reach = Math.min(1, Math.max(0, (distance - HINT_START) / (threshold() - HINT_START))) * HINT_STAYING * held;
@@ -156,7 +159,7 @@ function QueueCard({
     committedTo.current = target;
     setCommitted(target);
     if (reduceMotion) commitment.set(target);
-    else animate(commitment, target, { duration: HINT_EASE_SECONDS });
+    else animate(commitment, target, { duration: HINT_EASE_SECONDS, ease: HINT_EASE });
   };
   const travel = useRef<AnimationPlaybackControls | null>(null);
   const gesture = useRef<{
@@ -202,6 +205,18 @@ function QueueCard({
   // comes home with the hand one to one and only resists being taken further out.
   const resisted = (raw: number, origin: number) => (canLater ? raw : resistLeft(raw, origin, LAST_CARD_LIMIT));
 
+  // A spring home can finish a fraction of a pixel short of rest (its length is estimated in coarse
+  // steps), and a card that is not at rest still counts as returning. Home means exactly rest.
+  // Stopping a run also resolves it, so only the run that is still the current one may land the card.
+  const landed = (run: AnimationPlaybackControls) => {
+    run.then(() => {
+      if (travel.current !== run || gesture.current) return;
+      if (Math.abs(x.get()) < 1) x.set(0);
+      if (!flightRef.current) liveRef.current(REST);
+    });
+    return run;
+  };
+
   const goHome = (velocity: number) => {
     travel.current?.stop();
     showOutcome("return");
@@ -211,10 +226,7 @@ function QueueCard({
       return onBack();
     }
     onLive({ ...REST, phase: reduceMotion ? "idle" : "returning" });
-    travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : { ...slowSpring(spring.default, slow), velocity: velocity / slow });
-    travel.current.then(() => {
-      if (!gesture.current && !flightRef.current) liveRef.current(REST);
-    });
+    travel.current = landed(animate(x, 0, reduceMotion ? { duration: 0 } : { ...slowSpring(spring.default, slow), velocity: velocity / slow }));
     onBack();
   };
 
@@ -252,10 +264,7 @@ function QueueCard({
         return;
       }
       onLive({ ...REST, phase: "returning" });
-      travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : slowSpring(spring.gentle, slow));
-      travel.current.then(() => {
-        if (!gesture.current && !flightRef.current) liveRef.current(REST);
-      });
+      travel.current = landed(animate(x, 0, reduceMotion ? { duration: 0 } : slowSpring(spring.gentle, slow)));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reacts to the card being committed or uncommitted
   }, [flightAction]);
@@ -295,7 +304,7 @@ function QueueCard({
       gesture.current = null;
       onHold(false);
       clearTimeout(stillTimer.current);
-      if (taken && !active.moved && (active.heading === "done" || active.heading === "later")) onRelease(active.heading, 0);
+      if (taken && !active.moved && (active.heading === "done" || active.heading === "later")) onRelease(active.heading, 0, true);
       else goHome(0);
     };
   });
@@ -466,7 +475,10 @@ function QueueCard({
         const outcome = heldOutcome(active.heading, active.moved, decide(x.get(), velocity, hasRetreated(active.reach, x.get())));
         if (outcome === "return") goHome(velocity);
         // A caught card let go without a new decision carries on out, and a twitch the other way is not its speed.
-        else onRelease(outcome, active.moved || active.heading === null || velocity * (outcome === "done" ? 1 : -1) > 0 ? velocity : 0);
+        else {
+          const resumed = !active.moved && active.heading !== null;
+          onRelease(outcome, !resumed || velocity * (outcome === "done" ? 1 : -1) > 0 ? velocity : 0, resumed);
+        }
       }}
       // If the capture goes without a release (the card was moved in the document, say), the
       // gesture is over: a card must never stay held by a pointer that can no longer let go.
@@ -558,12 +570,19 @@ export function TriageStudy() {
 
   // The queue changes at the moment of release, so the next card is ready for the next input at once.
   const commits = useRef(0);
-  const commit = (item: Item, action: Action, velocity: number, own = false) => {
+  const commit = (item: Item, action: Action, velocity: number, own = false, resumed = false) => {
     promoted.current = null;
+    // A throw that was only touched is the same decision it was, so it keeps its place in what Undo takes back.
+    const from = resumed && caught.current?.id === item.id ? caught.current : null;
+    const place = from ? from.index : null;
+    caught.current = null;
     const rest = queue.filter((other) => other.id !== item.id);
-    setQueue(action === "later" ? [...rest, item] : rest);
-    setHistory((past) => [...past, { item, action }]);
-    const nextQueue = action === "later" ? [...rest, item] : rest;
+    // Sent to later, it also keeps the place it had among the cards sent after it.
+    const back = from && from.queueIndex >= 0 ? Math.min(from.queueIndex, rest.length) : rest.length;
+    const later = [...rest.slice(0, back), item, ...rest.slice(back)];
+    setQueue(action === "later" ? later : rest);
+    setHistory((past) => (place === null ? [...past, { item, action }] : [...past.slice(0, place), { item, action }, ...past.slice(place)]));
+    const nextQueue = action === "later" ? later : rest;
     const order = (commits.current += 1);
     setFlights((current) => {
       const next = { ...current, [item.id]: { item, action, velocity, order, own } };
@@ -579,13 +598,13 @@ export function TriageStudy() {
   };
 
   // Catching a thrown card takes back exactly that card's action.
+  const caught = useRef<{ id: string; index: number; queueIndex: number } | null>(null);
   const catchFlight = (item: Item) => {
     toFront(item);
     setFlights((current) => without(current, item.id));
-    setHistory((past) => {
-      const index = past.map((entry) => entry.item.id).lastIndexOf(item.id);
-      return index < 0 ? past : [...past.slice(0, index), ...past.slice(index + 1)];
-    });
+    const index = history.map((entry) => entry.item.id).lastIndexOf(item.id);
+    caught.current = index < 0 ? null : { id: item.id, index, queueIndex: queue.findIndex((other) => other.id === item.id) };
+    if (index >= 0) setHistory((past) => [...past.slice(0, index), ...past.slice(index + 1)]);
     setAnnouncement(`Caught: ${item.text}.`);
   };
 
@@ -636,8 +655,8 @@ export function TriageStudy() {
   // themselves, so two cards leaving at once cannot each think the other is still going.
   // While more than one is going, it describes the newest of those still in the air, not the last one thrown.
   const newest = flightList.reduce<Flight | null>((latest, flight) => (latest && latest.order > flight.order ? latest : flight), null);
-  // Once the last throw has gone, a card still coming home in front is what there is to describe.
-  const settled: Live = focus && homing[focus.id] ? { ...REST, phase: "returning" } : REST;
+  // Once the last throw has gone, a card still coming home, in front or behind, is what there is to describe.
+  const settled: Live = Object.keys(homing).length > 0 ? { ...REST, phase: "returning" } : REST;
   const shown =
     live.phase !== "leaving" && live.phase !== "idle"
       ? live
@@ -714,7 +733,7 @@ export function TriageStudy() {
             slow={slow ? SLOW_FACTOR : 1}
             plain={plain}
             stageWidth={stageWidth}
-            onRelease={(action, velocity) => commit(item, action, velocity)}
+            onRelease={(action, velocity, resumed) => commit(item, action, velocity, false, resumed)}
             onCatch={() => catchFlight(item)}
             onBack={() => backToPlace(item)}
             onFront={(live) => {
