@@ -181,7 +181,7 @@ export function ScrubStudy() {
     lastX: number;
     position: number;
     overshoot: number;
-    before: { position: number; playing: boolean; fine: boolean };
+    before: { position: number; playing: boolean; fine: boolean; loading: boolean };
     /** Set while the press has not moved: where it was pressed, and the place that press points at. */
     tap: { x: number; y: number; target: number } | null;
     /** The press picked the playhead up where it was, so it is still on the place found before. */
@@ -321,7 +321,7 @@ export function ScrubStudy() {
   }, [mode, audible]);
   const stateText =
     // A press that has not moved is not yet a scrub, so it reads as whatever it interrupted.
-    mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : atEnd ? "ended" : drag.current?.before.playing ? "playing" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
+    mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : atEnd ? "ended" : drag.current?.before.loading ? "loading" : drag.current?.before.playing ? "playing" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
   const clock = hundredths ? formatClockFine(position) : formatClock(position, true);
 
   return (
@@ -391,11 +391,12 @@ export function ScrubStudy() {
           // A scrub must not start or extend a text selection; focus is given by hand instead.
           onMouseDown={(event) => event.preventDefault()}
           onPointerDown={(event) => {
-            if (event.button !== 0 || drag.current) return;
+            // Ctrl+click is the Mac's context menu, and a menu can swallow the release.
+            if (event.button !== 0 || (event.pointerType === "mouse" && event.ctrlKey) || drag.current) return;
             event.currentTarget.focus({ preventScroll: true });
             const rect = event.currentTarget.getBoundingClientRect();
             event.currentTarget.setPointerCapture(event.pointerId);
-            const before = { position, playing, fine };
+            const before = { position, playing, fine, loading: playing && !audible && waiting };
             sound.arm();
             if (playing) audioRef.current?.pause();
             const pressed = Math.min(DURATION, Math.max(0, ((event.clientX - rect.left) / rect.width) * DURATION));
@@ -421,16 +422,17 @@ export function ScrubStudy() {
           onPointerMove={(event) => {
             const gesture = drag.current;
             if (!gesture || event.pointerId !== gesture.pointerId) return;
+            // A mouse moving with no button down has let go somewhere the release never reached us.
+            if (event.pointerType === "mouse" && event.buttons === 0) return endGesture(true);
             const rect = event.currentTarget.getBoundingClientRect();
             if (gesture.tap && Math.hypot(event.clientX - gesture.tap.x, event.clientY - gesture.tap.y) > TAP_SLOP) {
               gesture.tap = null;
               setDragging(true);
             }
             // Still a tap: a few pixels of wobble must not move the playhead, or releasing would snap it back.
-            if (gesture.tap) {
-              gesture.lastX = event.clientX;
-              return;
-            }
+            // The press point is kept, so once the drag engages its first step covers all the travel so far
+            // and the same drag lands in the same place however the pointer events happened to be sampled.
+            if (gesture.tap) return;
             const away = plain ? 0 : event.clientY - (rect.top + rect.height / 2);
             const tier = scrubTier(away);
             setPull(away);
@@ -577,7 +579,7 @@ export function ScrubStudy() {
           plain || sound.running || dragging ? "invisible" : ""
         }`}
       >
-        If it is silent, lift and scrub again.
+        The first scrub can be silent. The next one sounds.
       </p>
       <span className="sr-only" aria-live="polite">
         {mode === "unavailable" ? "Audio could not be played." : ""}
