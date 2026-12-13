@@ -164,6 +164,8 @@ export function ScrubStudy() {
   // The ordinary version, for comparison: one rate whatever the pointer does, and no sound.
   const [plain, setPlain] = useState(false);
   const [rate, setRate] = useState<number | null>(null);
+  // The paused clock keeps hundredths after a scrub that ended in the slow tiers.
+  const [fine, setFine] = useState(false);
   const [overshoot, setOvershoot] = useState(0);
   // Focus given by a press is not keyboard focus, and must not draw the keyboard's ring.
   const [pointerFocus, setPointerFocus] = useState(false);
@@ -208,6 +210,7 @@ export function ScrubStudy() {
     if (audio.readyState >= 1) audio.currentTime = start;
     else pendingStart.current = start;
     setPosition(start);
+    setFine(false);
     setAudible(false);
     setMode("playing");
     // A play() interrupted by a pause or a scrub rejects too; only a real failure is reported.
@@ -236,6 +239,7 @@ export function ScrubStudy() {
     // Rounded to the millisecond, so repeated tenth-steps arrive exactly at a second, and at the end.
     const clamped = Math.round(Math.min(DURATION, Math.max(0, next)) * 1000) / 1000;
     setPosition(clamped);
+    setFine(false);
     const audio = audioRef.current;
     if (mode === "playing" && audio) {
       // A seek made before the file has loaded replaces the start that is waiting for it.
@@ -257,6 +261,8 @@ export function ScrubStudy() {
     // A press that never moved was a tap: it goes where it was pressed, even right beside the playhead.
     const landing = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
     setPosition(landing);
+    // A place found in the slow tiers keeps the precision it was found with.
+    setFine(!cancelled && !gesture.tap && rate !== null && rate <= 0.25);
     // A tap beside the playhead was first heard at the playhead; let the place it went to be heard too.
     if (!cancelled && landing !== gesture.position && !gesture.before.playing && !plain) sound.grain(landing);
     if (gesture.before.playing && landing < DURATION) playFrom(landing);
@@ -278,7 +284,8 @@ export function ScrubStudy() {
   const stateText =
     mode === "scrubbing" ? `${rate ?? 1}×` : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
   // In the slow tiers a tenth of a second is too coarse to show the playhead moving.
-  const clock = mode === "scrubbing" && rate !== null && rate <= 0.25 ? formatClockFine(position) : formatClock(position, true);
+  const clock =
+    (mode === "scrubbing" && rate !== null && rate <= 0.25) || (mode === "paused" && fine) ? formatClockFine(position) : formatClock(position, true);
 
   return (
     <Study
@@ -418,6 +425,13 @@ export function ScrubStudy() {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
             setPointerFocus(false);
             sound.arm();
+            // Space plays and pauses from here, so a moment found with the arrows can be heard without leaving.
+            if (event.key === " ") {
+              event.preventDefault();
+              if (playing) pause();
+              else playFrom(position);
+              return;
+            }
             const step = event.shiftKey ? 0.1 : 1;
             const moves: Record<string, number> = {
               ArrowRight: position + step,
@@ -504,7 +518,7 @@ export function ScrubStudy() {
           mode === "scrubbing" ? "invisible" : ""
         }`}
       >
-        Keyboard: arrows move a second, Shift with arrows a tenth.
+        Keyboard: arrows move a second, Shift with arrows a tenth, Space plays.
       </p>
       {/* True only until the sound is on; it keeps its line afterwards so nothing moves. */}
       <p

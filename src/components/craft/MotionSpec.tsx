@@ -16,7 +16,7 @@ const decisionRows = [
   },
   {
     question: "Which curve?",
-    answer: "Ease-out for anything answering the hand, ease-in-out for anything crossing the screen, a spring for anything that can be caught. Curves and springs in the studies only ever drive transform and opacity, plus colour. The scrubber's playhead moves by transform as well; its rate guide and played fill are drawn directly from the pointer or the audio clock, with no transition.",
+    answer: "Ease-out for movement answering the hand, ease-in-out for movement crossing the screen, a spring for anything that can be caught. Colour changes keep the standard 150ms curve. Curves and springs in the studies only ever drive transform and opacity, plus colour. The scrubber's playhead moves by transform as well; its rate guide and played fill are drawn directly from the pointer or the audio clock, with no transition.",
   },
   {
     question: "How fast?",
@@ -27,6 +27,7 @@ const decisionRows = [
 const curveRows = [
   { name: "out", use: "the scrubber track settling, switch thumbs", value: "cubic-bezier(0.23, 1, 0.32, 1)" },
   { name: "in-out", use: "the note and the receipt crossing the transfer link", value: "cubic-bezier(0.77, 0, 0.175, 1)" },
+  { name: "standard", use: "colour on buttons, toggles and links", value: "cubic-bezier(0.4, 0, 0.2, 1)" },
 ];
 
 const timingRows = [

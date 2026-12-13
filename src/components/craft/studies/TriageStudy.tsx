@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type AnimationPlaybackControls } from "framer-motion";
 import { slowSpring, spring, tap } from "@/lib/motion";
+import { useHydrated } from "@/lib/useHydrated";
 import {
   NO_REACH,
   decideTriage,
   hasLeftCatch,
   hasRetreated,
   heldOutcome,
-  rubberBand,
-  rubberBandInverse,
+  resistLeft,
   isReversing,
   projectLanding,
   releaseVelocity,
@@ -149,9 +149,8 @@ function QueueCard({
     /** What the card was doing when it was caught, which a still release continues. */
     heading: Heading;
     caughtAt: number;
-    /** Set when the last card is caught further left than resistance could ever hold it (it was
-     *  thrown there before it became the last). It then follows the hand, and goes no further left. */
-    beyond: number | null;
+    /** Where the card was when it was picked up, if left of rest: the last card resists from here. */
+    origin: number;
     /** The card has been taken somewhere new since the catch, so the drag now decides. */
     moved: boolean;
   } | null>(null);
@@ -176,8 +175,9 @@ function QueueCard({
   };
 
   // With nothing else waiting the last card cannot go left, and it resists being taken there.
-  const resisted = (raw: number) => (raw < 0 && !canLater ? -rubberBand(-raw, LAST_CARD_LIMIT) : raw);
-  const unresisted = (position: number) => (position < 0 && !canLater ? -rubberBandInverse(-position, LAST_CARD_LIMIT) : position);
+  // Resistance is measured from where the card was picked up, so one caught on its way back
+  // comes home with the hand one to one and only resists being taken further out.
+  const resisted = (raw: number, origin: number) => (canLater ? raw : resistLeft(raw, origin, LAST_CARD_LIMIT));
 
   const goHome = (velocity: number) => {
     travel.current?.stop();
@@ -243,14 +243,18 @@ function QueueCard({
   );
 
   // Escape gives a held card up, as it does a scrub: the card goes back and nothing is decided.
-  const cancelRef = useRef<() => void>(() => undefined);
+  // A gesture the browser takes away (to scroll the page, say) is different: it decided nothing
+  // either, so a card that was caught on its way out and never moved carries on out.
+  const cancelRef = useRef<(taken?: boolean) => void>(() => undefined);
   useEffect(() => {
-    cancelRef.current = () => {
-      if (!gesture.current) return;
+    cancelRef.current = (taken = false) => {
+      const active = gesture.current;
+      if (!active) return;
       gesture.current = null;
       onHold(false);
       clearTimeout(stillTimer.current);
-      goHome(0);
+      if (taken && !active.moved && (active.heading === "done" || active.heading === "later")) onRelease(active.heading, 0);
+      else goHome(0);
     };
   });
   useEffect(() => {
@@ -294,11 +298,10 @@ function QueueCard({
         // The plain version has no memory of what a caught card was doing.
         const heading: Heading = plain ? null : flightRef.current ? flightRef.current.action : x.get() !== 0 ? "home" : null;
         const outcome = heldOutcome(heading, false, decide(x.get(), 0));
-        const beyond = !canLater && x.get() <= -LAST_CARD_LIMIT * 0.9 ? x.get() : null;
         gesture.current = {
           pointerId: event.pointerId,
-          grabOffset: event.clientX - (beyond ?? unresisted(x.get())),
-          beyond,
+          grabOffset: event.clientX - x.get(),
+          origin: Math.min(0, x.get()),
           engaged,
           idleAt: event.timeStamp,
           reach: trackReach(NO_REACH, x.get()),
@@ -331,7 +334,9 @@ function QueueCard({
         }
         const last = active.samples[active.samples.length - 1];
         const raw = event.clientX - active.grabOffset;
-        x.set(active.beyond === null ? resisted(raw) : Math.max(raw, active.beyond));
+        // Once the card is back at rest or beyond, resistance is measured from rest again.
+        if (raw >= 0) active.origin = 0;
+        x.set(resisted(raw, active.origin));
         // A throw starts at the last moment the card was still, here as at the first move: a pause
         // mid-drag is not part of the flick that follows it. A twitch of a few pixels after the
         // pause is not a flick at all, and starts the measurement afresh with no speed.
@@ -381,11 +386,11 @@ function QueueCard({
       // If the capture goes without a release (the card was moved in the document, say), the
       // gesture is over: a card must never stay held by a pointer that can no longer let go.
       onLostPointerCapture={(event) => {
-        if (event.pointerId === gesture.current?.pointerId) cancelRef.current();
+        if (event.pointerId === gesture.current?.pointerId) cancelRef.current(true);
       }}
       onPointerCancel={(event) => {
-        // The browser took the gesture, usually to scroll the page: put the card back.
-        if (event.pointerId === gesture.current?.pointerId) cancelRef.current();
+        // The browser took the gesture, usually to scroll the page: the card goes back to what it was doing.
+        if (event.pointerId === gesture.current?.pointerId) cancelRef.current(true);
       }}
     >
       <p className={`text-sm leading-snug ${depth === 0 || flight ? "text-foreground" : "text-muted-foreground"}`}>
@@ -422,6 +427,7 @@ const without = <T,>(record: Record<string, T>, id: string) => {
 
 export function TriageStudy() {
   const reduceMotion = useReducedMotion() ?? false;
+  const hydrated = useHydrated();
   const stageRef = useRef<HTMLDivElement>(null);
   const [queue, setQueue] = useState(ITEMS);
   const [history, setHistory] = useState<{ item: Item; action: Action }[]>([]);
@@ -517,11 +523,14 @@ export function TriageStudy() {
         ? `${Math.round(shown.velocity)} px/s · pulled back · returns`
         : `${Math.round(shown.velocity)} px/s → ${Math.round(shown.landing)} px · ${shown.outcome === "return" ? "returns" : shown.outcome}`
       : shown.phase === "leaving"
-        ? shown.velocity === 0
-          ? shown.outcome === "done"
-            ? "done"
-            : "moved to later"
-          : `thrown ${shown.outcome} at ${Math.round(shown.velocity)} px/s`
+        ? `${
+            shown.velocity === 0
+              ? shown.outcome === "done"
+                ? "done"
+                : "moved to later"
+              : `thrown ${shown.outcome} at ${Math.round(shown.velocity)} px/s`
+            // Slowed down, there is time to do it, so say so.
+          }${slow && !reduceMotion ? " · can be caught" : ""}`
         : shown.phase === "returning"
           ? "returning · can be caught"
           : focus
@@ -540,7 +549,7 @@ export function TriageStudy() {
             label="Slow motion"
             pressed={slow}
             onChange={setSlow}
-            explains={reduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "Springs play four times slower. The hand is not slowed."}
+            explains={hydrated && reduceMotion ? "Reduced motion is on, so nothing travels to slow down." : "Springs play four times slower. The hand is not slowed."}
           />
           <StudyToggle
             label="Plain version"
