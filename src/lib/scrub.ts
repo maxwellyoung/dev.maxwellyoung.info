@@ -57,6 +57,16 @@ export function scrubStep(
   return { position: clamped, overshootPx: overshoot };
 }
 
+/**
+ * A position so close to the end that the clock would read the end is the end: the clock never
+ * says a clip is over while a press of Play would still run its last few milliseconds.
+ */
+export function settleAtEnd(position: number, duration: number, fine: boolean) {
+  // The same rounding as the clock, so the two can never disagree.
+  const scale = fine ? 100 : 10;
+  return Math.round(position * scale) >= Math.round(duration * scale) ? duration : position;
+}
+
 /** Hundredths, for the slow tiers where a tenth is too coarse to show the playhead moving. */
 export function formatClockFine(seconds: number) {
   const total = Math.round(Math.max(0, seconds) * 100);

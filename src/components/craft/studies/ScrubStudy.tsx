@@ -4,7 +4,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
-import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubStep, scrubTier } from "@/lib/scrub";
+import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubStep, scrubTier, settleAtEnd } from "@/lib/scrub";
 import { Readout, Study, StudyToggle, oncePerPress } from "./Study";
 
 // How long playback may stay silent before the readout admits it is waiting.
@@ -245,7 +245,9 @@ export function ScrubStudy() {
 
   const seek = (next: number, keepFine = false) => {
     // Rounded to the millisecond, so repeated tenth-steps arrive exactly at a second, and at the end.
-    const clamped = Math.round(Math.min(DURATION, Math.max(0, next)) * 1000) / 1000;
+    const rounded = Math.round(Math.min(DURATION, Math.max(0, next)) * 1000) / 1000;
+    // By key as by hand: a step that lands where the clock reads the end has reached it.
+    const clamped = settleAtEnd(rounded, DURATION, keepFine && fine);
     setPosition(clamped);
     if (!keepFine) setFine(false);
     const audio = audioRef.current;
@@ -272,9 +274,7 @@ export function ScrubStudy() {
     const released = cancelled ? gesture.before.position : gesture.tap ? gesture.tap.target : gesture.position;
     // A place found in the slow tiers keeps the precision it was found with.
     const keepsFine = cancelled ? gesture.before.fine : !gesture.tap && rate !== null && rate <= 0.25;
-    // Let go so close to the end that the clock would read the end, it is the end: the clock
-    // never says a clip is over while a press of Play would still run its last few milliseconds.
-    const landing = !cancelled && DURATION - released <= (keepsFine ? 0.005 : 0.05) ? DURATION : released;
+    const landing = cancelled ? released : settleAtEnd(released, DURATION, keepsFine);
     setPosition(landing);
     setFine(keepsFine);
     // A tap beside the playhead was first heard at the playhead; let the place it went to be heard too.
@@ -296,7 +296,8 @@ export function ScrubStudy() {
     return () => clearTimeout(timer);
   }, [mode, audible]);
   const stateText =
-    mode === "scrubbing" ? `${rate ?? 1}×` : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
+    // A press that has not moved is not yet a scrub, so it reads as whatever it interrupted.
+    mode === "scrubbing" ? (dragging ? `${rate ?? 1}×` : drag.current?.before.playing ? "playing" : position >= DURATION ? "ended" : "paused") : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
   // In the slow tiers a tenth of a second is too coarse to show the playhead moving.
   const hundredths = (mode === "scrubbing" && rate !== null && rate <= 0.25) || (mode === "paused" && fine);
   const clock = hundredths ? formatClockFine(position) : formatClock(position, true);

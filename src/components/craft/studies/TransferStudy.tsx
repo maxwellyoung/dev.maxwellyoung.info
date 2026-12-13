@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check } from "lucide-react";
 import { spring, tap } from "@/lib/motion";
@@ -13,7 +13,7 @@ import {
   transferStatus,
   transferStepsDone,
 } from "@/lib/transferModel";
-import { Study, StudyToggle, studyButtonClass, oncePerPress } from "./Study";
+import { Study, StudyToggle, studyButtonClass, oncePerPress, useSamePress } from "./Study";
 
 const UPLOAD_MS = 2600;
 const VERIFY_MS = 1500;
@@ -31,6 +31,7 @@ function ConnectionSwitch({ device, online, onChange }: { device: string; online
       aria-checked={online}
       // The name carries the word on show, so "click Offline" finds it by voice.
       aria-label={`${device} connection: ${online ? "Online" : "Offline"}`}
+      onKeyDown={oncePerPress}
       onClick={() => onChange(!online)}
       className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
     >
@@ -119,9 +120,7 @@ export function TransferStudy() {
   // Only a stalled transfer can be put back: the Mac is away, or the receipt is held somewhere.
   // A send with nothing wrong never shows it.
   const resettable = !restartable && phase === "waiting";
-  // What the second button said when the pointer went down on it. If the upload ends under a
-  // press, the release must not run an action the press never saw.
-  const pressedAs = useRef<"reset" | "cancel" | null>(null);
+
   const drawn = transferLink(state);
   // Under reduced motion the note does not ride the upload: it is at the phone until the upload
   // has finished, then at the relay. The bar and the percentage still show the progress.
@@ -131,12 +130,15 @@ export function TransferStudy() {
   const primaryLabel =
     restartable ? "Start over" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
 
+  const primaryPress = useSamePress(primaryLabel);
+  const secondPress = useSamePress(resettable ? "Reset" : "Cancel");
+
   return (
     <Study
       title="Sent is not received"
       source="Margin"
       href="/case-study/margin"
-      note="An upload finishing does not mean the other device has the note. Send it, then take either device offline at any point; take the phone offline just after the upload and the Mac imports a note the phone cannot confirm until it is back. The percentage stops when measuring stops, and only the Mac's receipt produces the check."
+      note="An upload finishing does not mean the other device has the note. Send it, then take either device offline at any point. Try the phone just after the upload: the Mac imports a note the phone cannot confirm until it is back."
       controls={
         <>
           <StudyToggle
@@ -320,12 +322,14 @@ export function TransferStudy() {
         <div className="flex gap-2">
           <motion.button
             type="button"
-            onKeyDown={oncePerPress}
+            {...primaryPress.handlers}
             className={`${studyButtonClass} min-w-[7.5rem]`}
             aria-disabled={blocked}
             whileTap={shouldReduceMotion || blocked ? undefined : tap.press}
             transition={spring.snappy}
             onClick={() => {
+              // Held through a change of label ("Waiting" becoming "Start over"), a press does nothing.
+              if (!primaryPress.same()) return;
               if (!blocked) dispatch(restartable ? { type: "another" } : { type: "send" });
             }}
           >
@@ -334,19 +338,14 @@ export function TransferStudy() {
           {/* Always present, so the status beside it never moves and focus is never left on a button that has gone. */}
           <motion.button
             type="button"
-            onKeyDown={oncePerPress}
+            {...secondPress.handlers}
             className={`${studyButtonClass} min-w-[5.5rem]`}
             aria-disabled={!cancellable && !resettable}
             whileTap={shouldReduceMotion || (!cancellable && !resettable) ? undefined : tap.press}
             transition={spring.snappy}
-            onPointerDown={() => {
-              pressedAs.current = resettable ? "reset" : "cancel";
-            }}
             onClick={() => {
-              const now = resettable ? "reset" : "cancel";
-              const pressed = pressedAs.current ?? now;
-              pressedAs.current = null;
-              if (pressed !== now) return;
+              // If the upload ends under a press on Cancel, the release must not reset.
+              if (!secondPress.same()) return;
               dispatch(resettable ? { type: "another" } : { type: "cancel" });
             }}
           >
