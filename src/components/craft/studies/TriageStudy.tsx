@@ -25,6 +25,10 @@ type Live = { phase: "idle" | "dragging" | "returning" | "leaving"; velocity: nu
 const REST: Live = { phase: "idle", velocity: 0, landing: 0, outcome: "return" };
 
 /** Where a card sits in the stack: 0 is in focus, each step back is lower, smaller and fainter. */
+const HINT_START = 24;
+const DRAG_SLOP = 6;
+const LAST_CARD_RESISTANCE = 0.35;
+
 const stackPose = (depth: number) => ({ y: depth * 10, scale: 1 - depth * 0.06, opacity: 1 - depth * 0.3 });
 
 /**
@@ -63,13 +67,25 @@ function QueueCard({
   // The point at which the whole card is past the stage edge.
   const offscreen = () => stageWidth() / 2 + CARD_WIDTH / 2 + 12;
   const side = (action: Action) => (action === "done" ? 1 : -1);
+  const threshold = () => Math.min(120, stageWidth() * 0.3);
   const x = useMotionValue(enterFrom && !reduceMotion ? side(enterFrom) * offscreen() : 0);
   const rotate = useTransform(x, [-240, 240], [-5, 5]);
   // Each hint sits on the trailing edge, so it stays on stage as the card leaves.
-  const doneHint = useTransform(x, [24, 120], [0, 1]);
-  const laterHint = useTransform(x, [-120, -24], [1, 0]);
+  // They are fully lit exactly where a slow release would commit, and dim when the card is far enough
+  // out but being pulled back, so the card itself says what letting go would do.
+  const intent = useMotionValue(1);
+  const hint = (distance: number, strength: number) =>
+    Math.min(1, Math.max(0, (distance - HINT_START) / (threshold() - HINT_START))) * strength;
+  const doneHint = useTransform([x, intent], ([position, strength]: number[]) => hint(position, strength));
+  const laterHint = useTransform([x, intent], ([position, strength]: number[]) => hint(-position, strength));
   const travel = useRef<AnimationPlaybackControls | null>(null);
-  const gesture = useRef<{ pointerId: number; grabOffset: number; samples: { t: number; x: number }[] } | null>(null);
+  const gesture = useRef<{
+    pointerId: number;
+    grabOffset: number;
+    /** False until the pointer has clearly moved sideways, so a vertical scroll that starts here does not nudge the card. */
+    engaged: boolean;
+    samples: { t: number; x: number }[];
+  } | null>(null);
   const stillTimer = useRef<ReturnType<typeof setTimeout>>();
   // Kept in refs for the listeners below, which outlive any one render.
   const flightRef = useRef(flight);
@@ -79,15 +95,19 @@ function QueueCard({
     exitedRef.current = onExited;
   });
 
-  const threshold = () => Math.min(120, stageWidth() * 0.3);
   const decide = (position: number, velocity: number): TriageOutcome => {
     const outcome = decideTriage(position, velocity, threshold());
     // With nothing else waiting there is no "later" to send the last card to.
     return outcome === "later" && !canLater ? "return" : outcome;
   };
 
+  // With nothing else waiting the last card cannot go left, and it resists being taken there.
+  const resisted = (raw: number) => (raw < 0 && !canLater ? raw * LAST_CARD_RESISTANCE : raw);
+  const unresisted = (position: number) => (position < 0 && !canLater ? position / LAST_CARD_RESISTANCE : position);
+
   const goHome = (velocity: number) => {
     travel.current?.stop();
+    intent.set(1);
     if (x.get() === 0) return onLive(REST);
     onLive({ ...REST, phase: reduceMotion ? "idle" : "returning" });
     travel.current = animate(x, 0, reduceMotion ? { duration: 0 } : { ...spring.default, velocity });
@@ -167,22 +187,34 @@ function QueueCard({
         event.currentTarget.setPointerCapture(event.pointerId);
         // Catching: whatever the card was doing stops here and it continues from where it is.
         travel.current?.stop();
+        // A card caught on the move is already being dragged; one at rest waits for sideways intent.
+        const engaged = flightRef.current !== null || x.get() !== 0;
         gesture.current = {
           pointerId: event.pointerId,
-          grabOffset: event.clientX - x.get(),
+          grabOffset: event.clientX - unresisted(x.get()),
+          engaged,
           samples: [{ t: event.timeStamp, x: event.clientX }],
         };
         if (flightRef.current) onCatch();
-        onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome: decide(x.get(), 0) });
+        if (engaged) onLive({ phase: "dragging", velocity: 0, landing: x.get(), outcome: decide(x.get(), 0) });
       }}
       onPointerMove={(event) => {
         const active = gesture.current;
         if (!active || event.pointerId !== active.pointerId) return;
-        x.set(event.clientX - active.grabOffset);
+        if (!active.engaged) {
+          if (Math.abs(event.clientX - active.grabOffset) < DRAG_SLOP) return;
+          // Start the drag from here, so the card does not jump by the distance it waited.
+          active.engaged = true;
+          active.grabOffset = event.clientX;
+        }
+        x.set(resisted(event.clientX - active.grabOffset));
         active.samples.push({ t: event.timeStamp, x: event.clientX });
         if (active.samples.length > 12) active.samples.shift();
-        const report = (speed: number) =>
-          onLive({ phase: "dragging", velocity: speed, landing: projectLanding(x.get(), speed), outcome: decide(x.get(), speed) });
+        const report = (speed: number) => {
+          const outcome = decide(x.get(), speed);
+          intent.set(outcome === "return" && Math.abs(x.get()) >= threshold() ? 0.35 : 1);
+          onLive({ phase: "dragging", velocity: speed, landing: projectLanding(x.get(), speed), outcome });
+        };
         report(releaseVelocity(active.samples));
         // A card held still has no speed, even though no further move arrives to say so.
         clearTimeout(stillTimer.current);
@@ -198,9 +230,13 @@ function QueueCard({
         // A pause before letting go is not a throw.
         const held = event.timeStamp - active.samples[active.samples.length - 1].t > 80;
         const velocity = held ? 0 : releaseVelocity(active.samples);
+        if (!active.engaged) return;
         const outcome = decide(x.get(), velocity);
         if (outcome === "return") goHome(velocity);
-        else onRelease(outcome, velocity);
+        else {
+          intent.set(1);
+          onRelease(outcome, velocity);
+        }
       }}
       onPointerCancel={(event) => {
         // The browser took the gesture, usually to scroll the page: put the card back.
@@ -217,13 +253,16 @@ function QueueCard({
         <motion.span style={{ opacity: doneHint }} className="text-accent">
           Done
         </motion.span>
-        <motion.span style={{ opacity: laterHint }} className="text-muted-foreground">
+        {/* No hint for an outcome that is not on offer. */}
+        <motion.span style={{ opacity: laterHint }} className={`text-muted-foreground ${canLater ? "" : "invisible"}`}>
           Later
         </motion.span>
       </div>
     </motion.div>
   );
 }
+
+const ignoreLive = () => undefined;
 
 const without = <T,>(record: Record<string, T>, id: string) => {
   const next = { ...record };
@@ -238,7 +277,8 @@ export function TriageStudy() {
   const [history, setHistory] = useState<{ item: Item; action: Action }[]>([]);
   // Cards that have been committed and are still on their way out. The queue has already moved on.
   const [flights, setFlights] = useState<Record<string, Flight>>({});
-  const [entering, setEntering] = useState<Record<string, Action>>({});
+  // The one card an undo is bringing back from off stage, and the side it left by.
+  const [entering, setEntering] = useState<{ id: string; from: Action } | null>(null);
   // Bumped to give a card a fresh element when it must re-enter the stage instead of moving within it.
   const [epochs, setEpochs] = useState<Record<string, number>>({});
   const [live, setLive] = useState<Live>(REST);
@@ -255,8 +295,15 @@ export function TriageStudy() {
     const rest = queue.filter((other) => other.id !== item.id);
     setQueue(action === "later" ? [...rest, item] : rest);
     setHistory((past) => [...past, { item, action }]);
-    setFlights((current) => ({ ...current, [item.id]: { item, action, velocity } }));
-    setEntering((current) => without(current, item.id));
+    const nextQueue = action === "later" ? [...rest, item] : rest;
+    setFlights((current) => {
+      const next = { ...current, [item.id]: { item, action, velocity } };
+      // A card still on its way to "later" that is now the one in focus turns round instead of leaving and coming back.
+      const nextFocus = nextQueue[0];
+      if (nextFocus && nextFocus.id !== item.id) delete next[nextFocus.id];
+      return next;
+    });
+    setEntering(null);
     setLive({ phase: "leaving", velocity, landing: 0, outcome: action });
     const left = action === "later" ? rest.length + 1 : rest.length;
     setAnnouncement(`${action === "done" ? "Done" : "Moved to later"}: ${item.text}. ${left} in the queue.`);
@@ -291,7 +338,7 @@ export function TriageStudy() {
       setFlights((current) => without(current, last.item.id));
       setLive(REST);
     } else {
-      setEntering((current) => ({ ...current, [last.item.id]: last.action }));
+      setEntering({ id: last.item.id, from: last.action });
       bump(last.item.id);
     }
     setAnnouncement(`Brought back: ${last.item.text}.`);
@@ -307,7 +354,7 @@ export function TriageStudy() {
 
   const readout =
     live.phase === "dragging"
-      ? `dragging · ${Math.round(live.velocity)} px/s · lands at ${Math.round(live.landing)} px · ${live.outcome === "return" ? "returns" : live.outcome}`
+      ? `${Math.round(live.velocity)} px/s → ${Math.round(live.landing)} px · ${live.outcome === "return" ? "returns" : live.outcome}`
       : live.phase === "leaving"
         ? `thrown ${live.outcome} at ${Math.round(live.velocity)} px/s`
         : live.phase === "returning"
@@ -329,14 +376,15 @@ export function TriageStudy() {
             item={item}
             depth={depth}
             flight={flights[item.id] ?? null}
-            enterFrom={entering[item.id] ?? null}
+            enterFrom={depth === 0 && entering?.id === item.id ? entering.from : null}
             canLater={canLater}
             reduceMotion={reduceMotion}
             stageWidth={stageWidth}
             onRelease={(action, velocity) => commit(item, action, velocity)}
             onCatch={() => catchFlight(item)}
             onExited={() => exited(item)}
-            onLive={setLive}
+            // Only the card being handled reports; a waiting card settling behind it must not overwrite the readout.
+            onLive={depth === 0 || flights[item.id] ? setLive : ignoreLive}
           />
         ))}
         {empty ? (
@@ -345,19 +393,28 @@ export function TriageStudy() {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+        {/* Three fixed slots, so nothing shifts and focus is never left on a button that has gone. */}
         <motion.button
           type="button"
-          className={studyButtonClass}
-          aria-disabled={!canLater}
-          whileTap={reduceMotion || !canLater ? undefined : tap.press}
+          className={`${studyButtonClass} min-w-[4.75rem]`}
+          aria-disabled={!empty && !canLater}
+          whileTap={reduceMotion || (!empty && !canLater) ? undefined : tap.press}
           transition={spring.snappy}
-          onClick={() => focus && canLater && commit(focus, "later", 0)}
+          onClick={() => {
+            if (empty) {
+              setQueue(ITEMS);
+              setHistory([]);
+              setEntering(null);
+              setLive(REST);
+              setAnnouncement("Queue refilled.");
+            } else if (focus && canLater) commit(focus, "later", 0);
+          }}
         >
-          Later
+          {empty ? "Refill" : "Later"}
         </motion.button>
         <motion.button
           type="button"
-          className={studyButtonClass}
+          className={`${studyButtonClass} min-w-[4.75rem]`}
           aria-disabled={!focus}
           whileTap={reduceMotion || !focus ? undefined : tap.press}
           transition={spring.snappy}
@@ -367,7 +424,7 @@ export function TriageStudy() {
         </motion.button>
         <motion.button
           type="button"
-          className={studyButtonClass}
+          className={`${studyButtonClass} min-w-[4.75rem]`}
           aria-disabled={history.length === 0}
           whileTap={reduceMotion || history.length === 0 ? undefined : tap.press}
           transition={spring.snappy}
@@ -375,21 +432,6 @@ export function TriageStudy() {
         >
           Undo
         </motion.button>
-        {empty ? (
-          <button
-            type="button"
-            className={studyButtonClass}
-            onClick={() => {
-              setQueue(ITEMS);
-              setHistory([]);
-              setEntering({});
-              setLive(REST);
-              setAnnouncement("Queue refilled.");
-            }}
-          >
-            Refill
-          </button>
-        ) : null}
       </div>
       <div className="mt-3 text-center">
         <Readout>{readout}</Readout>

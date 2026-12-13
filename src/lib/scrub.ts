@@ -9,6 +9,9 @@ export const SCRUB_TIERS = [
   { within: Infinity, rate: 0.1, label: "tenth speed" },
 ] as const;
 
+/** The distances at which the rate changes, for drawing them. */
+export const SCRUB_BOUNDARIES = SCRUB_TIERS.map((tier) => tier.within).filter(Number.isFinite);
+
 export function scrubTier(distanceFromTrack: number) {
   const distance = Math.abs(distanceFromTrack);
   return SCRUB_TIERS.find((tier) => distance <= tier.within) ?? SCRUB_TIERS[SCRUB_TIERS.length - 1];
@@ -52,6 +55,13 @@ export function scrubStep(
     );
   }
   return { position: clamped, overshootPx: overshoot };
+}
+
+/** Hundredths, for the slow tiers where a tenth is too coarse to show the playhead moving. */
+export function formatClockFine(seconds: number) {
+  const total = Math.round(Math.max(0, seconds) * 100);
+  const whole = Math.floor(total / 100);
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}.${String(total % 100).padStart(2, "0")}`;
 }
 
 export function formatClock(seconds: number, tenths = false) {

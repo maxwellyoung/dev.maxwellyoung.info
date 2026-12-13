@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatClock, scrubStep, scrubTier } from "./scrub";
+import { formatClock, formatClockFine, scrubStep, scrubTier } from "./scrub";
 
 test("scrub rate falls as the pointer leaves the track", () => {
   assert.equal(scrubTier(0).rate, 1);
@@ -36,4 +36,6 @@ test("clock formatting", () => {
   assert.equal(formatClock(5.1, true), "0:05.1");
   assert.equal(formatClock(0.1 + 0.2 + 4.8, true), "0:05.1");
   assert.equal(formatClock(75), "1:15");
+  assert.equal(formatClockFine(8.047), "0:08.05");
+  assert.equal(formatClockFine(8.999), "0:09.00");
 });

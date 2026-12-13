@@ -139,3 +139,25 @@ export function transferStepsDone(state: TransferState): number {
       return 4;
   }
 }
+
+/**
+ * Where things actually are, which is more than the phone can know. Positions run along
+ * the link: 0 is the phone, 0.5 the relay that holds an upload, 1 the Mac.
+ */
+export function transferLink(state: TransferState): { note: number; receipt: number | null } {
+  // A receipt exists once the Mac has issued one. It gets no further than the relay while the phone is offline.
+  if (state.receiptHeld) return { note: 1, receipt: 0.5 };
+  switch (state.phase) {
+    case "saved":
+      return { note: 0, receipt: null };
+    case "sending":
+    case "interrupted":
+      return { note: state.progress / 2, receipt: null };
+    case "waiting":
+      return { note: 0.5, receipt: null };
+    case "verifying":
+      return { note: 1, receipt: null };
+    case "received":
+      return { note: 1, receipt: 0 };
+  }
+}

@@ -7,6 +7,7 @@ import { spring, tap } from "@/lib/motion";
 import {
   TRANSFER_STEPS,
   initialTransfer,
+  transferLink,
   transferReducer,
   transferStatus,
   transferStepsDone,
@@ -29,12 +30,12 @@ function ConnectionSwitch({ device, online, onChange }: { device: string; online
       <span
         aria-hidden="true"
         className={`relative h-4 w-7 rounded-full border transition-colors duration-150 ${
-          online ? "border-accent/50 bg-accent/20" : "border-[hsl(var(--border))] bg-transparent"
+          online ? "border-foreground/40 bg-foreground/10" : "border-[hsl(var(--border))] bg-transparent"
         }`}
       >
         <span
           className={`absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full transition-[left,background-color] duration-150 motion-reduce:transition-none ${
-            online ? "left-[13px] bg-accent" : "left-[2px] bg-muted-foreground/60"
+            online ? "left-[13px] bg-foreground" : "left-[2px] bg-muted-foreground/60"
           }`}
         />
       </span>
@@ -73,6 +74,8 @@ export function TransferStudy() {
   // Retrying needs a connection; pressing it offline would do nothing.
   const blocked = inFlight || (phase === "interrupted" && !state.phoneOnline);
   const onMac = phase === "received" || state.receiptHeld;
+  const cancellable = phase === "sending" || phase === "interrupted";
+  const link = transferLink(state);
   const percent = Math.round(state.progress * 100);
   const primaryLabel =
     phase === "received" ? "Send another" : phase === "interrupted" ? "Retry" : phase === "sending" ? "Sending" : inFlight ? "Waiting" : "Send to Mac";
@@ -98,7 +101,7 @@ export function TransferStudy() {
               aria-hidden="true"
             >
               <div
-                className={`h-full origin-left ${phase === "interrupted" ? "bg-muted-foreground/50" : "bg-accent"} ${phase === "sending" || phase === "interrupted" ? "" : "opacity-0"}`}
+                className={`h-full origin-left ${phase === "interrupted" ? "bg-muted-foreground/50" : "bg-foreground"} ${phase === "sending" || phase === "interrupted" ? "" : "opacity-0"}`}
                 style={{ transform: `scaleX(${state.progress})` }}
               />
             </div>
@@ -127,14 +130,62 @@ export function TransferStudy() {
         </section>
       </div>
 
-      <ol className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4" aria-label="What the phone knows">
+      {/* The whole picture, which neither device has: where the note is, and where its receipt is. */}
+      <div aria-hidden="true" className="mt-5">
+        <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">Where it actually is</p>
+        <div className="relative mx-1 mt-3 h-2">
+          <span
+            className={`absolute left-0 top-1/2 w-1/2 -translate-y-1/2 border-t ${state.phoneOnline ? "border-foreground/30" : "border-dashed border-muted-foreground/40"}`}
+          />
+          <span
+            className={`absolute left-1/2 top-1/2 w-1/2 -translate-y-1/2 border-t ${state.macOnline ? "border-foreground/30" : "border-dashed border-muted-foreground/40"}`}
+          />
+          {[0, 50, 100].map((stop) => (
+            <span
+              key={stop}
+              className="absolute top-1/2 h-2 w-px -translate-x-1/2 -translate-y-1/2 bg-muted-foreground/50"
+              style={{ left: `${stop}%` }}
+            />
+          ))}
+          {/* The note. It follows the upload exactly while sending, and eases between stops otherwise. */}
+          <span
+            key={phase === "saved" ? "resting" : `attempt-${attempt}`}
+            data-link="note"
+            className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full motion-reduce:transition-none ${
+              phase === "interrupted" ? "bg-muted-foreground" : "bg-foreground"
+            } ${phase === "sending" ? "" : "transition-[left,background-color] duration-300 ease-out"}`}
+            style={{ left: `${link.note * 100}%` }}
+          />
+          {/* The receipt, the only accent in the study. It starts at the Mac and has to make it back. */}
+          <span
+            key={`receipt-${attempt}`}
+            data-link="receipt"
+            className={`absolute top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background transition-[left,opacity] duration-300 ease-out motion-reduce:transition-none ${
+              link.receipt === null ? "opacity-0" : "opacity-100"
+            }`}
+            style={{ left: `${(link.receipt ?? 1) * 100}%` }}
+          />
+        </div>
+        <div className="mt-1.5 grid grid-cols-3 text-xs text-muted-foreground">
+          <span>Phone</span>
+          <span className="text-center">Relay</span>
+          <span className="text-right">Mac</span>
+        </div>
+      </div>
+
+      <p id="transfer-known" className="mt-5 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
+        What the phone knows
+      </p>
+      <ol className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4" aria-labelledby="transfer-known">
         {TRANSFER_STEPS.map((step, index) => {
           const done = index < stepsDone;
           return (
             <li key={step} className={`flex items-center gap-2 text-xs ${done ? "text-foreground" : "text-muted-foreground"}`}>
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-150 ${done ? "bg-accent" : "bg-muted-foreground/30"}`}
+                className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-150 ${
+                  done ? (index === TRANSFER_STEPS.length - 1 ? "bg-accent" : "bg-foreground") : "bg-muted-foreground/30"
+                }`}
               />
               {step}
               <span className="sr-only">{done ? ", confirmed" : ", not confirmed"}</span>
@@ -151,15 +202,23 @@ export function TransferStudy() {
             aria-disabled={blocked}
             whileTap={shouldReduceMotion || blocked ? undefined : tap.press}
             transition={spring.snappy}
-            onClick={() => dispatch(phase === "received" ? { type: "another" } : { type: "send" })}
+            onClick={() => {
+              if (!blocked) dispatch(phase === "received" ? { type: "another" } : { type: "send" });
+            }}
           >
             {primaryLabel}
           </motion.button>
-          {phase === "sending" || phase === "interrupted" ? (
-            <button type="button" className={studyButtonClass} onClick={() => dispatch({ type: "cancel" })}>
-              Cancel
-            </button>
-          ) : null}
+          {/* Always present, so the status beside it never moves and focus is never left on a button that has gone. */}
+          <motion.button
+            type="button"
+            className={studyButtonClass}
+            aria-disabled={!cancellable}
+            whileTap={shouldReduceMotion || !cancellable ? undefined : tap.press}
+            transition={spring.snappy}
+            onClick={() => dispatch({ type: "cancel" })}
+          >
+            Cancel
+          </motion.button>
         </div>
         <p className="min-w-0 flex-1 basis-56 text-sm">
           <span className="font-medium text-foreground">

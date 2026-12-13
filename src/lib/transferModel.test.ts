@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   initialTransfer,
+  transferLink,
   transferReducer,
   transferStatus,
   transferStepsDone,
@@ -74,4 +75,18 @@ test("repeated presses, cancelled attempts and late receipts change nothing", ()
   assert.deepEqual(run([{ type: "receipt", attempt: 1 }], second), second);
   const done = run([{ type: "receipt", attempt: 2 }], second);
   assert.deepEqual(run([{ type: "receipt", attempt: 2 }], done), done);
+});
+
+test("the link shows where the note and the receipt actually are", () => {
+  assert.deepEqual(transferLink(initialTransfer), { note: 0, receipt: null });
+  const half = run([{ type: "send" }, { type: "uploaded-more", fraction: 0.5 }]);
+  assert.deepEqual(transferLink(half), { note: 0.25, receipt: null });
+  // An offline Mac leaves the upload at the relay.
+  assert.deepEqual(transferLink(run([{ type: "mac", online: false }, { type: "send" }, upload])), { note: 0.5, receipt: null });
+  const checking = run([{ type: "send" }, upload]);
+  assert.deepEqual(transferLink(checking), { note: 1, receipt: null });
+  // A receipt the offline phone cannot hear stops at the relay, then completes the trip.
+  const held = run([{ type: "phone", online: false }, { type: "receipt", attempt: 1 }], checking);
+  assert.deepEqual(transferLink(held), { note: 1, receipt: 0.5 });
+  assert.deepEqual(transferLink(run([{ type: "phone", online: true }], held)), { note: 1, receipt: 0 });
 });

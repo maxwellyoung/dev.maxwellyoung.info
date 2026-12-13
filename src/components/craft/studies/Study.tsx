@@ -30,11 +30,12 @@ export function Study({
 /** One quiet line of live values, so the mechanic is visible while it runs. */
 export function Readout({ children }: { children: ReactNode }) {
   return (
-    <p aria-hidden="true" className="min-h-[1.25rem] font-mono text-xs text-muted-foreground">
+    // One line always: a readout that wraps mid-gesture would move the page under the pointer.
+    <p aria-hidden="true" className="h-5 overflow-hidden whitespace-nowrap font-mono text-xs leading-5 text-muted-foreground">
       {children}
     </p>
   );
 }
 
 export const studyButtonClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:text-muted-foreground aria-disabled:hover:border-[hsl(var(--border))]";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[hsl(var(--border))] px-3 text-sm font-medium text-foreground transition-colors duration-150 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 aria-disabled:cursor-default aria-disabled:text-muted-foreground aria-disabled:opacity-50 aria-disabled:hover:border-[hsl(var(--border))]";

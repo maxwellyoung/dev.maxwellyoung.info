@@ -18,9 +18,10 @@ test("reversing before release returns the card even past the commit point", () 
   assert.equal(decideTriage(-200, 400, 120), "return");
 });
 
-test("a pull back hard enough to carry the card across commits to the other side", () => {
-  assert.equal(decideTriage(22, -1061, 120), "later");
-  assert.equal(decideTriage(-22, 1061, 120), "done");
+test("a brisk pull back still returns; only a card carried across the centre can be thrown the other way", () => {
+  assert.equal(decideTriage(64, -944, 120), "return");
+  assert.equal(decideTriage(22, -1061, 120), "return");
+  assert.equal(decideTriage(-10, -944, 120), "later");
 });
 
 test("projection and velocity sampling", () => {
