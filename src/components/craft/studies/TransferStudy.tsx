@@ -205,9 +205,12 @@ export function TransferStudy() {
           {/* The note. It follows the upload exactly while sending, and eases forward between stops
               otherwise. A hand-over cut short puts it back at the relay at once: it never travels backwards.
               Each mark rides a carrier as wide as the link, so its position is a transform, not layout. */}
+          {/* The carriers reach a full link-width past the Mac when they are there; this window keeps
+              that out of the page's width while leaving room for the marks at either end. */}
+          <div className="absolute -inset-x-1 -inset-y-1 overflow-hidden">
           <span
             key={phase === "saved" ? "resting" : `attempt-${attempt}`}
-            className={`absolute inset-x-0 top-1/2 h-0 motion-reduce:transition-none ${
+            className={`absolute inset-x-1 top-1/2 h-0 motion-reduce:transition-none ${
               phase === "sending" || phase === "waiting" ? "" : "transition-transform ease-in-out-strong"
             }`}
             style={{ transform: `translateX(${link.note * 100}%)`, transitionDuration: `${travelMs}ms` }}
@@ -223,7 +226,7 @@ export function TransferStudy() {
           <span
             // A receipt cut off on its way back is a new mark at the relay: it never travels backwards.
             key={`receipt-${attempt}-${state.receiptDrops}`}
-            className={`absolute inset-x-0 top-1/2 h-0 ease-in-out-strong motion-reduce:transition-none ${
+            className={`absolute inset-x-1 top-1/2 h-0 ease-in-out-strong motion-reduce:transition-none ${
               // A cleared receipt simply goes; only a live one travels. It is whole from its first
               // frame at the Mac and starts slowly, so it is seen leaving.
               link.receipt === null ? "opacity-0" : "opacity-100 transition-transform"
@@ -235,6 +238,7 @@ export function TransferStudy() {
               className="absolute left-0 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent bg-background"
             />
           </span>
+          </div>
         </div>
         <div className="mt-1.5 grid grid-cols-3 text-xs text-muted-foreground">
           <span>Phone</span>
