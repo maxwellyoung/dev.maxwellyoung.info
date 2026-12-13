@@ -7,6 +7,8 @@ import { spring, tap } from "@/lib/motion";
 import { SCRUB_BOUNDARIES, formatClock, formatClockFine, scrubStep, scrubTier } from "@/lib/scrub";
 import { Readout, Study, StudyToggle } from "./Study";
 
+// How long playback may stay silent before the readout admits it is waiting.
+const LOADING_AFTER_MS = 150;
 const SRC = "/craft/1kiss-hook.m4a";
 const DURATION = 18;
 // Loudness per slice of the clip, measured from the file when it was added.
@@ -263,11 +265,18 @@ export function ScrubStudy() {
 
   const playing = mode === "playing";
   // A scrub over a playing clip resumes on release, so the button keeps saying what a press would do then.
-  const resumes = playing || (mode === "scrubbing" && drag.current?.before.playing === true);
+  const resumes = playing || (mode === "scrubbing" && drag.current?.before.playing === true && position < DURATION);
   const guideLength = Math.min(Math.abs(pull), GUIDE_REACH);
   const fraction = position / DURATION;
+  // Sound takes a frame or two to start even from a loaded clip. Only a real wait is called loading.
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (mode !== "playing" || audible) return setWaiting(false);
+    const timer = setTimeout(() => setWaiting(true), LOADING_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [mode, audible]);
   const stateText =
-    mode === "scrubbing" ? `${rate ?? 1}×` : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? "loading" : mode;
+    mode === "scrubbing" ? `${rate ?? 1}×` : mode === "unavailable" ? "no audio" : mode === "playing" && !audible ? (waiting ? "loading" : "playing") : mode;
   // In the slow tiers a tenth of a second is too coarse to show the playhead moving.
   const clock = mode === "scrubbing" && rate !== null && rate <= 0.25 ? formatClockFine(position) : formatClock(position, true);
 
@@ -388,6 +397,10 @@ export function ScrubStudy() {
             sound.arm();
             if (event.pointerId === drag.current?.pointerId) endGesture(false);
           }}
+          // A capture lost without a release must not leave the scrub held.
+          onLostPointerCapture={(event) => {
+            if (event.pointerId === drag.current?.pointerId) endGesture(true);
+          }}
           onPointerCancel={(event) => {
             if (event.pointerId === drag.current?.pointerId) endGesture(true);
           }}
@@ -499,13 +512,13 @@ export function ScrubStudy() {
           plain || sound.running || mode === "scrubbing" ? "invisible" : ""
         }`}
       >
-        Sound starts on your second touch.
+        If it is silent, lift and scrub again.
       </p>
       <span className="sr-only" aria-live="polite">
         {mode === "unavailable" ? "Audio could not be played." : ""}
       </span>
       {/* Room for the last rate mark, so it never lands on the control below. */}
-      <div aria-hidden="true" className="h-6 sm:h-12" />
+      <div aria-hidden="true" className="h-10 sm:h-12" />
     </Study>
   );
 }

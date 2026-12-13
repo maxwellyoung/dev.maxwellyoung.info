@@ -44,7 +44,7 @@ export function Study({
         <p className="mt-1 max-w-prose bg-background text-sm leading-relaxed text-muted-foreground">{note}</p>
       </div>
       <div className="border-t border-[hsl(var(--border))]/50 pt-6 pb-2">{children}</div>
-      {controls ? <div className="grid items-start gap-x-5 sm:grid-cols-2">{controls}</div> : null}
+      {controls ? <div className="grid items-start gap-x-5 gap-y-2 sm:auto-cols-fr sm:grid-flow-col">{controls}</div> : null}
     </div>
   );
 }

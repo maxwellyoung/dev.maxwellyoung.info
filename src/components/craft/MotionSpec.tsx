@@ -8,7 +8,7 @@ const springRows = [
 const decisionRows = [
   {
     question: "Should it move?",
-    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done, Later and Undo pressed from the keyboard still move the card, because where it went, or came back from, is the information. The transfer's marks cross the link however Send was pressed, for the same reason.",
+    answer: "Content does not animate in as you scroll. Arrow keys move the scrubber's playhead with no transition, because a key held down should never wait on motion. One exception is deliberate: Done, Later and Undo pressed from the keyboard still move the card, because where it went, or came back from, is the information. The transfer's marks cross the link however Send was pressed, for the same reason, and a button or switch worked from the keyboard still gives its short press or slide (150ms for a switch thumb), which is its change of state.",
   },
   {
     question: "Why does it move?",

@@ -149,6 +149,9 @@ function QueueCard({
     /** What the card was doing when it was caught, which a still release continues. */
     heading: Heading;
     caughtAt: number;
+    /** Set when the last card is caught further left than resistance could ever hold it (it was
+     *  thrown there before it became the last). It then follows the hand, and goes no further left. */
+    beyond: number | null;
     /** The card has been taken somewhere new since the catch, so the drag now decides. */
     moved: boolean;
   } | null>(null);
@@ -197,7 +200,14 @@ function QueueCard({
       if (reduceMotion) return;
       travel.current?.stop();
       // Aimed well past the edge so the card is still moving when it leaves.
-      travel.current = animate(x, side(flight.action) * (offscreen() + 160), { ...slowSpring(spring.gentle, slow), velocity: flight.velocity / slow });
+      const thrown = animate(x, side(flight.action) * (offscreen() + 160), { ...slowSpring(spring.gentle, slow), velocity: flight.velocity / slow });
+      travel.current = thrown;
+      // The edge can move while the card is in the air (the window was resized). A throw that
+      // comes to rest short of it has still gone: carry it over, so no card is left in flight.
+      thrown.then(() => {
+        if (travel.current !== thrown || !flightRef.current || gesture.current) return;
+        if (Math.abs(x.get()) < offscreen()) x.set(side(flightRef.current.action) * offscreen());
+      });
     } else if (x.get() !== 0) {
       travel.current?.stop();
       onLive({ ...REST, phase: "returning" });
@@ -284,9 +294,11 @@ function QueueCard({
         // The plain version has no memory of what a caught card was doing.
         const heading: Heading = plain ? null : flightRef.current ? flightRef.current.action : x.get() !== 0 ? "home" : null;
         const outcome = heldOutcome(heading, false, decide(x.get(), 0));
+        const beyond = !canLater && x.get() <= -LAST_CARD_LIMIT * 0.9 ? x.get() : null;
         gesture.current = {
           pointerId: event.pointerId,
-          grabOffset: event.clientX - unresisted(x.get()),
+          grabOffset: event.clientX - (beyond ?? unresisted(x.get())),
+          beyond,
           engaged,
           idleAt: event.timeStamp,
           reach: trackReach(NO_REACH, x.get()),
@@ -318,7 +330,8 @@ function QueueCard({
           active.samples = [{ t: Math.max(active.idleAt, event.timeStamp - FRAME_MS), x: 0 }];
         }
         const last = active.samples[active.samples.length - 1];
-        x.set(resisted(event.clientX - active.grabOffset));
+        const raw = event.clientX - active.grabOffset;
+        x.set(active.beyond === null ? resisted(raw) : Math.max(raw, active.beyond));
         // A throw starts at the last moment the card was still, here as at the first move: a pause
         // mid-drag is not part of the flick that follows it. A twitch of a few pixels after the
         // pause is not a flick at all, and starts the measurement afresh with no speed.
@@ -538,7 +551,12 @@ export function TriageStudy() {
         </>
       }
     >
-      <div ref={stageRef} className="relative isolate h-40 overflow-hidden">
+      {/* The stage ends where a card can be seen to leave: at the screen's own edge on a phone, and
+          into a short fade on wider screens, never at an edge that is not drawn. */}
+      <div
+        ref={stageRef}
+        className="relative isolate -mx-6 h-40 overflow-hidden sm:mx-0 sm:[mask-image:linear-gradient(to_right,transparent,black_2.5rem,black_calc(100%-2.5rem),transparent)]"
+      >
         {cards.map(({ item, depth }) => (
           <QueueCard
             key={`${item.id}:${epochs[item.id] ?? 0}`}
