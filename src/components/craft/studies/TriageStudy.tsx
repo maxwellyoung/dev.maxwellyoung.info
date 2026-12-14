@@ -650,7 +650,7 @@ export function TriageStudy() {
       setLive(reduceMotion ? REST : { ...REST, phase: "returning" });
     } else if (homing[last.item.id]) {
       // Already on its way home from an earlier undo: it carries on from where it is, now in front.
-      setLive({ ...REST, phase: "returning" });
+      setLive(reduceMotion ? REST : { ...REST, phase: "returning" });
     } else {
       setEntering({ id: last.item.id, from: last.action });
       bump(last.item.id);
@@ -678,7 +678,8 @@ export function TriageStudy() {
   // While more than one is going, it describes the newest of those still in the air, not the last one thrown.
   const newest = flightList.reduce<Flight | null>((latest, flight) => (latest && latest.order > flight.order ? latest : flight), null);
   // Once the last throw has gone, a card still coming home, in front or behind, is what there is to describe.
-  const settled: Live = Object.keys(homing).length > 0 ? { ...REST, phase: "returning" } : REST;
+  // Under reduced motion nothing travels home, so there is nothing returning to describe.
+  const settled: Live = !reduceMotion && Object.keys(homing).length > 0 ? { ...REST, phase: "returning" } : REST;
   const shown =
     live.phase !== "leaving" && live.phase !== "idle"
       ? live
