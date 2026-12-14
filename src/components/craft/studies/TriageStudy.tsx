@@ -530,7 +530,6 @@ function QueueCard({
   );
 }
 
-const ignoreLive = () => undefined;
 
 const without = <T,>(record: Record<string, T>, id: string) => {
   const next = { ...record };
@@ -565,6 +564,9 @@ export function TriageStudy() {
   const setHomingFor = (id: string, value: boolean) =>
     setHoming((current) => (Boolean(current[id]) === value ? current : value ? { ...current, [id]: true } : without(current, id)));
   const bump = (id: string) => setEpochs((current) => ({ ...current, [id]: (current[id] ?? 0) + 1 }));
+  const settleOnly = (next: Live) => {
+    if (next.phase === "idle") setLive((current) => (current.phase === "returning" ? next : current));
+  };
   const toFront = (item: Item) => setQueue((current) => [item, ...current.filter((other) => other.id !== item.id)]);
   // A card caught from behind the focus comes to the front only while it is held. Let go with
   // nothing decided, it goes back to the place it was caught from, so a touch never reorders the queue.
@@ -598,7 +600,7 @@ export function TriageStudy() {
     const back = from && from.queueIndex >= 0 ? Math.min(from.queueIndex, rest.length) : rest.length;
     const later = [...rest.slice(0, back), item, ...rest.slice(back)];
     setQueue(action === "later" ? later : rest);
-    setHistory((past) => (place === null ? [...past, { item, action, slot }] : [...past.slice(0, place), { item, action }, ...past.slice(place)]));
+    setHistory((past) => (place === null ? [...past, { item, action, slot }] : [...past.slice(0, place), { item, action, slot: from?.slot }, ...past.slice(place)]));
     const nextQueue = action === "later" ? later : rest;
     const order = (commits.current += 1);
     setFlights((current) => {
@@ -615,12 +617,16 @@ export function TriageStudy() {
   };
 
   // Catching a thrown card takes back exactly that card's action.
-  const caught = useRef<{ id: string; index: number; queueIndex: number } | null>(null);
+  const caught = useRef<{ id: string; index: number; queueIndex: number; slot?: number } | null>(null);
   const catchFlight = (item: Item) => {
     toFront(item);
     setFlights((current) => without(current, item.id));
     const index = history.map((entry) => entry.item.id).lastIndexOf(item.id);
-    caught.current = index < 0 ? null : { id: item.id, index, queueIndex: queue.findIndex((other) => other.id === item.id) };
+    const slot = index < 0 ? undefined : history[index].slot;
+    caught.current = index < 0 ? null : { id: item.id, index, queueIndex: queue.findIndex((other) => other.id === item.id), slot };
+    // A card that was thrown from behind the focus still belongs there: let go undecided it goes
+    // back to that slot, and thrown again it remembers it.
+    promoted.current = slot === undefined ? null : { id: item.id, index: slot };
     if (index >= 0) setHistory((past) => [...past.slice(0, index), ...past.slice(index + 1)]);
     setAnnouncement(`Caught: ${item.text}.`);
   };
@@ -749,7 +755,7 @@ export function TriageStudy() {
             item={item}
             depth={depth}
             flight={flights[item.id] ?? null}
-            enterFrom={depth === 0 && entering?.id === item.id ? entering.from : null}
+            enterFrom={entering?.id === item.id ? entering.from : null}
             onHoming={(value) => setHomingFor(item.id, value)}
             canLater={canLater}
             reduceMotion={reduceMotion}
@@ -770,8 +776,9 @@ export function TriageStudy() {
               held.current = value;
             }}
             isHeld={() => held.current}
-            // Only the card being handled reports; a waiting card settling behind it must not overwrite the readout.
-            onLive={depth === 0 || flights[item.id] ? setLive : ignoreLive}
+            // Only the card being handled reports. A card behind it may only say that it has come to rest,
+            // and only to end a "returning" that was said on its behalf: it must not overwrite anything else.
+            onLive={depth === 0 || flights[item.id] ? setLive : settleOnly}
           />
         ))}
         {empty ? (
