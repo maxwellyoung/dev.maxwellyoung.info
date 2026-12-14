@@ -2,9 +2,12 @@
  * Variable-rate scrubbing: the further the pointer is pulled away from the
  * track, the less each pixel of travel moves the playhead.
  */
+// The boundaries are also drawn as marks under the track, so each sits where the layout below
+// leaves a clear line: 66px is the gap under the readout, wide enough that a drag along the
+// waveform which drifts a little stays at full speed.
 export const SCRUB_TIERS = [
-  { within: 40, rate: 1, label: "full speed" },
-  { within: 90, rate: 0.5, label: "half speed" },
+  { within: 66, rate: 1, label: "full speed" },
+  { within: 108, rate: 0.5, label: "half speed" },
   { within: 150, rate: 0.25, label: "quarter speed" },
   { within: Infinity, rate: 0.1, label: "tenth speed" },
 ] as const;

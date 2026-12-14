@@ -13,6 +13,7 @@ import {
   resistLeft,
   isReversing,
   projectLanding,
+  throwSoftness,
   releaseVelocity,
   reachThroughRest, trackReach,
   type Heading,
@@ -252,8 +253,12 @@ function QueueCard({
       // Let go already past the edge, it has left: there is no crossing left to wait for.
       if (side(flight.action) * x.get() >= offscreen()) return exitedRef.current();
       // Aimed well past the edge so the card is still moving when it leaves.
+      // A button's throw leaves on the spring as written. A hand's leaves on a softer one the slower
+      // it was let go, so the release speed shows; the damping follows to keep the same shape.
+      const soft = flight.own ? 1 : throwSoftness(flight.velocity);
+      const exit = { ...spring.gentle, stiffness: spring.gentle.stiffness * soft, damping: spring.gentle.damping * Math.sqrt(soft) };
       const thrown = animate(x, side(flight.action) * (offscreen() + 160), {
-        ...slowSpring(spring.gentle, slow),
+        ...slowSpring(exit, slow),
         // A button pressed while the card is still coming home must not stop it dead before it turns.
         ...(flight.own ? {} : { velocity: flight.velocity / slow }),
       });
