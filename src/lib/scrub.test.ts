@@ -54,9 +54,9 @@ test("a move across a rate boundary is charged each rate for its own part", () =
   // 100px across a 400px track of 20s is 5s at full speed.
   assert.equal(scrubMove(5, 0, 100, 10, 30, 400, 20).position, 10);
   assert.equal(scrubMove(5, 0, 100, 70, 70, 400, 20).position, 7.5);
-  // 36 to 76: half the way at full speed, half at half speed.
-  assert.equal(scrubMove(5, 0, 100, 36, 76, 400, 20).position, 8.75);
-  assert.equal(scrubMove(5, 0, 100, -36, -76, 400, 20).position, 8.75);
+  // 20 to 60: half the way at full speed, half at half speed.
+  assert.equal(scrubMove(5, 0, 100, 20, 60, 400, 20).position, 8.75);
+  assert.equal(scrubMove(5, 0, 100, -20, -60, 400, 20).position, 8.75);
   // Through the track and out the other side, all inside the first tier.
   assert.equal(scrubMove(5, 0, 100, -20, 30, 400, 20).position, 10);
 });
