@@ -160,6 +160,9 @@ export function ScrubStudy() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(0);
   const [mode, setMode] = useState<Mode>("paused");
+  // The mode as last drawn, for the audio element's own events to compare the sound against.
+  const modeNow = useRef(mode);
+  modeNow.current = mode;
   // Playing is only said once sound is actually coming out; until then the clip is loading.
   const [audible, setAudible] = useState(false);
   // The ordinary version, for comparison: one rate whatever the pointer does, and no sound.
@@ -217,6 +220,8 @@ export function ScrubStudy() {
     const audio = audioRef.current;
     if (!audio) return;
     const start = from >= DURATION ? 0 : from;
+    // One failed request must not end playback for the whole visit: a press after a failure asks again.
+    if (audio.error) audio.load();
     // Before the file has loaded there is no timeline to seek, so the seek waits for it.
     if (audio.readyState >= 1) audio.currentTime = start;
     else pendingStart.current = start;
@@ -231,15 +236,25 @@ export function ScrubStudy() {
     });
   }, []);
 
+  // Set when this component pauses the clip itself, so the element's pause event can tell that
+  // apart from a pause that came from outside the page: a media key, a call, headphones pulled out.
+  const pausedHere = useRef(false);
+  const halt = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || audio.paused) return;
+    pausedHere.current = true;
+    audio.pause();
+  }, []);
+
   const pause = useCallback(() => {
     const audio = audioRef.current;
-    audio?.pause();
+    halt();
     // Paused where the clock already reads the end, it has ended: there is nothing left worth a press.
     if (audio && audio.readyState >= 1 && settleAtEnd(Math.min(DURATION, audio.currentTime), DURATION, false) >= DURATION) {
       setPosition(DURATION);
       setMode("ended");
     } else setMode("paused");
-  }, []);
+  }, [halt]);
 
   // While playing, the playhead is read from the audio clock each frame, never counted.
   useEffect(() => {
@@ -263,7 +278,7 @@ export function ScrubStudy() {
     const audio = audioRef.current;
     if (mode === "playing" && clamped >= DURATION) {
       // The end reached by key while playing is the end now, loaded or not: nothing is left to wait for.
-      audio?.pause();
+      halt();
       pendingStart.current = null;
       setMode("ended");
       return;
@@ -358,7 +373,28 @@ export function ScrubStudy() {
           if (pendingStart.current !== null) event.currentTarget.currentTime = pendingStart.current;
           pendingStart.current = null;
         }}
-        onPlaying={() => setAudible(true)}
+        onPlaying={(event) => {
+          setAudible(true);
+          // Started from outside the page (a media key, say): the readout follows the sound.
+          if (!event.currentTarget.paused && !drag.current && modeNow.current !== "playing") {
+            setPlayedFrom(Math.min(DURATION, event.currentTarget.currentTime));
+            setFine(false);
+            setMode("playing");
+          }
+        }}
+        onPause={(event) => {
+          if (pausedHere.current) {
+            pausedHere.current = false;
+            return;
+          }
+          // The end of the clip pauses the element too; that is the ended event's to report.
+          const audio = event.currentTarget;
+          if (audio.ended || modeNow.current !== "playing") return;
+          // Paused from outside the page: say so, where it stopped.
+          setAudible(false);
+          if (audio.readyState >= 1) setPosition(Math.min(DURATION, audio.currentTime));
+          setMode("paused");
+        }}
         onWaiting={() => setAudible(false)}
         onEnded={() => {
           setPosition(DURATION);
@@ -408,7 +444,7 @@ export function ScrubStudy() {
             event.currentTarget.setPointerCapture(event.pointerId);
             const before = { position, playing, fine, loading: playing && !audible && (waiting || stillLoading) };
             sound.arm();
-            if (playing) audioRef.current?.pause();
+            if (playing) halt();
             const pressed = Math.min(DURATION, Math.max(0, ((event.clientX - rect.left) / rect.width) * DURATION));
             // A press near the playhead picks it up where it is, so a second pass refines the first instead of undoing it.
             const nearPlayhead = Math.abs(event.clientX - (rect.left + fraction * rect.width)) <= (event.pointerType === "mouse" ? GRAB_RADIUS_MOUSE : GRAB_RADIUS_TOUCH);
