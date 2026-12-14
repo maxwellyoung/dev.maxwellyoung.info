@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-14",
-  "sourceSyncedAt": "2026-12-14T08:01:35.386Z",
+  "sourceSyncedAt": "2026-12-14T11:38:59.309Z",
   "totalWorks": 6153,
   "regionCount": 22,
   "regions": [
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-14T08:01:45.039Z",
-      "importAttemptAt": "2026-12-14T08:01:45.039Z",
+      "syncedAt": "2026-12-14T11:39:05.878Z",
+      "importAttemptAt": "2026-12-14T11:39:05.878Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-13T06:07:47.000Z",
-      "syncedAt": "2026-12-14T08:01:36.857Z",
-      "importAttemptAt": "2026-12-14T08:01:36.857Z",
+      "syncedAt": "2026-12-14T11:39:00.576Z",
+      "importAttemptAt": "2026-12-14T11:39:00.576Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-14T08:01:35.386Z",
-      "importAttemptAt": "2026-12-14T08:01:35.386Z",
+      "syncedAt": "2026-12-14T11:38:59.309Z",
+      "importAttemptAt": "2026-12-14T11:38:59.309Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -106,18 +106,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:various-artists--the-biggest-rhythms",
+      "id": "applemusic:emma-ogier--fly-1111",
       "verb": "in rotation",
       "medium": "music",
-      "title": "The Biggest Rhythms",
-      "creator": "Various Artists",
+      "title": "Fly 1111",
+      "creator": "Emma Ogier",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-14T08:01:36.147Z",
-      "syncedAt": "2026-12-14T08:01:36.186Z",
-      "importAttemptAt": "2026-12-14T08:01:36.186Z",
+      "activityAt": "2026-12-14T11:38:59.825Z",
+      "syncedAt": "2026-12-14T11:38:59.864Z",
+      "importAttemptAt": "2026-12-14T11:38:59.864Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=The%20Biggest%20Rhythms%20Various%20Artists%202003",
+      "href": "https://music.apple.com/nz/search?term=Fly%201111%20Emma%20Ogier%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
