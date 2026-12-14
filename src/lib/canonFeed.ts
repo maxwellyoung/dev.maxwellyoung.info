@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-13",
-  "sourceSyncedAt": "2026-12-13T07:43:21.999Z",
+  "generatedAt": "2026-12-14",
+  "sourceSyncedAt": "2026-12-14T08:01:35.386Z",
   "totalWorks": 6153,
   "regionCount": 22,
   "regions": [
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-13T07:43:29.966Z",
-      "importAttemptAt": "2026-12-13T07:43:29.966Z",
+      "syncedAt": "2026-12-14T08:01:45.039Z",
+      "importAttemptAt": "2026-12-14T08:01:45.039Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-13T06:07:47.000Z",
-      "syncedAt": "2026-12-13T07:43:22.629Z",
-      "importAttemptAt": "2026-12-13T07:43:22.629Z",
+      "syncedAt": "2026-12-14T08:01:36.857Z",
+      "importAttemptAt": "2026-12-14T08:01:36.857Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-13T07:43:21.999Z",
-      "importAttemptAt": "2026-12-13T07:43:21.999Z",
+      "syncedAt": "2026-12-14T08:01:35.386Z",
+      "importAttemptAt": "2026-12-14T08:01:35.386Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Various Artists",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-13T07:43:22.522Z",
-      "syncedAt": "2026-12-13T07:43:22.572Z",
-      "importAttemptAt": "2026-12-13T07:43:22.572Z",
+      "activityAt": "2026-12-14T08:01:36.147Z",
+      "syncedAt": "2026-12-14T08:01:36.186Z",
+      "importAttemptAt": "2026-12-14T08:01:36.186Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=The%20Biggest%20Rhythms%20Various%20Artists%202003",
       "art": {
