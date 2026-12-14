@@ -4,7 +4,7 @@ import { formatClock, formatClockFine, scrubMove, scrubStep, scrubTier, settleAt
 
 test("scrub rate falls as the pointer leaves the track", () => {
   assert.equal(scrubTier(0).rate, 1);
-  assert.equal(scrubTier(-60).rate, 0.5);
+  assert.equal(scrubTier(-80).rate, 0.5);
   assert.equal(scrubTier(120).rate, 0.25);
   assert.equal(scrubTier(400).rate, 0.1);
 });
@@ -53,10 +53,10 @@ test("a position the clock would show as the end is the end", () => {
 test("a move across a rate boundary is charged each rate for its own part", () => {
   // 100px across a 400px track of 20s is 5s at full speed.
   assert.equal(scrubMove(5, 0, 100, 10, 30, 400, 20).position, 10);
-  assert.equal(scrubMove(5, 0, 100, 70, 70, 400, 20).position, 7.5);
+  assert.equal(scrubMove(5, 0, 100, 80, 80, 400, 20).position, 7.5);
   // 20 to 60: half the way at full speed, half at half speed.
-  assert.equal(scrubMove(5, 0, 100, 20, 60, 400, 20).position, 8.75);
-  assert.equal(scrubMove(5, 0, 100, -20, -60, 400, 20).position, 8.75);
+  assert.equal(scrubMove(5, 0, 100, 46, 86, 400, 20).position, 8.75);
+  assert.equal(scrubMove(5, 0, 100, -46, -86, 400, 20).position, 8.75);
   // Through the track and out the other side, all inside the first tier.
   assert.equal(scrubMove(5, 0, 100, -20, 30, 400, 20).position, 10);
 });

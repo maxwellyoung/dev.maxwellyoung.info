@@ -88,7 +88,7 @@ On this site the grammar lives in one file: duration tokens of 100, 150, 250 and
 everyday work, 600ms kept for rare large moves, and six named springs. A button press uses
 snappy; the softest springs were meant for scroll reveals, which are switched off. Presses in
 the studies, project row chevrons and carousel slides use the snappy spring. In the queue
-study on the Craft page a thrown card leaves on gentle and a released one returns on
+study on the Craft page a thrown card leaves on gentle (softer when let go slowly) and a released one returns on
 default, each starting from the speed it was let go at. Most other timings are set where
 they are used, and the project rows use the timed curve described in the first essay.
 

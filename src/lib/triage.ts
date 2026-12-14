@@ -146,3 +146,17 @@ export function resistLeft(raw: number, origin: number, limit: number) {
   if (room < 1) return origin;
   return origin - rubberBand(origin - raw, room);
 }
+
+/** Release speed at and above which a throw leaves on the full spring. */
+export const FULL_THROW_SPEED = 1200;
+const SOFT_THROW = 0.5;
+
+/**
+ * How much of the exit spring's stiffness a throw gets, from its release speed (px/s).
+ * A card let go slowly leaves on a softer spring, so the spring does not drown out the hand:
+ * a slow release and a flick then leave visibly differently. Flicks are unchanged.
+ */
+export function throwSoftness(releaseSpeed: number) {
+  const share = Math.min(1, Math.abs(releaseSpeed) / FULL_THROW_SPEED);
+  return SOFT_THROW + (1 - SOFT_THROW) * share;
+}

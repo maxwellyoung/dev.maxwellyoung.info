@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resistLeft, rubberBand, rubberBandInverse, NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, reachThroughRest, projectLanding, releaseVelocity, trackReach } from "./triage";
+import { resistLeft, rubberBand, rubberBandInverse, NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, reachThroughRest, projectLanding, releaseVelocity, throwSoftness, trackReach } from "./triage";
 
 test("a short flick commits where a slow short drag returns", () => {
   assert.equal(decideTriage(30, 900, 120), "done");
@@ -179,4 +179,12 @@ test("a caught card brought home briskly and let go just past rest returns", () 
   reach = trackReach(reach, -60);
   assert.equal(hasRetreated(reach, -60), false);
   assert.equal(decideTriage(-60, -1415, 120, hasRetreated(reach, -60)), "later");
+});
+
+test("a slow release leaves on a softer spring and a flick on the full one", () => {
+  assert.equal(throwSoftness(0), 0.5);
+  assert.equal(throwSoftness(600), 0.75);
+  assert.equal(throwSoftness(-600), 0.75);
+  assert.equal(throwSoftness(1200), 1);
+  assert.equal(throwSoftness(4000), 1);
 });

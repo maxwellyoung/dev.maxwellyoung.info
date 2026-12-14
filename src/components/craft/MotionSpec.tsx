@@ -1,7 +1,7 @@
 const springRows = [
   { name: "snappy", use: "study button presses, project row chevrons, carousel slides", value: "stiffness 500 / damping 35" },
   { name: "default", use: "in the queue study, a released card returning to rest and waiting cards moving up", value: "stiffness 300 / damping 30" },
-  { name: "gentle", use: "a thrown card leaving, and an undone card coming back", value: "stiffness 170 / damping 26" },
+  { name: "gentle", use: "a thrown card leaving (softened to half for a slow release by hand), and an undone card coming back", value: "stiffness 170 / damping 26" },
 ];
 
 // The order of the questions is Emil Kowalski's; the answers are what this site does.
