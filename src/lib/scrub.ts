@@ -3,7 +3,7 @@
  * track, the less each pixel of travel moves the playhead.
  */
 export const SCRUB_TIERS = [
-  { within: 56, rate: 1, label: "full speed" },
+  { within: 40, rate: 1, label: "full speed" },
   { within: 90, rate: 0.5, label: "half speed" },
   { within: 150, rate: 0.25, label: "quarter speed" },
   { within: Infinity, rate: 0.1, label: "tenth speed" },
