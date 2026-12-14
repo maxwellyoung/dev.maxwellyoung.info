@@ -14,7 +14,7 @@ import {
   isReversing,
   projectLanding,
   releaseVelocity,
-  trackReach,
+  reachThroughRest, trackReach,
   type Heading,
   type Reach,
   type TriageOutcome,
@@ -272,7 +272,7 @@ function QueueCard({
         onLive(REST);
         return;
       }
-      onLive({ ...REST, phase: "returning" });
+      onLive({ ...REST, phase: reduceMotion ? "idle" : "returning" });
       travel.current = landed(animate(x, 0, reduceMotion ? { duration: 0 } : slowSpring(spring.gentle, slow)));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reacts to the card being committed or uncommitted
@@ -434,13 +434,14 @@ function QueueCard({
           if (from * x.get() >= 0 && from * x.get() < from * active.caughtAt) {
             active.caughtAt = x.get();
             // How far out it had been before is no longer a pull back to measure against: a
-            // flick back out from here counts like any other.
-            active.reach = trackReach(NO_REACH, x.get());
+            // flick back out from here counts like any other. Exactly at rest, it has come home.
+            active.reach = x.get() === 0 ? reachThroughRest(0) : trackReach(NO_REACH, x.get());
           } else if (from * x.get() < 0) {
-            // Carried across rest in one move (but not far enough to count as taken out the other
-            // side): it has been home, so the catch is at rest and going back out is a new decision.
+            // Carried across rest: it has been home, so the catch is at rest and going back out is a
+            // new decision. Brought home briskly and let go a little past rest is still the return,
+            // not a throw out the other side, until it is clearly carried across.
             active.caughtAt = 0;
-            active.reach = trackReach(NO_REACH, x.get());
+            active.reach = reachThroughRest(x.get());
           }
         }
         // Pushed further out, the catch goes out with it, so turning back from there is a new decision too.
@@ -542,7 +543,7 @@ export function TriageStudy() {
   const hydrated = useHydrated();
   const stageRef = useRef<HTMLDivElement>(null);
   const [queue, setQueue] = useState(ITEMS);
-  const [history, setHistory] = useState<{ item: Item; action: Action }[]>([]);
+  const [history, setHistory] = useState<{ item: Item; action: Action; slot?: number }[]>([]);
   // Cards that have been committed and are still on their way out. The queue has already moved on.
   const [flights, setFlights] = useState<Record<string, Flight>>({});
   // The one card an undo is bringing back from off stage, and the side it left by.
@@ -585,6 +586,8 @@ export function TriageStudy() {
   // The queue changes at the moment of release, so the next card is ready for the next input at once.
   const commits = useRef(0);
   const commit = (item: Item, action: Action, velocity: number, own = false, resumed = false) => {
+    // A card caught from behind the focus and then thrown was never the focus: Undo puts it back where it was.
+    const slot = promoted.current?.id === item.id ? promoted.current.index : undefined;
     promoted.current = null;
     // A throw that was only touched is the same decision it was, so it keeps its place in what Undo takes back.
     const from = resumed && caught.current?.id === item.id ? caught.current : null;
@@ -595,7 +598,7 @@ export function TriageStudy() {
     const back = from && from.queueIndex >= 0 ? Math.min(from.queueIndex, rest.length) : rest.length;
     const later = [...rest.slice(0, back), item, ...rest.slice(back)];
     setQueue(action === "later" ? later : rest);
-    setHistory((past) => (place === null ? [...past, { item, action }] : [...past.slice(0, place), { item, action }, ...past.slice(place)]));
+    setHistory((past) => (place === null ? [...past, { item, action, slot }] : [...past.slice(0, place), { item, action }, ...past.slice(place)]));
     const nextQueue = action === "later" ? later : rest;
     const order = (commits.current += 1);
     setFlights((current) => {
@@ -634,7 +637,12 @@ export function TriageStudy() {
     if (!last || held.current) return;
     setHistory((past) => past.slice(0, -1));
     promoted.current = null;
-    toFront(last.item);
+    const slot = last.slot ?? 0;
+    setQueue((current) => {
+      const rest = current.filter((other) => other.id !== last.item.id);
+      const index = Math.min(slot, rest.length);
+      return [...rest.slice(0, index), last.item, ...rest.slice(index)];
+    });
     if (flights[last.item.id]) {
       // Still in the air: it turns round from where it is.
       setFlights((current) => without(current, last.item.id));
@@ -660,7 +668,7 @@ export function TriageStudy() {
     ...queue
       .map((item, depth) => ({ item, depth: depth as number | null }))
       .slice(VISIBLE)
-      .filter(({ item }) => homing[item.id] && !flights[item.id]),
+      .filter(({ item }) => (homing[item.id] || entering?.id === item.id) && !flights[item.id]),
     ...flightList.filter((flight) => !visible.some((item) => item.id === flight.item.id)).map((flight) => ({ item: flight.item, depth: null })),
   ];
   const empty = queue.length === 0 && flightList.length === 0;

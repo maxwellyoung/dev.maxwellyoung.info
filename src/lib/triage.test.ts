@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resistLeft, rubberBand, rubberBandInverse, NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, projectLanding, releaseVelocity, trackReach } from "./triage";
+import { resistLeft, rubberBand, rubberBandInverse, NO_REACH, decideTriage, hasLeftCatch, hasRetreated, heldOutcome, reachThroughRest, projectLanding, releaseVelocity, trackReach } from "./triage";
 
 test("a short flick commits where a slow short drag returns", () => {
   assert.equal(decideTriage(30, 900, 120), "done");
@@ -165,4 +165,18 @@ test("the last card resists from where it was picked up and never passes the lim
   // Already past the limit: it goes no further.
   assert.equal(resistLeft(-500, -300, 240), -300);
   assert.equal(resistLeft(-200, -300, 240), -200);
+});
+
+test("a caught card brought home briskly and let go just past rest returns", () => {
+  // Carried from +60 to -12 in one move at speed: it is the return, not a throw to later.
+  let reach = reachThroughRest(-12);
+  assert.equal(hasRetreated(reach, -12), true);
+  assert.equal(decideTriage(-12, -1415, 120, hasRetreated(reach, -12)), "return");
+  // A few more pixels the same way is still the return.
+  reach = trackReach(reach, -20);
+  assert.equal(hasRetreated(reach, -20), true);
+  // Clearly carried across, it is a decision again.
+  reach = trackReach(reach, -60);
+  assert.equal(hasRetreated(reach, -60), false);
+  assert.equal(decideTriage(-60, -1415, 120, hasRetreated(reach, -60)), "later");
 });
