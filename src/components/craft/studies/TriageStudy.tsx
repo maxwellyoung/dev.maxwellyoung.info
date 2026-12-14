@@ -686,12 +686,16 @@ export function TriageStudy() {
   // Once the last throw has gone, a card still coming home, in front or behind, is what there is to describe.
   // Under reduced motion nothing travels home, so there is nothing returning to describe.
   const settled: Live = !reduceMotion && Object.keys(homing).length > 0 ? { ...REST, phase: "returning" } : REST;
+  // A hand on a card comes first, then a throw in the air, then a card coming home: a card sent
+  // to the back and still settling must not speak over the next card's throw.
   const shown =
-    live.phase !== "leaving" && live.phase !== "idle"
+    live.phase === "dragging"
       ? live
       : newest
         ? { ...REST, phase: "leaving" as const, velocity: newest.velocity, outcome: newest.action }
-        : settled;
+        : live.phase === "returning"
+          ? live
+          : settled;
   // Slowed down, there is time to catch a card on its way out, so the readout says so.
   const catchable = slow && !reduceMotion ? " · can be caught" : "";
   const readout =
