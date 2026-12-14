@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-14",
-  "sourceSyncedAt": "2026-12-14T12:41:03.975Z",
+  "sourceSyncedAt": "2026-12-14T13:12:33.724Z",
   "totalWorks": 6159,
   "regionCount": 22,
   "regions": [
-    "Eclectic Modern Sounds",
-    "Thrilling Horror Comedies",
-    "Modern Hip-Hop Fusion",
-    "Melodic Indie Pop"
+    "Genre-Bending",
+    "Biographical Narratives",
+    "Modern Thrillers & Dramas",
+    "Indie Rock & Soundtracks"
   ],
   "now": [
     {
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-14T12:41:13.406Z",
-      "importAttemptAt": "2026-12-14T12:41:13.406Z",
+      "syncedAt": "2026-12-14T13:12:40.585Z",
+      "importAttemptAt": "2026-12-14T13:12:40.585Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-13T06:07:47.000Z",
-      "syncedAt": "2026-12-14T12:41:05.092Z",
-      "importAttemptAt": "2026-12-14T12:41:05.092Z",
+      "syncedAt": "2026-12-14T13:12:34.992Z",
+      "importAttemptAt": "2026-12-14T13:12:34.992Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-14T12:41:03.975Z",
-      "importAttemptAt": "2026-12-14T12:41:03.975Z",
+      "syncedAt": "2026-12-14T13:12:33.724Z",
+      "importAttemptAt": "2026-12-14T13:12:33.724Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Burial",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-14T12:41:04.385Z",
-      "syncedAt": "2026-12-14T12:41:04.417Z",
-      "importAttemptAt": "2026-12-14T12:41:04.417Z",
+      "activityAt": "2026-12-14T13:12:34.063Z",
+      "syncedAt": "2026-12-14T13:12:34.110Z",
+      "importAttemptAt": "2026-12-14T13:12:34.110Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Shy%20Occult%20%2F%20Laters%20-%20EP%20Burial%202026",
       "art": {
