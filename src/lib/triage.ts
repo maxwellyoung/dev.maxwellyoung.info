@@ -38,6 +38,14 @@ export function trackReach(reach: Reach, x: number): Reach {
   return { side, peak: reach.peak, trough: Math.min(reach.trough, distance), crossed };
 }
 
+/**
+ * The reach of a card that has just been brought home through rest. It has made its trip out and
+ * back, so whatever speed it came home with is not a throw out the other side.
+ */
+export function reachThroughRest(x: number): Reach {
+  return { side: Math.sign(x), peak: Math.abs(x), trough: Math.abs(x), crossed: true };
+}
+
 export function hasRetreated(reach: Reach, x: number) {
   // Brought back to rest, or barely past it, is still the pull back: the speed of the return is
   // not a throw the other way until the card has clearly been carried across.
