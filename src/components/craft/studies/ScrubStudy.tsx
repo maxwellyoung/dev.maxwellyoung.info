@@ -387,9 +387,9 @@ export function ScrubStudy() {
             pausedHere.current = false;
             return;
           }
-          // The end of the clip pauses the element too; that is the ended event's to report.
+          // The end of the clip pauses the element too, and so does a failed load; those have their own words.
           const audio = event.currentTarget;
-          if (audio.ended || modeNow.current !== "playing") return;
+          if (audio.ended || audio.error || modeNow.current !== "playing") return;
           // Paused from outside the page: say so, where it stopped.
           setAudible(false);
           if (audio.readyState >= 1) setPosition(Math.min(DURATION, audio.currentTime));
