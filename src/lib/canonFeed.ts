@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-15",
-  "sourceSyncedAt": "2026-12-15T02:11:03.165Z",
+  "sourceSyncedAt": "2026-12-15T03:44:07.643Z",
   "totalWorks": 6160,
   "regionCount": 22,
   "regions": [
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-15T02:11:11.648Z",
-      "importAttemptAt": "2026-12-15T02:11:11.648Z",
+      "syncedAt": "2026-12-15T03:44:15.037Z",
+      "importAttemptAt": "2026-12-15T03:44:15.037Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1375441",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-13T06:07:47.000Z",
-      "syncedAt": "2026-12-15T02:11:04.379Z",
-      "importAttemptAt": "2026-12-15T02:11:04.379Z",
+      "syncedAt": "2026-12-15T03:44:08.936Z",
+      "importAttemptAt": "2026-12-15T03:44:08.936Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-15T02:11:03.165Z",
-      "importAttemptAt": "2026-12-15T02:11:03.165Z",
+      "syncedAt": "2026-12-15T03:44:07.643Z",
+      "importAttemptAt": "2026-12-15T03:44:07.643Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -106,18 +106,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:oneohtrix-point-never--replica",
+      "id": "applemusic:baby-osamaa--on-tha-run-2",
       "verb": "in rotation",
       "medium": "music",
-      "title": "Replica",
-      "creator": "Oneohtrix Point Never",
+      "title": "On Tha Run 2",
+      "creator": "Baby Osamaa",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-15T02:11:03.811Z",
-      "syncedAt": "2026-12-15T02:11:03.861Z",
-      "importAttemptAt": "2026-12-15T02:11:03.861Z",
+      "activityAt": "2026-12-15T03:44:08.221Z",
+      "syncedAt": "2026-12-15T03:44:08.286Z",
+      "importAttemptAt": "2026-12-15T03:44:08.286Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=Replica%20Oneohtrix%20Point%20Never%202011",
+      "href": "https://music.apple.com/nz/search?term=On%20Tha%20Run%202%20Baby%20Osamaa%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
