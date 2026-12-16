@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-15",
-  "sourceSyncedAt": "2026-12-15T16:11:09.994Z",
+  "generatedAt": "2026-12-16",
+  "sourceSyncedAt": "2026-12-16T00:27:57.608Z",
   "totalWorks": 6161,
   "regionCount": 22,
   "regions": [
@@ -48,19 +48,19 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "letterboxd:primetime-2026",
+      "id": "letterboxd:party-girl-1995",
       "verb": "watched",
       "medium": "movie",
-      "title": "Primetime",
-      "creator": "Lance Oppenheim",
-      "year": 2026,
+      "title": "Party Girl",
+      "creator": "Daisy von Scherler Mayer",
+      "year": 1995,
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
-      "activityAt": "2026-11-19T00:00:00.000Z",
-      "syncedAt": "2026-12-15T16:11:19.171Z",
-      "importAttemptAt": "2026-12-15T16:11:19.171Z",
+      "activityAt": "2026-12-16T00:00:00.000Z",
+      "syncedAt": "2026-12-16T00:28:06.397Z",
+      "importAttemptAt": "2026-12-16T00:28:06.397Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/movie/1375441",
+      "href": "https://www.themoviedb.org/movie/36196",
       "art": {
         "src": "/canon/watched.jpg",
         "w": 240,
@@ -75,9 +75,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-15T11:22:53.000Z",
-      "syncedAt": "2026-12-15T16:11:10.810Z",
-      "importAttemptAt": "2026-12-15T16:11:10.810Z",
+      "activityAt": "2026-12-16T00:26:31.000Z",
+      "syncedAt": "2026-12-16T00:27:58.497Z",
+      "importAttemptAt": "2026-12-16T00:27:58.497Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-15T16:11:09.994Z",
-      "importAttemptAt": "2026-12-15T16:11:09.994Z",
+      "syncedAt": "2026-12-16T00:27:57.608Z",
+      "importAttemptAt": "2026-12-16T00:27:57.608Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Fimiguerrero",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-15T16:11:10.516Z",
-      "syncedAt": "2026-12-15T16:11:10.583Z",
-      "importAttemptAt": "2026-12-15T16:11:10.583Z",
+      "activityAt": "2026-12-16T00:27:58.107Z",
+      "syncedAt": "2026-12-16T00:27:58.154Z",
+      "importAttemptAt": "2026-12-16T00:27:58.154Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Too%20High%20-%20Single%20Fimiguerrero%202026",
       "art": {
@@ -126,6 +126,11 @@ export const canonFeed: CanonFeed = {
     }
   ],
   "loves": [
+    {
+      "title": "Party Girl",
+      "creator": "Daisy von Scherler Mayer",
+      "rating": 10
+    },
     {
       "title": "Breaking the Waves",
       "creator": "Lars von Trier",
