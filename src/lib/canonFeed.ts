@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-16",
-  "sourceSyncedAt": "2026-12-16T07:12:39.372Z",
+  "sourceSyncedAt": "2026-12-16T07:44:04.590Z",
   "totalWorks": 6166,
   "regionCount": 22,
   "regions": [
-    "Experimental Hip-Hop",
-    "Contemporary Hip-Hop Fusion",
-    "Classic Rock and Pop",
-    "Emotional Indie Rock"
+    "Diverse Modern",
+    "Contemporary Hip-Hop & Pop",
+    "Contemporary Drama & Horror",
+    "Modern Rock & Indie"
   ],
   "now": [
     {
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-12-16T00:00:00.000Z",
-      "syncedAt": "2026-12-16T07:12:47.927Z",
-      "importAttemptAt": "2026-12-16T07:12:47.927Z",
+      "syncedAt": "2026-12-16T07:44:13.528Z",
+      "importAttemptAt": "2026-12-16T07:44:13.528Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/36196",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-16T07:12:40.270Z",
-      "importAttemptAt": "2026-12-16T07:12:40.270Z",
+      "syncedAt": "2026-12-16T07:44:05.370Z",
+      "importAttemptAt": "2026-12-16T07:44:05.370Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-10T13:55:54.842Z",
-      "syncedAt": "2026-12-16T07:12:39.372Z",
-      "importAttemptAt": "2026-12-16T07:12:39.372Z",
+      "syncedAt": "2026-12-16T07:44:04.590Z",
+      "importAttemptAt": "2026-12-16T07:44:04.590Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "PARTYNEXTDOOR",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-16T07:12:39.800Z",
-      "syncedAt": "2026-12-16T07:12:39.833Z",
-      "importAttemptAt": "2026-12-16T07:12:39.833Z",
+      "activityAt": "2026-12-16T07:44:05.184Z",
+      "syncedAt": "2026-12-16T07:44:05.243Z",
+      "importAttemptAt": "2026-12-16T07:44:05.243Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=PARTYNEXTDOOR%204%20(P4)%20PARTYNEXTDOOR%202023",
       "art": {
