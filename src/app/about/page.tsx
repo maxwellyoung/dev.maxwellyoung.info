@@ -3,6 +3,7 @@ import Image from "next/image";
 import { BackLink } from "@/components/BackLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AnimatedLink } from "@/components/ui/animated-link";
+import { resumeData } from "@/lib/resumeData";
 
 export const metadata: Metadata = {
   title: "About",
@@ -130,14 +131,14 @@ export default function AboutPage() {
         <section className="space-y-4">
           <h2 className="text-lg font-medium">Education</h2>
           <ul className="space-y-3 text-sm text-muted-foreground">
-            <li>
-              <span className="text-foreground font-medium">
-                Bachelor of Computer and Information Sciences (Software
-                Development and Data Science)
-              </span>{" "}
-              - Auckland University of Technology (Completed Nov 2026,
-              graduation Dec 2026)
-            </li>
+            {resumeData.education.map((item) => (
+              <li key={`${item.institution}-${item.degree}`}>
+                <span className="text-foreground font-medium">
+                  {item.degree}
+                </span>{" "}
+                - {item.institution} ({item.date})
+              </li>
+            ))}
           </ul>
         </section>
 

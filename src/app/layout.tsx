@@ -120,6 +120,11 @@ export default function RootLayout({
         url: "https://www.ninetynine.digital",
       },
     ],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Auckland University of Technology",
+      url: "https://www.aut.ac.nz/",
+    },
   };
 
   return (
