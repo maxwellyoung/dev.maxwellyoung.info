@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-17",
-  "sourceSyncedAt": "2026-12-17T15:21:21.524Z",
+  "sourceSyncedAt": "2026-12-17T15:52:55.764Z",
   "totalWorks": 6216,
   "regionCount": 22,
   "regions": [
-    "Classic Rock & Soul",
-    "Alternative & Genre-Blending",
-    "Modern Hip-Hop Trends",
-    "Contemporary Quirky Dramas"
+    "Modern Pop & Hip-Hop",
+    "Eclectic Rock & Pop",
+    "Contemporary Hip-Hop & R&B",
+    "Classic Rock Essentials"
   ],
   "now": [
     {
@@ -55,9 +55,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Comedy Central",
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-17T15:20:25.679Z",
-      "syncedAt": "2026-12-17T15:21:23.720Z",
-      "importAttemptAt": "2026-12-17T15:21:23.720Z",
+      "activityAt": "2026-12-17T15:52:26.175Z",
+      "syncedAt": "2026-12-17T15:52:57.848Z",
+      "importAttemptAt": "2026-12-17T15:52:57.848Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-17T15:21:22.938Z",
-      "importAttemptAt": "2026-12-17T15:21:22.938Z",
+      "syncedAt": "2026-12-17T15:52:57.027Z",
+      "importAttemptAt": "2026-12-17T15:52:57.027Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 6% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-16T05:15:37.687Z",
-      "syncedAt": "2026-12-17T15:21:21.524Z",
-      "importAttemptAt": "2026-12-17T15:21:21.524Z",
+      "syncedAt": "2026-12-17T15:52:55.764Z",
+      "importAttemptAt": "2026-12-17T15:52:55.764Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=Symmes%20Hole%20Ian%20Wedde"
     },
@@ -107,9 +107,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Roc Marciano",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-17T15:21:22.011Z",
-      "syncedAt": "2026-12-17T15:21:22.061Z",
-      "importAttemptAt": "2026-12-17T15:21:22.061Z",
+      "activityAt": "2026-12-17T15:52:56.901Z",
+      "syncedAt": "2026-12-17T15:52:56.963Z",
+      "importAttemptAt": "2026-12-17T15:52:56.963Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Mount%20Marci%20II%20Roc%20Marciano%202026",
       "art": {
