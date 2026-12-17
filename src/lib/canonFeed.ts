@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-16",
-  "sourceSyncedAt": "2026-12-16T19:37:38.869Z",
+  "generatedAt": "2026-12-17",
+  "sourceSyncedAt": "2026-12-17T08:34:22.196Z",
   "totalWorks": 6168,
   "regionCount": 22,
   "regions": [
@@ -48,19 +48,19 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "letterboxd:party-girl-1995",
+      "id": "letterboxd:camp-rock-2008",
       "verb": "watched",
       "medium": "movie",
-      "title": "Party Girl",
-      "creator": "Daisy von Scherler Mayer",
-      "year": 1995,
+      "title": "Camp Rock",
+      "creator": "Matthew Diamond",
+      "year": 2008,
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-12-16T00:00:00.000Z",
-      "syncedAt": "2026-12-16T19:37:53.466Z",
-      "importAttemptAt": "2026-12-16T19:37:53.466Z",
+      "syncedAt": "2026-12-17T08:34:31.835Z",
+      "importAttemptAt": "2026-12-17T08:34:31.835Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/movie/36196",
+      "href": "https://www.themoviedb.org/movie/13655",
       "art": {
         "src": "/canon/watched.jpg",
         "w": 240,
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-16T19:37:40.302Z",
-      "importAttemptAt": "2026-12-16T19:37:40.302Z",
+      "syncedAt": "2026-12-17T08:34:23.809Z",
+      "importAttemptAt": "2026-12-17T08:34:23.809Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 6% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-16T05:15:37.687Z",
-      "syncedAt": "2026-12-16T19:37:38.869Z",
-      "importAttemptAt": "2026-12-16T19:37:38.869Z",
+      "syncedAt": "2026-12-17T08:34:22.196Z",
+      "importAttemptAt": "2026-12-17T08:34:22.196Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=Symmes%20Hole%20Ian%20Wedde"
     },
@@ -108,9 +108,9 @@ export const canonFeed: CanonFeed = {
       "creator": "PARTYNEXTDOOR",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-16T19:37:39.315Z",
-      "syncedAt": "2026-12-16T19:37:39.365Z",
-      "importAttemptAt": "2026-12-16T19:37:39.365Z",
+      "activityAt": "2026-12-17T08:34:22.653Z",
+      "syncedAt": "2026-12-17T08:34:22.691Z",
+      "importAttemptAt": "2026-12-17T08:34:22.691Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=PARTYNEXTDOOR%204%20(P4)%20PARTYNEXTDOOR%202023",
       "art": {
