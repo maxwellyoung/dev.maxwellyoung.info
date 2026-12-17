@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-17",
-  "sourceSyncedAt": "2026-12-17T23:12:08.965Z",
+  "sourceSyncedAt": "2026-12-17T23:43:13.911Z",
   "totalWorks": 6217,
   "regionCount": 22,
   "regions": [
@@ -48,21 +48,22 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "jellyfin:65a856488a3a11911d309a1549c351aa",
-      "verb": "watching",
-      "medium": "show",
-      "title": "Stella",
-      "creator": "Comedy Central",
-      "note": "Recent watching activity.",
+      "id": "letterboxd:party-girl-1995",
+      "verb": "watched",
+      "medium": "movie",
+      "title": "Party Girl",
+      "creator": "Daisy von Scherler Mayer",
+      "year": 1995,
+      "note": "A dated finish recorded in Canon.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-17T23:11:26.004Z",
-      "syncedAt": "2026-12-17T23:12:11.265Z",
-      "importAttemptAt": "2026-12-17T23:12:11.265Z",
+      "activityAt": "2026-12-17T23:42:25.797Z",
+      "syncedAt": "2026-12-17T23:43:16.204Z",
+      "importAttemptAt": "2026-12-17T23:43:16.204Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/tv/4670",
+      "href": "https://www.themoviedb.org/movie/36196",
       "art": {
         "src": "/canon/watched.jpg",
-        "w": 245,
+        "w": 240,
         "h": 360
       }
     },
@@ -75,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-17T23:12:10.401Z",
-      "importAttemptAt": "2026-12-17T23:12:10.401Z",
+      "syncedAt": "2026-12-17T23:43:15.218Z",
+      "importAttemptAt": "2026-12-17T23:43:15.218Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-17T23:12:08.965Z",
-      "importAttemptAt": "2026-12-17T23:12:08.965Z",
+      "syncedAt": "2026-12-17T23:43:13.911Z",
+      "importAttemptAt": "2026-12-17T23:43:13.911Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Roc Marciano",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-17T23:12:09.406Z",
-      "syncedAt": "2026-12-17T23:12:09.448Z",
-      "importAttemptAt": "2026-12-17T23:12:09.448Z",
+      "activityAt": "2026-12-17T23:43:14.917Z",
+      "syncedAt": "2026-12-17T23:43:14.959Z",
+      "importAttemptAt": "2026-12-17T23:43:14.959Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Mount%20Marci%20II%20Roc%20Marciano%202026",
       "art": {
