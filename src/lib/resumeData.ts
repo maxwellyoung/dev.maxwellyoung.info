@@ -145,7 +145,7 @@ export const resumeData: ResumeData = {
         "Bachelor of Computer and Information Sciences (Software Development and Data Science)",
       institution: "Auckland University of Technology",
       institutionHref: "https://www.aut.ac.nz/",
-      date: "Completed Nov 2026 (graduation Dec 2026)",
+      date: "Dec 2026",
     },
   ],
   skills: [
