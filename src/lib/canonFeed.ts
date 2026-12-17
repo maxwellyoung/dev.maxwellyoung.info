@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-17",
-  "sourceSyncedAt": "2026-12-17T15:52:55.764Z",
+  "sourceSyncedAt": "2026-12-17T16:55:08.722Z",
   "totalWorks": 6216,
   "regionCount": 22,
   "regions": [
@@ -48,21 +48,22 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "jellyfin:65a856488a3a11911d309a1549c351aa",
-      "verb": "watching",
-      "medium": "show",
-      "title": "Stella",
-      "creator": "Comedy Central",
-      "note": "Recent watching activity.",
+      "id": "letterboxd:party-girl-1995",
+      "verb": "watched",
+      "medium": "movie",
+      "title": "Party Girl",
+      "creator": "Daisy von Scherler Mayer",
+      "year": 1995,
+      "note": "A dated finish recorded in Canon.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-17T15:52:26.175Z",
-      "syncedAt": "2026-12-17T15:52:57.848Z",
-      "importAttemptAt": "2026-12-17T15:52:57.848Z",
+      "activityAt": "2026-12-17T16:54:26.158Z",
+      "syncedAt": "2026-12-17T16:55:10.857Z",
+      "importAttemptAt": "2026-12-17T16:55:10.857Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/tv/4670",
+      "href": "https://www.themoviedb.org/movie/36196",
       "art": {
         "src": "/canon/watched.jpg",
-        "w": 245,
+        "w": 240,
         "h": 360
       }
     },
@@ -75,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-17T15:52:57.027Z",
-      "importAttemptAt": "2026-12-17T15:52:57.027Z",
+      "syncedAt": "2026-12-17T16:55:10.008Z",
+      "importAttemptAt": "2026-12-17T16:55:10.008Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 6% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-16T05:15:37.687Z",
-      "syncedAt": "2026-12-17T15:52:55.764Z",
-      "importAttemptAt": "2026-12-17T15:52:55.764Z",
+      "syncedAt": "2026-12-17T16:55:08.722Z",
+      "importAttemptAt": "2026-12-17T16:55:08.722Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=Symmes%20Hole%20Ian%20Wedde"
     },
@@ -107,9 +108,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Roc Marciano",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-17T15:52:56.901Z",
-      "syncedAt": "2026-12-17T15:52:56.963Z",
-      "importAttemptAt": "2026-12-17T15:52:56.963Z",
+      "activityAt": "2026-12-17T16:55:09.538Z",
+      "syncedAt": "2026-12-17T16:55:09.583Z",
+      "importAttemptAt": "2026-12-17T16:55:09.583Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Mount%20Marci%20II%20Roc%20Marciano%202026",
       "art": {
