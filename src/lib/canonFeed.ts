@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-18",
-  "sourceSyncedAt": "2026-12-18T13:14:27.319Z",
+  "sourceSyncedAt": "2026-12-18T14:17:24.247Z",
   "totalWorks": 6218,
   "regionCount": 22,
   "regions": [
-    "Modern Hip-Hop Fusion",
-    "Pop & Rock Documentaries",
-    "Genre-Bending Sci-Fi",
-    "Contemporary Hip-Hop"
+    "Classic Rock Essentials",
+    "Contemporary Pop & R&B",
+    "Modern Hip-Hop Vibes",
+    "Emotional Rock Soundtracks"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-18T07:21:26.071Z",
-      "syncedAt": "2026-12-18T13:14:32.061Z",
-      "importAttemptAt": "2026-12-18T13:14:32.061Z",
+      "syncedAt": "2026-12-18T14:17:26.553Z",
+      "importAttemptAt": "2026-12-18T14:17:26.553Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-18T13:14:29.749Z",
-      "importAttemptAt": "2026-12-18T13:14:29.749Z",
+      "syncedAt": "2026-12-18T14:17:25.520Z",
+      "importAttemptAt": "2026-12-18T14:17:25.520Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-18T13:14:27.319Z",
-      "importAttemptAt": "2026-12-18T13:14:27.319Z",
+      "syncedAt": "2026-12-18T14:17:24.247Z",
+      "importAttemptAt": "2026-12-18T14:17:24.247Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Baby Osamaa",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-18T13:14:29.391Z",
-      "syncedAt": "2026-12-18T13:14:29.477Z",
-      "importAttemptAt": "2026-12-18T13:14:29.477Z",
+      "activityAt": "2026-12-18T14:17:24.605Z",
+      "syncedAt": "2026-12-18T14:17:24.656Z",
+      "importAttemptAt": "2026-12-18T14:17:24.656Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=On%20Tha%20Run%202%20Baby%20Osamaa%202026",
       "art": {
