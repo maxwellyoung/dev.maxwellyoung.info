@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   keywords: [
     "Maxwell Young",
     "Software Engineer",
+    "Product Engineer",
+    "Design Engineer",
     "Full-Stack Engineer",
     "TypeScript",
     "PostgreSQL",
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
     description:
       "Software engineer across mobile, web, APIs, and background workers, focused on reliability, data correctness, and systems performance.",
     images: ["/meta.png"],
-    creator: "@internetmaxwell",
+    creator: "@ninetyninedigi",
   },
   alternates: {
     // "./" resolves to the current route, so every page canonicalises to itself
@@ -98,6 +100,7 @@ export default function RootLayout({
     email: "maxwell@ninetynine.digital",
     knowsAbout: [
       "Full-stack software engineering",
+      "Design engineering",
       "TypeScript",
       "PostgreSQL",
       "Redis",
@@ -111,6 +114,7 @@ export default function RootLayout({
       "https://www.ninetynine.digital",
       "https://maxwell.silk.cx/",
       "https://www.maxwellyoung.info",
+      "https://x.com/ninetyninedigi",
     ],
     worksFor: [
       { "@type": "Organization", name: "Silk", url: "https://www.silk.cx" },

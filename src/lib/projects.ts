@@ -1043,8 +1043,8 @@ export const independentApps = rankedProjects.filter((project) => appSlugs.has(p
 export const selectedWorkProjects = [
   "silk",
   "margin",
+  "liner",
   "skillscan",
-  "medicines-safety",
 ]
   .map((slug) => rankedProjects.find((project) => project.slug === slug))
   .filter((project) => project !== undefined);
@@ -1052,7 +1052,7 @@ export const selectedWorkProjects = [
 export const homepageApps = independentApps.filter(
   (project) => project.slug === "afterlight" || project.slug === "holdspace",
 );
-export const supportingProjects = ["liner", "default-index"]
+export const supportingProjects = ["medicines-safety", "default-index"]
   .map((slug) => rankedProjects.find((project) => project.slug === slug))
   .filter((project) => project !== undefined);
 

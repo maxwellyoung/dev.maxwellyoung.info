@@ -5,11 +5,28 @@ import { resumeData } from "./resumeData";
 import { getCaseStudy } from "./caseStudies";
 
 test("resume PDF fits strictly on one A4 page with bottom margin intact and direct proof links", () => {
-  const { pdf, finalY, pageHeight, marginBottom } = buildResumePDF();
+  const { pdf, finalY, pageHeight, marginBottom } = buildResumePDF("a4");
   assert.equal(pdf.getNumberOfPages(), 1, "Resume PDF must fit on exactly 1 A4 page");
+  assert.equal(Math.round(pdf.internal.pageSize.getWidth()), 595, "A4 width must be ~595pt");
+  assert.equal(Math.round(pageHeight), 842, "A4 height must be ~842pt");
   assert.ok(
     finalY <= pageHeight - marginBottom,
     `Resume content overflowed bottom margin: finalY=${finalY.toFixed(1)}, limit=${pageHeight - marginBottom}`
+  );
+  const rawPdf = pdf.output("datauristring");
+  const decoded = Buffer.from(rawPdf.split(",")[1] ?? "", "base64").toString("latin1");
+  assert.match(decoded, /dev\.maxwellyoung\.info\/case-study\/silk/);
+  assert.match(decoded, /github\.com\/pingdotgg\/t3code\/pull\/24777/);
+});
+
+test("resume PDF fits strictly on one US Letter page with bottom margin intact", () => {
+  const { pdf, finalY, pageHeight, marginBottom } = buildResumePDF("letter");
+  assert.equal(pdf.getNumberOfPages(), 1, "US Letter Resume PDF must fit on exactly 1 page");
+  assert.equal(Math.round(pdf.internal.pageSize.getWidth()), 612, "US Letter width must be 612pt");
+  assert.equal(Math.round(pageHeight), 792, "US Letter height must be 792pt");
+  assert.ok(
+    finalY <= pageHeight - marginBottom,
+    `US Letter resume overflowed bottom margin: finalY=${finalY.toFixed(1)}, limit=${pageHeight - marginBottom}`
   );
   const rawPdf = pdf.output("datauristring");
   const decoded = Buffer.from(rawPdf.split(",")[1] ?? "", "base64").toString("latin1");
