@@ -8,7 +8,7 @@ import { TrackedActionLink } from "@/components/TrackedActionLink";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Maxwell Young, an Auckland software engineer working across mobile, web, APIs, background workers, and clinical research software.",
+    "Contact Maxwell Young, a software and design engineer moving to New York (J-1 eligible), working across mobile, web, APIs, and AI tooling.",
   alternates: {
     canonical: "https://dev.maxwellyoung.info/contact",
   },
@@ -47,6 +47,17 @@ export default function ContactPage() {
         <p className="leading-relaxed">
           For roles, projects, or collaborations, email is best.
         </p>
+
+        <div>
+          <h2 className="text-sm font-medium text-foreground mb-2">Availability</h2>
+          <p className="leading-relaxed">
+            Graduated Dec 2026 (BCIS, Software Development and Data Science, AUT).
+            Moving to New York and open to full-time NYC software, product, and
+            design engineering roles (J-1 Work USA eligible via third-party
+            sponsor, no H-1B lottery), paid trial weeks, and January 2027
+            contract sprints with US Eastern overlap.
+          </p>
+        </div>
 
         <div>
           <h2 className="text-sm font-medium text-foreground mb-0.5">Email</h2>
@@ -99,7 +110,7 @@ export default function ContactPage() {
 
         <div>
           <h2 className="text-sm font-medium text-foreground mb-2">Location</h2>
-          <p>Auckland, New Zealand - <AucklandTimeZone /></p>
+          <p>Auckland, New Zealand (moving to New York) - <AucklandTimeZone /></p>
         </div>
 
         <p className="text-sm">

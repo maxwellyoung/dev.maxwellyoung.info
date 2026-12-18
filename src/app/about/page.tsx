@@ -8,11 +8,11 @@ import { resumeData } from "@/lib/resumeData";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Software engineer based in Auckland, NZ, working across mobile, web, APIs, background workers, and clinical research software.",
+    "Software and design engineer moving to New York (J-1 eligible), working across mobile, web, APIs, background workers, and clinical research software.",
   openGraph: {
     title: "About | Maxwell Young",
     description:
-      "Software engineer based in Auckland, NZ, working across mobile, web, APIs, background workers, and clinical research software.",
+      "Software and design engineer moving to New York (J-1 eligible), working across mobile, web, APIs, background workers, and clinical research software.",
     images: [
       {
         url: "/meta.png",
@@ -36,7 +36,7 @@ export default function AboutPage() {
           <div className="mt-8 flex items-end justify-between gap-6">
             <div>
               <p className="mb-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                Auckland, Aotearoa
+                Auckland / New York
               </p>
               <h1 className="text-3xl font-medium">About</h1>
             </div>
@@ -54,14 +54,15 @@ export default function AboutPage() {
 
         <section className="space-y-4 leading-relaxed text-muted-foreground">
           <p>
-            I&apos;m Maxwell Young, a software engineer based in Auckland, New
-            Zealand. At{" "}
+            I&apos;m Maxwell Young, a software and design engineer moving from
+            Auckland to New York (J-1 Work USA eligible via third-party sponsor,
+            no H-1B lottery). At{" "}
             <AnimatedLink href="/case-study/silk">Silk</AnimatedLink>
             , a New York visual-media social platform, I built the React Native
-            app through its iOS App Store and Google Play launches and ship
-            across its React Router web client, Hono/PostgreSQL API, Redis
-            rate limiting, BullMQ workers, Docker/Fly.io deploys, and CI test
-            infrastructure.
+            app from scratch through its iOS App Store and Google Play launches
+            and shipped across its React Router web client, Hono/PostgreSQL API,
+            Redis rate limiting, BullMQ workers, Docker/Fly.io deploys, and CI
+            test infrastructure.
           </p>
 
           <p>
@@ -87,8 +88,14 @@ export default function AboutPage() {
             system whose behavior is proven than a broad demo that guesses.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            The strongest examples are in{" "}
-            <AnimatedLink href="/#projects">selected work</AnimatedLink> and the{" "}
+            I also wrote up how I run coding agents with blind multi-model
+            review, real-device verification, and structural CI guards in{" "}
+            <AnimatedLink href="https://agent-notes-nine.vercel.app" external>
+              building with agents
+            </AnimatedLink>
+            . The strongest product examples are in{" "}
+            <AnimatedLink href="/#projects">selected work</AnimatedLink>,{" "}
+            <AnimatedLink href="/craft">craft</AnimatedLink>, and the{" "}
             <AnimatedLink href="/resume">resume</AnimatedLink>.
           </p>
         </section>
@@ -100,7 +107,7 @@ export default function AboutPage() {
               <span className="text-foreground font-medium">
                 Software Engineer (Mobile, Web &amp; API)
               </span>{" "}
-              at Silk (Sep 2025 - Present; contract across iOS App Store and
+              at Silk (Sep 2025 - Dec 2026; contract across iOS App Store and
               Google Play app, React Router web, Hono/PostgreSQL API, Redis,
               BullMQ workers, and CI)
             </li>

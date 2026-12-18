@@ -46,9 +46,9 @@ export const caseStudies: Record<string, CaseStudy> = {
   "silk": {
     slug: "silk",
     title: "Silk",
-    subtitle: "Full-tenure reliability, security invariants, PostgreSQL query performance, and mobile launches across iOS, Android, web, and API",
+    subtitle: "15 months of full-stack delivery: iOS and Android launches, real-device mobile and web speedups, CI authorization guards, and PostgreSQL query performance",
     heroImage: "/projectImages/silk-mobile-profile.png",
-    timeline: "Sep 2025 - Present",
+    timeline: "Sep 2025 - Dec 2026",
     role: "Software Engineer (Mobile, Web & API)",
     team: "New York visual-media platform (remote, contract)",
     tools: [
@@ -61,6 +61,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "React Router",
       "React Native",
       "Expo",
+      "Reanimated",
       "Docker",
       "Fly.io",
     ],
@@ -77,42 +78,43 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
     ],
     overview:
-      "Silk is a visual-media social platform shipping across iOS, Android, a React Router web client, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed API security and Stripe webhook lost-write bugs backed by a static CI authorization guard, built first-party mobile crash-free telemetry and Play Console release gates, moved rate limiting to Redis, merged hot-path PostgreSQL query optimizations, and sped up real-Postgres database testing. These notes document the architectural decisions and tradeoffs behind merged and shipped work while keeping internal code and customer data private.",
+      "Silk is a visual-media social platform shipping across iOS, Android, a React Router web client, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Dec 2026), I built the React Native app from first build through live iOS App Store and Google Play launches, tuned real-device Android smoothness and staging web navigation speed, hardened API authorization and Stripe webhook retries behind static CI guards, moved rate limiting to Redis, merged hot-path PostgreSQL query optimizations, and sped up real-Postgres database testing. These notes document the architectural decisions and tradeoffs behind merged and shipped work while keeping internal code and customer data private.",
     challenge:
-      "Shipping one product across native iOS, Android, web, multi-instance API routes, billing webhooks, and async workers means failures cross layer boundaries. Divergent write paths drop authorization checks; claiming a webhook event before running its handler turns a transient error into a permanent lost payment update; extra database round trips multiply on every authenticated read; and slow database tests tempt teams into mocking the very layer where regressions hide.",
+      "Shipping one product across native iOS, Android, web, multi-instance API routes, billing webhooks, and async workers means failures cross layer boundaries. Budget Android phones expose frame drops and GPU memory spikes simulators hide; web route transitions stall behind client waterfalls; divergent write paths drift on authorization; premature webhook claims turn transient errors into dropped payment updates; extra database round trips multiply on every authenticated read; and slow database tests tempt teams into mocking the very layer where regressions hide.",
     constraints: [
       "Enforce authorization and write-path invariants structurally in CI rather than relying on code-review memory.",
       "Verify database queries and webhook/worker recovery against a real PostgreSQL instance with migrations applied.",
-      "Measure mobile startup, scrolling, and crash-free rates against real hardware and canonical server sessions.",
-      "Label every benchmark with its exact environment (staging vs local) and avoid claiming unmeasured production deltas.",
+      "Measure mobile startup, scrolling, frame drops, and memory against physical budget Android and iOS hardware.",
+      "Label every benchmark with its exact environment (hardware, staging, or local) and avoid claiming unmeasured production deltas.",
     ],
     decisionLog: [
       {
         problem:
-          "Multiple endpoints wrote media connections independently, creating IDOR/authorization drift and allowing unaccepted collaborator rows to pass; meanwhile, claiming Stripe webhook events before handler execution caused transient failures to permanently drop Stripe retries as duplicates, and forged multipart headers bypassed per-IP rate limits.",
+          "Real-device profiling on budget Android hardware showed heavy frame drops during tab switches (16%), chat opens (14%), library opens (14%), and repeated media opens (8%), alongside graphics memory climbing to 110MB; on web, cold desktop route switches took 1s+ and mobile-web tab switches hit up to 1.4s with visible skeleton flashes.",
         decision:
-          "Consolidated connection write and media-access checks onto shared access helpers backed by a static CI guard covering sanctioned connection writers (failing the build if a writer skips access checks or accepts unaccepted collaborator rows); added claim release on Stripe webhook failure so retries reprocess cleanly; and applied per-IP rate-limit ceilings to multipart requests.",
+          "Loaded heavy mobile sheets (connect, create, media detail, pickers) lazily on first open and kept them warm, switched Android touch feedback to respond on touch-down, trimmed image/layer GPU residency, paired ART baseline profiles with FrameMetrics release gates, and prewarmed web chat/public routes with first-paint HTML image hints and reduced chat JS payloads.",
         tradeoff:
-          "Adding a new sanctioned connection writer requires updating the guard's allowlist and passing the static CI check, adding friction to one-off endpoints in exchange for blocking an entire class of authorization regression.",
-        impact: "Closed live IDOR, multipart rate-limit bypass, and Stripe webhook lost-write failure modes, with CI guarding sanctioned connection writers against authorization drift.",
+          "Lazy sheet mounting and route prewarming require explicit warmup boundaries and real-device regression runs so first-open latency stays smooth without inflating background memory.",
+        impact:
+          "On budget Android hardware: dropped frames fell 16% to 2.4% on tab switches, 14% to 4% opening chat, 14% to 5.7% opening library, and 8% to 0% on repeated media opens; GPU memory dropped 110MB to 6MB with sub-second cold starts. On staging web: cold route switches dropped 1s+ to 100-360ms (chat 1.44s to 201ms, communities 750ms to 109ms), warm library fell 1.23s to 35ms, and mobile-web warm tabs fell 1.4s to 73-182ms with zero skeleton flashes.",
       },
       {
         problem:
-          "Per-process in-memory API rate limits reset on deploy and drifted across API instances, concurrent identical search requests duplicated embedding calls, upload deduplication had write races, and crashed BullMQ workers could strand AI-ingestion budget holds.",
+          "Multiple endpoints wrote media connections independently, risking authorization drift across collaborator states; meanwhile, claiming Stripe webhook events before handler execution caused transient failures to drop retries as duplicates, and request rate limits needed consistent enforcement across multipart uploads and API instances.",
         decision:
-          "Moved rate limiting into shared Redis counters across instances with bounded timeouts, coalesced concurrent query-embedding requests behind bounded caches, closed upload dedup races at the boundary, and merged liveness guards so active BullMQ holds stay alive while missing or failed jobs expire cleanly.",
+          "Consolidated connection write and media-access checks onto shared access helpers backed by a static CI guard covering sanctioned connection writers (failing the build if a writer skips access checks or accepts unaccepted collaborator rows); added claim release on Stripe webhook failure so retries reprocess cleanly; and moved API rate limiting (including multipart ceilings) into shared Redis counters with bounded timeouts.",
         tradeoff:
-          "Shared Redis checks add a network hop and require explicit fail-safe timeouts; bounded caches and liveness probes add expiry invariants that must be exercised in database tests.",
-        impact: "Consistent cross-instance rate limiting, bounded fallback memory, and recoverable AI-ingestion budget accounting across worker failures.",
+          "Adding a new sanctioned connection writer requires updating the guard's allowlist and passing the static CI check, and shared Redis checks add a network hop with explicit fail-safe timeouts, in exchange for blocking whole classes of authorization and retry regressions.",
+        impact: "Enforced connection authorization invariants structurally in CI, ensured idempotent Stripe webhook retry recovery, and aligned cross-instance API rate limiting.",
       },
       {
         problem:
-          "Hot-path authenticated reads paid two PostgreSQL protocol round trips per lookup (unnamed parse/describe then bind/execute) and issued five SQL statements across two sequential waits to enrich follow state.",
+          "Hot-path authenticated reads paid two PostgreSQL protocol round trips per lookup (unnamed parse/describe then bind/execute) and issued five SQL statements across two sequential waits to enrich follow state; concurrent identical search requests also risked duplicating embedding work and crashed BullMQ workers could strand AI-ingestion budget holds.",
         decision:
-          "Switched the hot auth lookup to a module-scoped server-side named prepared statement (Drizzle + postgres.js reusing the prepared statement on a warm connection in 1 round trip) and collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait.",
+          "Switched the hot auth lookup to a module-scoped server-side named prepared statement (Drizzle + postgres.js reusing the prepared statement on a warm connection in 1 round trip), collapsed follow enrichment into 3 joined SQL statements in 1 sequential wait, coalesced concurrent query-embedding calls behind bounded caches, and added liveness guards so active BullMQ holds stay alive while failed jobs expire cleanly.",
         tradeoff:
-          "Named prepared statements depend on session-level connection stability (production and staging use Neon's direct endpoint, not transaction-mode PgBouncer; moving to a pooler later requires prepared-statement pooler support) and need reconnect and schema-revalidation tests.",
-        impact: "Cut hot-path auth lookup from 2 protocol round trips to 1 (-58% p75 query latency measured on staging: direct Neon session, postgres.js + Drizzle, 24 warmed alternated samples per arm; production latency not yet benchmarked) and follow enrichment from 5 SQL statements to 3 (18 baseline/candidate responses matched byte-for-byte).",
+          "Named prepared statements depend on session-level connection stability (requiring reconnect and schema-revalidation tests), and bounded caches and liveness probes add expiry invariants verified in database tests.",
+        impact: "Cut hot-path auth lookup from 2 protocol round trips to 1 (-58% p75 query latency measured on staging: direct session, postgres.js + Drizzle, 24 warmed alternated samples per arm; production latency not yet benchmarked) and follow enrichment from 5 SQL statements to 3 (18 baseline/candidate responses matched byte-for-byte).",
       },
       {
         problem:
@@ -128,33 +130,33 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: "Ship iOS and Android on real-hardware gates",
         description:
-          "Built Silk's React Native and Expo app from first build through live iOS App Store and Google Play launches, pairing ART baseline profiles, merged Android FrameMetrics diagnostics, first-party canonical-session crash-free rates, and Play Console crash/ANR release gates.",
+          "Built Silk's React Native and Expo app from first build through live iOS App Store and Google Play launches, measuring frame drops (16% to 2.4% on tab switches, 8% to 0% on repeated media opens), GPU memory (110MB to 6MB), ART baseline profiles, and FrameMetrics release gates on real phones.",
         image: "/projectImages/silk-mobile-webs.png",
         imageRatio: 1080 / 2160,
       },
       {
-        title: "Turn security and billing bugs into structural guards",
+        title: "Make web navigation feel instant across desktop and mobile",
         description:
-          "After fixing media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug, enforced shared access helpers and accepted-collaborator checks across sanctioned connection writers via a static CI guard.",
+          "Delivered web/mobile parity and route prewarming cutting staging cold route switches from 1s+ to 100-360ms, warm library opens from 1.23s to 35ms, and mobile-web warm tabs from 1.4s to 73-182ms with zero skeleton flashes.",
       },
       {
-        title: "Eliminate database round trips with verified parity",
+        title: "Turn reliability and authorization rules into structural guards",
         description:
-          "Merged changes cutting hot-path auth lookups from 2 Postgres protocol round trips to 1 via named prepared statements (tested across reconnects and schema changes against real Postgres) and collapsing follow enrichment from 5 SQL statements to 3 with byte-for-byte response checks.",
+          "Enforced shared connection-write authorization helpers via a static CI guard, moved rate limiting to shared Redis across instances, and added claim release on Stripe webhook failure so transient errors retry cleanly.",
       },
       {
-        title: "Keep real-database verification fast",
+        title: "Eliminate database round trips and keep real-Postgres tests fast",
         description:
-          "Refused to mock Postgres on query refactors; instead cut local wall time for the 157-file shared DB suite 39% (42.1s to 25.6s) with 4 parallel template-DB shards plus fail-closed import-reach selection in the merge queue.",
+          "Cut hot-path auth lookups from 2 Postgres protocol round trips to 1 (-58% p75 staging) and follow enrichment from 5 SQL statements to 3, while cutting local wall time for the 157-file shared real-Postgres test suite 39% (42.1s to 25.6s).",
       },
     ],
     outcome:
-      "Silk's mobile app is live on both the iOS App Store (cx.silk.native) and Google Play (cx.silk.mobile), backed by 15 months of full-stack delivery across mobile, web, the Hono/PostgreSQL API, Redis/BullMQ workers, Docker/Fly.io deploys, and CI verification. Recent December native diagnostics and backend query optimizations are merged on main; the auth latency reduction (-58% p75) was measured on staging (direct Postgres session, 24 warmed alternated samples per arm; production not yet benchmarked), and the 39% DB test speedup (42.1s to 25.6s) was measured on local runs of the 157-file shared Postgres suite.",
+      "Silk's mobile app is live on both the iOS App Store (cx.silk.native) and Google Play (cx.silk.mobile), backed by 15 months (Sep 2025 - Dec 2026) of full-stack delivery across mobile, web, the Hono/PostgreSQL API, Redis/BullMQ workers, Docker/Fly.io deploys, and CI verification. Mobile frame-drop and memory gains were measured on physical budget Android hardware; web navigation timings and the auth latency reduction (-58% p75, 24 warmed alternated samples per arm) were measured on staging; and the 39% DB test speedup (42.1s to 25.6s) was measured on local runs of the 157-file shared Postgres suite.",
     proofPoints: [
       { label: "Live apps", value: "iOS App Store & Google Play" },
-      { label: "Auth query path", value: "2 to 1 round trips (-58% p75 staging)" },
-      { label: "Follow enrichment", value: "5 to 3 SQL statements (2 to 1 waits)" },
-      { label: "Local Postgres suite", value: "42.1s to 25.6s (-39% across 157 files)" },
+      { label: "Budget Android perf", value: "16% to 2.4% dropped frames · 110MB to 6MB GPU" },
+      { label: "Staging web nav", value: "1s+ to 100-360ms cold · 1.23s to 35ms warm" },
+      { label: "Auth & Postgres tests", value: "2 to 1 round trips (-58% p75) · 39% faster DB suite" },
     ],
     avoidedPatterns: [
       "Relying on code review instead of CI guards to keep authorization checks on sanctioned write paths.",
