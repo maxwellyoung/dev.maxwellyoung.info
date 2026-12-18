@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-18",
-  "sourceSyncedAt": "2026-12-18T12:12:02.170Z",
+  "sourceSyncedAt": "2026-12-18T13:14:27.319Z",
   "totalWorks": 6218,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-18T07:21:26.071Z",
-      "syncedAt": "2026-12-18T12:12:04.794Z",
-      "importAttemptAt": "2026-12-18T12:12:04.794Z",
+      "syncedAt": "2026-12-18T13:14:32.061Z",
+      "importAttemptAt": "2026-12-18T13:14:32.061Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-18T12:12:03.496Z",
-      "importAttemptAt": "2026-12-18T12:12:03.496Z",
+      "syncedAt": "2026-12-18T13:14:29.749Z",
+      "importAttemptAt": "2026-12-18T13:14:29.749Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-18T12:12:02.170Z",
-      "importAttemptAt": "2026-12-18T12:12:02.170Z",
+      "syncedAt": "2026-12-18T13:14:27.319Z",
+      "importAttemptAt": "2026-12-18T13:14:27.319Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:kath-bloom-loren-connors--moonlight",
+      "id": "applemusic:baby-osamaa--on-tha-run-2",
       "verb": "in rotation",
       "medium": "music",
-      "title": "Moonlight",
-      "creator": "Kath Bloom & Loren Connors",
+      "title": "On Tha Run 2",
+      "creator": "Baby Osamaa",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-18T12:12:02.844Z",
-      "syncedAt": "2026-12-18T12:12:02.946Z",
-      "importAttemptAt": "2026-12-18T12:12:02.946Z",
+      "activityAt": "2026-12-18T13:14:29.391Z",
+      "syncedAt": "2026-12-18T13:14:29.477Z",
+      "importAttemptAt": "2026-12-18T13:14:29.477Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=Moonlight%20Kath%20Bloom%20%26%20Loren%20Connors%201984",
+      "href": "https://music.apple.com/nz/search?term=On%20Tha%20Run%202%20Baby%20Osamaa%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
