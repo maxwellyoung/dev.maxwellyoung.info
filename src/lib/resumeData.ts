@@ -45,10 +45,10 @@ export const resumeData: ResumeData = {
   name: "Maxwell Young",
   title: "Software Engineer",
   profile:
-    "Full-stack software engineer focused on reliability, data correctness, and performance across mobile, web, APIs, and workers. Shipped Silk to iOS and Android alongside PostgreSQL, security, and CI work; 15 merged T3 Code PRs.",
+    "Full-stack and design engineer shipping mobile, web, APIs, and AI tooling with strict verification. Built Silk's iOS and Android apps from scratch alongside web, PostgreSQL, and CI work; 15 merged T3 Code PRs.",
   contact: {
     email: "maxwell@ninetynine.digital",
-    location: "Auckland, NZ",
+    location: "NYC (J-1 eligible)",
     website: "dev.maxwellyoung.info",
     github: "github.com/maxwellyoung",
     linkedin: "linkedin.com/in/maxwell-young-a55032125",
@@ -59,14 +59,14 @@ export const resumeData: ResumeData = {
       company: "Silk",
       companyHref: "https://www.silk.cx/",
       caseStudyHref: "https://dev.maxwellyoung.info/case-study/silk",
-      date: "Sep 2025 - Present",
+      date: "Sep 2025 - Dec 2026",
       summary:
         "Visual-media social platform, New York (remote, contract) · iOS, Android, web, API, workers.",
       responsibilities: [
-        "Built Silk's React Native and Expo app from scratch through live iOS App Store and Google Play launches, backed by ART baseline profiles, Android FrameMetrics diagnostics, and Play crash/ANR release gates.",
-        "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug (releasing claims on failure for safe retries), then added a CI guard failing connect paths that skip authz.",
-        "Moved API rate limiting to shared Redis across instances, cut hot-path PostgreSQL auth lookup 2 to 1 round trips via a warm-connection prepared statement (-58% p75 staging latency), and cut follow enrichment 5 to 3 SQL queries.",
-        "Cut local wall time of the 157-file real-PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel groups on cloned databases, paired with import-graph test selection in the merge queue.",
+        "Built Silk's React Native/Expo app from scratch to iOS App Store and Google Play; cut budget Android dropped frames (tabs 16% to 2.4%, chat 14% to 4%, media 8% to 0%) and GPU memory (110MB to 6MB) with <1s cold starts.",
+        "Shipped React Router web parity and navigation tuning: staging cold switches 1s+ to 100-360ms, warm library 1.23s to 35ms, and mobile-web warm tabs 1.4s to 73-182ms with zero skeleton flashes.",
+        "Hardened multi-instance APIs with Redis rate limiting, static CI authz guards, idempotent Stripe webhook retries, and PostgreSQL tuning cutting auth 2 to 1 round trips (-58% p75 staging) and follow queries 5 to 3.",
+        "Cut local wall time of the 157-file real-PostgreSQL test suite 39% (42.1s to 25.6s) across 4 parallel template-DB shards with import-graph merge-queue selection, backed by multi-model review and real-device verification.",
       ],
     },
     {
@@ -155,11 +155,11 @@ export const resumeData: ResumeData = {
     },
     {
       category: "Backend & Data",
-      items: ["Node.js", "Hono", "Next.js", "PostgreSQL", "Redis", "BullMQ", "Drizzle ORM", "SQLite"],
+      items: ["Node.js", "Hono", "Next.js", "PostgreSQL", "Redis", "BullMQ", "Drizzle ORM", "SQLite", "MCP"],
     },
     {
       category: "Clients & Mobile",
-      items: ["React", "React Router", "React Native", "Expo", "SwiftUI"],
+      items: ["React", "React Router", "React Native", "Expo", "Reanimated", "SwiftUI"],
     },
     {
       category: "Testing & Infra",

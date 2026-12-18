@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Resume - Maxwell Young",
     description:
-      "Experience, selected work, education, and technical skills for Auckland software engineer Maxwell Young.",
+      "Experience, selected work, education, and technical skills for software and design engineer Maxwell Young (moving to New York, J-1 eligible).",
     url: "https://dev.maxwellyoung.info/resume",
     type: "profile",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Resume - Maxwell Young",
     description:
-      "Experience, selected work, education, and technical skills for Auckland software engineer Maxwell Young.",
+      "Experience, selected work, education, and technical skills for software and design engineer Maxwell Young (moving to New York, J-1 eligible).",
     images: ["/meta.png"],
   },
 };

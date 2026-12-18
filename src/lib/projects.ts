@@ -185,7 +185,7 @@ const projects: Project[] = [
   {
     slug: "silk",
     name: "Silk",
-    status: "Active",
+    status: "Completed",
     category: "work",
     role: "Software Engineer (Mobile, Web & API)",
     featured: true,
@@ -195,12 +195,13 @@ const projects: Project[] = [
     priority: 0,
     caseStudySlug: "silk",
     description:
-      "Built the React Native app through App Store and Google Play launches; closed IDOR and Stripe webhook lost-write bugs with CI authz guards, cut Postgres auth round trips 2 to 1 (-58% p75 staging), and cut local Postgres DB suite wall time 39%.",
+      "Built the React Native app to App Store and Google Play, cut budget Android dropped frames (16% to 2.4%) and staging web route switches (1s+ to 100-360ms), added CI authz guards, cut Postgres auth round trips 2 to 1 (-58% p75), and sped up real-Postgres tests 39%.",
     longDescription:
-      "Silk is a New York visual-media social platform across iOS, Android, web, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Present), I built the React Native app from first build through live iOS App Store and Google Play launches, closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug backed by a static CI authorization guard, built first-party mobile crash-free telemetry and Play Console crash/ANR release gates, moved API rate limiting to Redis across instances, merged Postgres hot-path optimizations cutting auth lookups from 2 protocol round trips to 1 (-58% p75 on staging) and follow enrichment from 5 SQL statements to 3, coalesced query embeddings and hardened BullMQ AI-ingestion budget holds, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files via 4 parallel groups on cloned databases.",
+      "Silk is a New York visual-media social platform across iOS, Android, web, a Hono/PostgreSQL API (migrated from Next.js), and background workers. Over 15 months (Sep 2025 - Dec 2026), I built the React Native app from first build through live iOS App Store and Google Play launches, cut budget Android dropped frames (tab switches 16% to 2.4%, chat 14% to 4%, media 8% to 0%) and GPU memory (110MB to 6MB) with sub-second cold starts, tuned staging web navigation (cold switches 1s+ to 100-360ms, warm library 1.23s to 35ms, mobile-web tabs 1.4s to 73-182ms), enforced connection authorization via static CI guards, hardened Stripe webhook retries and shared Redis rate limiting, cut Postgres auth lookups 2 to 1 round trips (-58% p75 staging) and follow enrichment 5 to 3 SQL statements, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files.",
     tags: ["TypeScript", "PostgreSQL", "Hono", "Redis", "React Native"],
     stack: ["TypeScript", "PostgreSQL", "Hono", "Redis", "React Native", "BullMQ"],
     startDate: "2025-09-01",
+    endDate: "2026-12-18",
     links: {
       live: "https://www.silk.cx",
       ios: "https://apps.apple.com/app/id6759175278",
@@ -218,11 +219,11 @@ const projects: Project[] = [
       objectPosition: "center top",
       tone: "slate",
     },
-    proof: { label: "Architecture & verification", text: "Live on iOS App Store and Google Play. Covers IDOR/Stripe webhook fixes with CI authz guards, Redis rate limiting, 2 to 1 Postgres auth round trips (-58% p75 staging), 5 to 3 SQL follow queries, BullMQ liveness holds, and 39% faster local Postgres DB tests (42.1s to 25.6s).", href: "/case-study/silk" },
+    proof: { label: "Architecture & verification", text: "Live on iOS App Store and Google Play. Covers budget Android frame-drop (16% to 2.4%) and GPU memory (110MB to 6MB) tuning, staging web route speedups (1s+ to 100-360ms), CI authz guards, Redis rate limiting, 2 to 1 Postgres auth round trips (-58% p75 staging), and 39% faster local Postgres DB tests (42.1s to 25.6s).", href: "/case-study/silk" },
     impact: [
-      "Closed media-connection IDOR/authz flaws, multipart rate-limit bypasses, and a Stripe webhook lost-write bug; enforced shared access helpers via a static CI guard",
-      "Merged Postgres auth lookup optimization cutting 2 protocol round trips to 1 via named prepared statements (-58% p75 staging) and follow enrichment from 5 SQL statements to 3",
-      "Moved API rate limiting to Redis, hardened BullMQ budget holds, and cut local Postgres DB test wall time 39% (42.1s to 25.6s) across 157 files",
+      "Built iOS and Android apps from scratch; cut budget Android dropped frames (tabs 16% to 2.4%, chat 14% to 4%, media 8% to 0%) and GPU memory (110MB to 6MB) with sub-second cold starts",
+      "Tuned staging web navigation: cold route switches 1s+ to 100-360ms, warm library 1.23s to 35ms, and mobile-web warm tabs 1.4s to 73-182ms with zero skeleton flashes",
+      "Enforced connection authz invariants via static CI guards, moved API rate limiting to Redis, cut Postgres auth 2 to 1 round trips (-58% p75 staging), and sped up 157-file real-Postgres tests 39% (42.1s to 25.6s)",
     ],
   },
   {

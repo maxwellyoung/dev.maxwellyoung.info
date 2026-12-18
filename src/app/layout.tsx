@@ -25,12 +25,15 @@ export const metadata: Metadata = {
   keywords: [
     "Maxwell Young",
     "Software Engineer",
+    "Product Engineer",
+    "Design Engineer",
     "Full-Stack Engineer",
     "TypeScript",
     "PostgreSQL",
     "Redis",
     "React Native",
     "Next.js",
+    "New York",
     "Auckland",
   ],
   icons: {
@@ -60,7 +63,7 @@ export const metadata: Metadata = {
     description:
       "Software engineer across mobile, web, APIs, and background workers, focused on reliability, data correctness, and systems performance.",
     images: ["/meta.png"],
-    creator: "@internetmaxwell",
+    creator: "@ninetyninedigi",
   },
   alternates: {
     // "./" resolves to the current route, so every page canonicalises to itself
@@ -98,6 +101,8 @@ export default function RootLayout({
     email: "maxwell@ninetynine.digital",
     knowsAbout: [
       "Full-stack software engineering",
+      "Design engineering",
+      "AI agent tooling",
       "TypeScript",
       "PostgreSQL",
       "Redis",
@@ -111,9 +116,14 @@ export default function RootLayout({
       "https://www.ninetynine.digital",
       "https://maxwell.silk.cx/",
       "https://www.maxwellyoung.info",
+      "https://x.com/ninetyninedigi",
     ],
     worksFor: [
-      { "@type": "Organization", name: "Silk", url: "https://www.silk.cx" },
+      {
+        "@type": "Organization",
+        name: "University of Auckland",
+        url: "https://www.auckland.ac.nz",
+      },
       {
         "@type": "Organization",
         name: "ninetynine.digital",
