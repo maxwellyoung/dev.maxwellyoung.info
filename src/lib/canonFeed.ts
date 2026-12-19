@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-18",
-  "sourceSyncedAt": "2026-12-18T19:30:07.180Z",
+  "generatedAt": "2026-12-19",
+  "sourceSyncedAt": "2026-12-19T01:13:15.260Z",
   "totalWorks": 6219,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-18T07:21:26.071Z",
-      "syncedAt": "2026-12-18T19:30:09.511Z",
-      "importAttemptAt": "2026-12-18T19:30:09.511Z",
+      "syncedAt": "2026-12-19T01:13:20.119Z",
+      "importAttemptAt": "2026-12-19T01:13:20.119Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-18T19:30:08.233Z",
-      "importAttemptAt": "2026-12-18T19:30:08.233Z",
+      "syncedAt": "2026-12-19T01:13:17.238Z",
+      "importAttemptAt": "2026-12-19T01:13:17.238Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-18T19:30:07.180Z",
-      "importAttemptAt": "2026-12-18T19:30:07.180Z",
+      "syncedAt": "2026-12-19T01:13:15.260Z",
+      "importAttemptAt": "2026-12-19T01:13:15.260Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:baby-osamaa--on-tha-run-2",
+      "id": "applemusic:roc-marciano--mount-marci-ii",
       "verb": "in rotation",
       "medium": "music",
-      "title": "On Tha Run 2",
-      "creator": "Baby Osamaa",
+      "title": "Mount Marci II",
+      "creator": "Roc Marciano",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-18T19:30:07.614Z",
-      "syncedAt": "2026-12-18T19:30:07.674Z",
-      "importAttemptAt": "2026-12-18T19:30:07.674Z",
+      "activityAt": "2026-12-19T01:13:16.908Z",
+      "syncedAt": "2026-12-19T01:13:17.116Z",
+      "importAttemptAt": "2026-12-19T01:13:17.116Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=On%20Tha%20Run%202%20Baby%20Osamaa%202026",
+      "href": "https://music.apple.com/nz/search?term=Mount%20Marci%20II%20Roc%20Marciano%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
