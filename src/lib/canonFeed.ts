@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-19",
-  "sourceSyncedAt": "2026-12-19T09:33:59.719Z",
+  "sourceSyncedAt": "2026-12-19T10:05:25.404Z",
   "totalWorks": 6222,
   "regionCount": 22,
   "regions": [
-    "Modern Hip-Hop & Pop",
-    "Hip-Hop & Pop Fusion",
-    "Contemporary Hip-Hop & R&B",
-    "90s Alternative & R&B"
+    "Modern Alternative Sounds",
+    "Modern Dramatic Cinema",
+    "Classic Rock Albums",
+    "Eclectic Hip-Hop Fusion"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-18T07:21:26.071Z",
-      "syncedAt": "2026-12-19T09:34:06.563Z",
-      "importAttemptAt": "2026-12-19T09:34:06.563Z",
+      "syncedAt": "2026-12-19T10:05:30.308Z",
+      "importAttemptAt": "2026-12-19T10:05:30.308Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-19T09:34:01.027Z",
-      "importAttemptAt": "2026-12-19T09:34:01.027Z",
+      "syncedAt": "2026-12-19T10:05:26.415Z",
+      "importAttemptAt": "2026-12-19T10:05:26.415Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-19T09:33:59.719Z",
-      "importAttemptAt": "2026-12-19T09:33:59.719Z",
+      "syncedAt": "2026-12-19T10:05:25.404Z",
+      "importAttemptAt": "2026-12-19T10:05:25.404Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:chxrry--u-me-my-ego-deluxe",
+      "id": "applemusic:tom-waits--rain-dogs-2023-remaster",
       "verb": "in rotation",
       "medium": "music",
-      "title": "U, Me & My Ego",
-      "creator": "Chxrry",
+      "title": "Rain Dogs (2023 Remaster)",
+      "creator": "Tom Waits",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-19T09:34:00.257Z",
-      "syncedAt": "2026-12-19T09:34:00.297Z",
-      "importAttemptAt": "2026-12-19T09:34:00.297Z",
+      "activityAt": "2026-12-19T10:05:25.848Z",
+      "syncedAt": "2026-12-19T10:05:25.901Z",
+      "importAttemptAt": "2026-12-19T10:05:25.901Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=U%2C%20Me%20%26%20My%20Ego%20(Deluxe)%20Chxrry%202026",
+      "href": "https://music.apple.com/nz/search?term=Rain%20Dogs%20(2023%20Remaster)%20Tom%20Waits%201985",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
