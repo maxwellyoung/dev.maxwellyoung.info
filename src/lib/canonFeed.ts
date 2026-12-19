@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-19",
-  "sourceSyncedAt": "2026-12-19T07:59:41.085Z",
+  "sourceSyncedAt": "2026-12-19T08:31:23.697Z",
   "totalWorks": 6221,
   "regionCount": 22,
   "regions": [
-    "Contemporary Hip-Hop & Pop",
-    "Mainstream Hip-Hop",
-    "90s Pop & Rock",
-    "Emotional Indie Rock"
+    "Modern Hip-Hop & Pop",
+    "Hip-Hop & Pop Fusion",
+    "Contemporary Hip-Hop & R&B",
+    "90s Alternative & R&B"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-18T07:21:26.071Z",
-      "syncedAt": "2026-12-19T07:59:45.285Z",
-      "importAttemptAt": "2026-12-19T07:59:45.285Z",
+      "syncedAt": "2026-12-19T08:31:25.889Z",
+      "importAttemptAt": "2026-12-19T08:31:25.889Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-19T07:59:42.336Z",
-      "importAttemptAt": "2026-12-19T07:59:42.336Z",
+      "syncedAt": "2026-12-19T08:31:25.067Z",
+      "importAttemptAt": "2026-12-19T08:31:25.067Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-19T07:59:41.085Z",
-      "importAttemptAt": "2026-12-19T07:59:41.085Z",
+      "syncedAt": "2026-12-19T08:31:23.697Z",
+      "importAttemptAt": "2026-12-19T08:31:23.697Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Roc Marciano",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-19T07:59:41.512Z",
-      "syncedAt": "2026-12-19T07:59:41.572Z",
-      "importAttemptAt": "2026-12-19T07:59:41.572Z",
+      "activityAt": "2026-12-19T08:31:24.174Z",
+      "syncedAt": "2026-12-19T08:31:24.249Z",
+      "importAttemptAt": "2026-12-19T08:31:24.249Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Mount%20Marci%20II%20Roc%20Marciano%202026",
       "art": {
