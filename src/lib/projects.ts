@@ -522,6 +522,43 @@ const projects: Project[] = [
     ],
   },
   {
+    slug: "nz64",
+    name: "NZ64",
+    status: "Active",
+    category: "personal",
+    role: "Solo",
+    featured: false,
+    visibility: "public",
+    lifecycle: "current",
+    launchStage: "In development",
+    priority: 8,
+    description:
+      "Native iPhone driving game set on real New Zealand streets, built from national survey data and playable offline.",
+    longDescription:
+      "NZ64 is a driving and exploration game for iPhone set on real New Zealand streets. Roads, terrain and building outlines come from LINZ survey data, so Wellington's harbour hills drive nothing like Christchurch's flat grid. You can drive the cab, get out and walk, take a boat across the harbour, or pinch out from the street until the whole country fits on screen. Time and weather change how the drive looks and handles. It is written natively in Swift with RealityKit and Metal, uses no external packages, and plays offline with no accounts, ads or tracking. Wellington and Auckland are drivable in the current build, and Christchurch is in development.",
+    tags: ["Swift", "RealityKit", "Metal", "iOS", "Game", "Geospatial"],
+    stack: ["Swift", "RealityKit", "Metal", "SwiftUI"],
+    startDate: "2026-10-30",
+    screenshots: ["/projectImages/nz64-cuba-sunset.webp"],
+    thumb: "/projectImages/nz64-cuba-sunset.webp",
+    cover: {
+      variant: "image",
+      src: "/projectImages/nz64-cuba-sunset.webp",
+      alt: "NZ64 gameplay: a car driving down Cuba Street, Wellington, at sunset",
+      objectPosition: "center center",
+    },
+    mediaCaption: "Cuba Street, Wellington, at sunset in the development build.",
+    links: {
+      live: "https://nz64.ninetynine.digital",
+    },
+    link: "https://nz64.ninetynine.digital",
+    impact: [
+      "Real LINZ roads, terrain and building outlines for Wellington, Auckland and Christchurch",
+      "One continuous zoom from the kerb out to all of Aotearoa",
+      "Native Swift, RealityKit and Metal with no external packages, playable fully offline",
+    ],
+  },
+  {
     slug: "whakapapa",
     name: "Whakapapa",
     status: "Active",
@@ -1053,7 +1090,7 @@ export const selectedWorkProjects = [
 export const homepageApps = independentApps.filter(
   (project) => project.slug === "afterlight" || project.slug === "holdspace",
 );
-export const supportingProjects = ["liner", "default-index"]
+export const supportingProjects = ["liner", "default-index", "nz64"]
   .map((slug) => rankedProjects.find((project) => project.slug === slug))
   .filter((project) => project !== undefined);
 
