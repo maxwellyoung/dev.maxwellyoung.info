@@ -13,6 +13,70 @@ type EssaySource = Omit<Essay, "readTime">;
 
 const essaySources: EssaySource[] = [
   {
+    title: "88 PRs to Android Parity",
+    slug: "88-prs-to-android-parity",
+    excerpt:
+      "Closing the last 10% between iOS and Android without turning a release week into whack-a-mole: exact-build baselines, small single-purpose PRs, and moving recurring review friction into executable checks.",
+    date: "2026-12-20",
+    category: "Engineering",
+    featured: false,
+    content: `Most cross-platform mobile apps do not fail on Android during initial feature development. They fail in the last 10% before a store launch, when the iOS build feels finished and someone finally spends an afternoon using Android on mid- or low-tier hardware.
+
+That is when small platform differences stack up into a different product. Effects that are nearly free on recent iPhones turn into dropped frames or visual glitches on Android: software-rendered masks, extra saveLayer passes, blurred shadows on floating chrome, eager worklets running on idle overlays, and screens mounting heavy subtrees before a navigation transition finishes.
+
+The usual response is a single Android polish branch that touches half the app at once. Those branches almost always stall. Half the fixes interact with each other, reviewers cannot tell which change caused a new regression, and every manual QA pass finds three new issues while trying to verify one.
+
+## Lock the Baseline to an Exact Build
+
+Before touching code, the first rule was boring: every parity check had to name the exact commit and build it tested.
+
+When you iterate quickly on a mobile build, stale artefacts are the quietest source of wasted work. You fix a bug, forget to confirm the device or preview picked up the new binary, and spend an hour debugging a commit from yesterday. Passing the exact repository and commit SHA into the local Android build and parity loop eliminated that whole class of ambiguity.
+
+Every fix was measured against the baseline on the same Android surface: same route, same scroll state, same data. If a before/after pair did not match on data or aspect ratio, it got recaptured instead of explained away.
+
+## Slice Into Single-Purpose PRs
+
+Across a seven-day push toward Android parity and store readiness, the work landed as 88 PRs across 231 agent runs, roughly 2.6 runs per PR.
+
+The speed did not come from generating giant diffs. It came from refusing to bundle unrelated causes into the same PR. Nearly every performance or visual defect had one narrow, testable fix:
+
+1. **Software masks and gradient passes**: removing Android MaskedView software masks and duplicate top-gradient passes.
+2. **View recycling and layer overhead**: recycling card image views in place and dropping unnecessary saveLayer chrome passes.
+3. **Transitions and scroll worklets**: deferring pushed screen mounts until after transitionEnd and guarding redundant scroll worklet writes.
+4. **Idle work and navigation churn**: isolating tab-bar material from pathname churn and cutting worklets on idle overlays.
+5. **Low-tier hardware budgets**: disabling low-tier Android card elevations, floating shadow blur, and hidden shimmer pulses, while bounding list batching and deferring hidden sheets until opened.
+
+Each change stayed small enough to review in minutes, revert cleanly if a device check disagreed, and verify at the exact layer where it mattered.
+
+## Separate Execution From Critique
+
+Weekly engineering telemetry makes the difference between execution loops and open-ended critique loops hard to ignore.
+
+In the same seven-day window, focused implementation threads averaged roughly 199 runs per PR across the whole workspace, and 2.6 runs per PR inside the tightly scoped Android parity workstream. Open-ended multi-model review loops without tight boundaries averaged 2,708 runs per PR.
+
+Multi-model councils earn their keep when a call is ambiguous: architecture seams, trade-offs between two valid UX directions, or catching subtle state bugs before shipping. They are a poor way to discover mechanical defects like horizontal overflow, clipped buttons, or an unmounted screen. Separating execution from critique meant running fast, scoped implementation loops for concrete parity bugs and reserving blind review rounds for genuinely open visual or architectural calls.
+
+## Turn Recurring Prose Into Executable Checks
+
+Whenever the same defect shows up across multiple threads, adding another sentence to a checklist rarely fixes it. Agents and humans alike skim prose under time pressure.
+
+Looking back across the week's friction logs, three patterns kept repeating: layout shift and overflow issues, stale preview or build drift, and local worktree disk-space pressure. Every one of those belongs in a deterministic script, not a prompt rule:
+
+1. **DOM geometry pre-review gate**: a headless check that fails fast on horizontal overflow, clipped controls, overlapping interactive elements, and CLS above 0.01 before any visual review round starts.
+2. **Build-SHA assertion**: verifying the running preview or device build matches HEAD before scoring it.
+3. **Recoverable worktree pruning**: archiving and clearing idle worktrees before hitting storage ceilings mid-thread.
+
+When a failure mode becomes a three-second local exit code instead of a review comment, it stops recurring.
+
+## Measured Takeaways
+
+Three numbers now guide how I run high-churn release weeks:
+
+1. **Runs per PR**: when a single thread crosses 25 runs with zero PRs, it is a spiral alert, not deep focus. Stop, cut scope to one vertical slice, or prove the hypothesis with a minimal test.
+2. **Time-of-day yield**: late-night sessions between midnight and 5am accounted for 12.6% of prompts this week and produced 0% of shipped PRs, compared to an 8.1% PR rate on daytime threads. Late-night hours suit reading or sketches, not chasing store blockers.
+3. **One cause per PR**: parity work moves fastest when each PR fixes one measurable defect on a verified build, leaving a clean trail if anything regresses on real hardware.`,
+  },
+  {
     title: "Spring Settings Are Design Decisions",
     slug: "the-invisible-details-of-interaction-design",
     excerpt:
