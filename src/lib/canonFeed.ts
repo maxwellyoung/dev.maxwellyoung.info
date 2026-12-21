@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-21",
-  "sourceSyncedAt": "2026-12-21T13:38:25.875Z",
+  "sourceSyncedAt": "2026-12-21T14:40:43.839Z",
   "totalWorks": 6236,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-20T10:57:57.827Z",
-      "syncedAt": "2026-12-21T13:38:29.875Z",
-      "importAttemptAt": "2026-12-21T13:38:29.875Z",
+      "syncedAt": "2026-12-21T14:40:46.155Z",
+      "importAttemptAt": "2026-12-21T14:40:46.155Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-21T10:12:35.000Z",
-      "syncedAt": "2026-12-21T13:38:27.095Z",
-      "importAttemptAt": "2026-12-21T13:38:27.095Z",
+      "syncedAt": "2026-12-21T14:40:44.829Z",
+      "importAttemptAt": "2026-12-21T14:40:44.829Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-21T13:38:25.875Z",
-      "importAttemptAt": "2026-12-21T13:38:25.875Z",
+      "syncedAt": "2026-12-21T14:40:43.839Z",
+      "importAttemptAt": "2026-12-21T14:40:43.839Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Zach John King",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-21T13:38:26.807Z",
-      "syncedAt": "2026-12-21T13:38:26.852Z",
-      "importAttemptAt": "2026-12-21T13:38:26.852Z",
+      "activityAt": "2026-12-21T14:40:44.261Z",
+      "syncedAt": "2026-12-21T14:40:44.325Z",
+      "importAttemptAt": "2026-12-21T14:40:44.325Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Get%20To%20Drinkin'%20-%20Single%20Zach%20John%20King%202026",
       "art": {
