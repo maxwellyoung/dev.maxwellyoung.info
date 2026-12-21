@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-21",
-  "sourceSyncedAt": "2026-12-21T02:08:27.108Z",
+  "sourceSyncedAt": "2026-12-21T02:39:53.350Z",
   "totalWorks": 6235,
   "regionCount": 22,
   "regions": [
-    "Diverse Hip-Hop & Pop",
-    "Emotional Indie Pop",
-    "Fiction & Memoirs",
-    "Psychological Thrillers"
+    "Contemporary Hip-Hop",
+    "Diverse Hip-Hop Sounds",
+    "Indie Rock & Pop",
+    "Literary & Biographical Narratives"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-20T10:57:57.827Z",
-      "syncedAt": "2026-12-21T02:08:33.308Z",
-      "importAttemptAt": "2026-12-21T02:08:33.308Z",
+      "syncedAt": "2026-12-21T02:39:55.700Z",
+      "importAttemptAt": "2026-12-21T02:39:55.700Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-21T02:08:28.364Z",
-      "importAttemptAt": "2026-12-21T02:08:28.364Z",
+      "syncedAt": "2026-12-21T02:39:54.652Z",
+      "importAttemptAt": "2026-12-21T02:39:54.652Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-21T02:08:27.108Z",
-      "importAttemptAt": "2026-12-21T02:08:27.108Z",
+      "syncedAt": "2026-12-21T02:39:53.350Z",
+      "importAttemptAt": "2026-12-21T02:39:53.350Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Chris Brown",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-21T02:08:27.641Z",
-      "syncedAt": "2026-12-21T02:08:27.696Z",
-      "importAttemptAt": "2026-12-21T02:08:27.696Z",
+      "activityAt": "2026-12-21T02:39:53.805Z",
+      "syncedAt": "2026-12-21T02:39:53.860Z",
+      "importAttemptAt": "2026-12-21T02:39:53.860Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Forever%20-%20EP%20Chris%20Brown%202008",
       "art": {
