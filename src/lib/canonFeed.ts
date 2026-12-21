@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-21",
-  "sourceSyncedAt": "2026-12-21T00:34:40.691Z",
+  "sourceSyncedAt": "2026-12-21T01:05:53.241Z",
   "totalWorks": 6230,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-20T10:57:57.827Z",
-      "syncedAt": "2026-12-21T00:34:42.887Z",
-      "importAttemptAt": "2026-12-21T00:34:42.887Z",
+      "syncedAt": "2026-12-21T01:05:55.417Z",
+      "importAttemptAt": "2026-12-21T01:05:55.417Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-21T00:34:43.254Z",
-      "importAttemptAt": "2026-12-21T00:34:43.254Z",
+      "syncedAt": "2026-12-21T01:05:54.556Z",
+      "importAttemptAt": "2026-12-21T01:05:54.556Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-21T00:34:40.691Z",
-      "importAttemptAt": "2026-12-21T00:34:40.691Z",
+      "syncedAt": "2026-12-21T01:05:53.241Z",
+      "importAttemptAt": "2026-12-21T01:05:53.241Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Chris Brown",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-21T00:34:41.634Z",
-      "syncedAt": "2026-12-21T00:34:41.671Z",
-      "importAttemptAt": "2026-12-21T00:34:41.671Z",
+      "activityAt": "2026-12-21T01:05:53.739Z",
+      "syncedAt": "2026-12-21T01:05:53.777Z",
+      "importAttemptAt": "2026-12-21T01:05:53.777Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Forever%20-%20EP%20Chris%20Brown%202008",
       "art": {
