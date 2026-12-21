@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-21",
-  "sourceSyncedAt": "2026-12-21T22:58:51.568Z",
+  "sourceSyncedAt": "2026-12-21T23:30:02.687Z",
   "totalWorks": 6237,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-20T10:57:57.827Z",
-      "syncedAt": "2026-12-21T22:58:54.246Z",
-      "importAttemptAt": "2026-12-21T22:58:54.246Z",
+      "syncedAt": "2026-12-21T23:31:24.646Z",
+      "importAttemptAt": "2026-12-21T23:31:24.646Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-21T10:12:35.000Z",
-      "syncedAt": "2026-12-21T22:58:52.857Z",
-      "importAttemptAt": "2026-12-21T22:58:52.857Z",
+      "syncedAt": "2026-12-21T23:30:04.226Z",
+      "importAttemptAt": "2026-12-21T23:30:04.226Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-21T22:58:51.568Z",
-      "importAttemptAt": "2026-12-21T22:58:51.568Z",
+      "syncedAt": "2026-12-21T23:30:02.687Z",
+      "importAttemptAt": "2026-12-21T23:30:02.687Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Haruomi Hosono, Shigeru Suzuki & Tatsuro Yamashita",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-21T22:58:52.467Z",
-      "syncedAt": "2026-12-21T22:58:52.521Z",
-      "importAttemptAt": "2026-12-21T22:58:52.521Z",
+      "activityAt": "2026-12-21T23:30:03.280Z",
+      "syncedAt": "2026-12-21T23:30:03.469Z",
+      "importAttemptAt": "2026-12-21T23:30:03.469Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Pacific%20Haruomi%20Hosono%2C%20Shigeru%20Suzuki%20%26%20Tatsuro%20Yamashita%201978",
       "art": {
