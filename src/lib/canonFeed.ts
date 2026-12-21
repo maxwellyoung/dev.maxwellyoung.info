@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-21",
-  "sourceSyncedAt": "2026-12-21T22:27:19.882Z",
+  "sourceSyncedAt": "2026-12-21T22:58:51.568Z",
   "totalWorks": 6237,
   "regionCount": 22,
   "regions": [
-    "Contemporary Alternative Sounds",
-    "Diverse Hip-Hop Narratives",
-    "Quirky Comedic Dramas",
-    "Whimsical Family"
+    "Diverse Alternative & Hip-Hop",
+    "Modern Hip-Hop & R&B",
+    "Soulful Rock & Pop",
+    "Contemporary Hip-Hop & Pop"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-20T10:57:57.827Z",
-      "syncedAt": "2026-12-21T22:27:22.968Z",
-      "importAttemptAt": "2026-12-21T22:27:22.968Z",
+      "syncedAt": "2026-12-21T22:58:54.246Z",
+      "importAttemptAt": "2026-12-21T22:58:54.246Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-21T10:12:35.000Z",
-      "syncedAt": "2026-12-21T22:27:21.148Z",
-      "importAttemptAt": "2026-12-21T22:27:21.148Z",
+      "syncedAt": "2026-12-21T22:58:52.857Z",
+      "importAttemptAt": "2026-12-21T22:58:52.857Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-21T22:27:19.882Z",
-      "importAttemptAt": "2026-12-21T22:27:19.882Z",
+      "syncedAt": "2026-12-21T22:58:51.568Z",
+      "importAttemptAt": "2026-12-21T22:58:51.568Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Haruomi Hosono, Shigeru Suzuki & Tatsuro Yamashita",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-21T22:27:20.274Z",
-      "syncedAt": "2026-12-21T22:27:20.310Z",
-      "importAttemptAt": "2026-12-21T22:27:20.310Z",
+      "activityAt": "2026-12-21T22:58:52.467Z",
+      "syncedAt": "2026-12-21T22:58:52.521Z",
+      "importAttemptAt": "2026-12-21T22:58:52.521Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Pacific%20Haruomi%20Hosono%2C%20Shigeru%20Suzuki%20%26%20Tatsuro%20Yamashita%201978",
       "art": {
