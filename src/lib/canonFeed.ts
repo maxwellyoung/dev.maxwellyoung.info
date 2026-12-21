@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-21",
-  "sourceSyncedAt": "2026-12-21T03:11:27.516Z",
+  "sourceSyncedAt": "2026-12-21T03:44:43.224Z",
   "totalWorks": 6236,
   "regionCount": 22,
   "regions": [
-    "Contemporary Hip-Hop",
-    "Diverse Hip-Hop Sounds",
-    "Indie Rock & Pop",
-    "Literary & Biographical Narratives"
+    "Contemporary Alternative Sounds",
+    "Diverse Hip-Hop Narratives",
+    "Quirky Comedic Dramas",
+    "Whimsical Family"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-20T10:57:57.827Z",
-      "syncedAt": "2026-12-21T03:11:30.963Z",
-      "importAttemptAt": "2026-12-21T03:11:30.963Z",
+      "syncedAt": "2026-12-21T03:44:45.357Z",
+      "importAttemptAt": "2026-12-21T03:44:45.357Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-16T03:09:14.000Z",
-      "syncedAt": "2026-12-21T03:11:28.867Z",
-      "importAttemptAt": "2026-12-21T03:11:28.867Z",
+      "syncedAt": "2026-12-21T03:44:44.353Z",
+      "importAttemptAt": "2026-12-21T03:44:44.353Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-21T03:11:27.516Z",
-      "importAttemptAt": "2026-12-21T03:11:27.516Z",
+      "syncedAt": "2026-12-21T03:44:43.224Z",
+      "importAttemptAt": "2026-12-21T03:44:43.224Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Zach John King",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-21T03:11:27.962Z",
-      "syncedAt": "2026-12-21T03:11:28.005Z",
-      "importAttemptAt": "2026-12-21T03:11:28.005Z",
+      "activityAt": "2026-12-21T03:44:44.107Z",
+      "syncedAt": "2026-12-21T03:44:44.150Z",
+      "importAttemptAt": "2026-12-21T03:44:44.150Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Get%20To%20Drinkin'%20-%20Single%20Zach%20John%20King%202026",
       "art": {
