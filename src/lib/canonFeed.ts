@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-22",
-  "sourceSyncedAt": "2026-12-22T11:01:25.466Z",
+  "sourceSyncedAt": "2026-12-22T14:22:37.506Z",
   "totalWorks": 6240,
   "regionCount": 22,
   "regions": [
@@ -52,12 +52,13 @@ export const canonFeed: CanonFeed = {
       "verb": "watched",
       "medium": "movie",
       "title": "Dune: Part Three",
+      "creator": "Denis Villeneuve",
       "year": 2026,
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-12-22T00:00:00.000Z",
-      "syncedAt": "2026-12-22T11:02:14.902Z",
-      "importAttemptAt": "2026-12-22T11:02:14.902Z",
+      "syncedAt": "2026-12-22T14:22:47.553Z",
+      "importAttemptAt": "2026-12-22T14:22:47.553Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1170608",
       "art": {
@@ -75,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-22T04:48:45.000Z",
-      "syncedAt": "2026-12-22T11:01:27.108Z",
-      "importAttemptAt": "2026-12-22T11:01:27.108Z",
+      "syncedAt": "2026-12-22T14:22:38.618Z",
+      "importAttemptAt": "2026-12-22T14:22:38.618Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-22T11:01:25.466Z",
-      "importAttemptAt": "2026-12-22T11:01:25.466Z",
+      "syncedAt": "2026-12-22T14:22:37.506Z",
+      "importAttemptAt": "2026-12-22T14:22:37.506Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Haruomi Hosono, Shigeru Suzuki & Tatsuro Yamashita",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-22T11:01:27.127Z",
-      "syncedAt": "2026-12-22T11:01:27.795Z",
-      "importAttemptAt": "2026-12-22T11:01:27.795Z",
+      "activityAt": "2026-12-22T14:22:37.928Z",
+      "syncedAt": "2026-12-22T14:22:37.979Z",
+      "importAttemptAt": "2026-12-22T14:22:37.979Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Pacific%20Haruomi%20Hosono%2C%20Shigeru%20Suzuki%20%26%20Tatsuro%20Yamashita%201978",
       "art": {
