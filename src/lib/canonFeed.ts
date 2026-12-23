@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-23",
-  "sourceSyncedAt": "2026-12-23T20:06:10.001Z",
+  "sourceSyncedAt": "2026-12-23T21:39:28.746Z",
   "totalWorks": 6242,
   "regionCount": 22,
   "regions": [
@@ -48,21 +48,22 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "jellyfin:65a856488a3a11911d309a1549c351aa",
-      "verb": "watching",
-      "medium": "show",
-      "title": "Stella",
-      "creator": "Comedy Central",
-      "note": "Recent watching activity.",
-      "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-23T20:06:07.817Z",
-      "syncedAt": "2026-12-23T20:06:12.134Z",
-      "importAttemptAt": "2026-12-23T20:06:12.134Z",
+      "id": "letterboxd:dune-part-three-2026",
+      "verb": "watched",
+      "medium": "movie",
+      "title": "Dune: Part Three",
+      "creator": "Denis Villeneuve",
+      "year": 2026,
+      "note": "A dated finish recorded in Canon.",
+      "evidenceSource": "letterboxd",
+      "activityAt": "2026-12-22T00:00:00.000Z",
+      "syncedAt": "2026-12-23T21:39:36.277Z",
+      "importAttemptAt": "2026-12-23T21:39:36.277Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/tv/4670",
+      "href": "https://www.themoviedb.org/movie/1170608",
       "art": {
         "src": "/canon/watched.jpg",
-        "w": 245,
+        "w": 240,
         "h": 360
       }
     },
@@ -75,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-23T08:05:18.000Z",
-      "syncedAt": "2026-12-23T20:06:11.175Z",
-      "importAttemptAt": "2026-12-23T20:06:11.175Z",
+      "syncedAt": "2026-12-23T21:39:30.010Z",
+      "importAttemptAt": "2026-12-23T21:39:30.010Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-23T20:06:10.001Z",
-      "importAttemptAt": "2026-12-23T20:06:10.001Z",
+      "syncedAt": "2026-12-23T21:39:28.746Z",
+      "importAttemptAt": "2026-12-23T21:39:28.746Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "The Deele",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-23T20:06:10.451Z",
-      "syncedAt": "2026-12-23T20:06:10.597Z",
-      "importAttemptAt": "2026-12-23T20:06:10.597Z",
+      "activityAt": "2026-12-23T21:39:29.186Z",
+      "syncedAt": "2026-12-23T21:39:29.247Z",
+      "importAttemptAt": "2026-12-23T21:39:29.247Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Eyes%20of%20a%20Stranger%20The%20Deele%201987",
       "art": {
