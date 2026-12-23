@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-23",
-  "sourceSyncedAt": "2026-12-23T18:32:18.807Z",
+  "sourceSyncedAt": "2026-12-23T20:06:10.001Z",
   "totalWorks": 6242,
   "regionCount": 22,
   "regions": [
-    "Contemporary Alternative",
     "Modern Hip-Hop & R&B",
-    "Surrealist Comedies & Dramas",
-    "Classic Pop & Rock"
+    "Quirky Comedies & Thrillers",
+    "Dramatic Horror & Thrillers",
+    "Genre-Blending Hip-Hop"
   ],
   "now": [
     {
@@ -55,9 +55,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Comedy Central",
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-23T09:05:38.449Z",
-      "syncedAt": "2026-12-23T18:32:27.782Z",
-      "importAttemptAt": "2026-12-23T18:32:27.782Z",
+      "activityAt": "2026-12-23T20:06:07.817Z",
+      "syncedAt": "2026-12-23T20:06:12.134Z",
+      "importAttemptAt": "2026-12-23T20:06:12.134Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-23T08:05:18.000Z",
-      "syncedAt": "2026-12-23T18:32:19.907Z",
-      "importAttemptAt": "2026-12-23T18:32:19.907Z",
+      "syncedAt": "2026-12-23T20:06:11.175Z",
+      "importAttemptAt": "2026-12-23T20:06:11.175Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-23T18:32:18.807Z",
-      "importAttemptAt": "2026-12-23T18:32:18.807Z",
+      "syncedAt": "2026-12-23T20:06:10.001Z",
+      "importAttemptAt": "2026-12-23T20:06:10.001Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "The Deele",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-23T18:32:19.257Z",
-      "syncedAt": "2026-12-23T18:32:19.377Z",
-      "importAttemptAt": "2026-12-23T18:32:19.377Z",
+      "activityAt": "2026-12-23T20:06:10.451Z",
+      "syncedAt": "2026-12-23T20:06:10.597Z",
+      "importAttemptAt": "2026-12-23T20:06:10.597Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Eyes%20of%20a%20Stranger%20The%20Deele%201987",
       "art": {
