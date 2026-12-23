@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-23",
-  "sourceSyncedAt": "2026-12-23T17:59:39.198Z",
+  "sourceSyncedAt": "2026-12-23T18:32:18.807Z",
   "totalWorks": 6242,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-23T09:05:38.449Z",
-      "syncedAt": "2026-12-23T17:59:41.398Z",
-      "importAttemptAt": "2026-12-23T17:59:41.398Z",
+      "syncedAt": "2026-12-23T18:32:27.782Z",
+      "importAttemptAt": "2026-12-23T18:32:27.782Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/4670",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-23T08:05:18.000Z",
-      "syncedAt": "2026-12-23T17:59:40.421Z",
-      "importAttemptAt": "2026-12-23T17:59:40.421Z",
+      "syncedAt": "2026-12-23T18:32:19.907Z",
+      "importAttemptAt": "2026-12-23T18:32:19.907Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-23T17:59:39.198Z",
-      "importAttemptAt": "2026-12-23T17:59:39.198Z",
+      "syncedAt": "2026-12-23T18:32:18.807Z",
+      "importAttemptAt": "2026-12-23T18:32:18.807Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "The Deele",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-23T17:59:39.543Z",
-      "syncedAt": "2026-12-23T17:59:39.610Z",
-      "importAttemptAt": "2026-12-23T17:59:39.610Z",
+      "activityAt": "2026-12-23T18:32:19.257Z",
+      "syncedAt": "2026-12-23T18:32:19.377Z",
+      "importAttemptAt": "2026-12-23T18:32:19.377Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Eyes%20of%20a%20Stranger%20The%20Deele%201987",
       "art": {
