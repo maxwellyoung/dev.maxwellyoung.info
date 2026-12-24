@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-24",
-  "sourceSyncedAt": "2026-12-24T02:50:09.658Z",
+  "sourceSyncedAt": "2026-12-24T03:23:54.544Z",
   "totalWorks": 6245,
   "regionCount": 22,
   "regions": [
-    "Modern Hip-Hop & R&B",
-    "Quirky Comedies & Thrillers",
-    "Dramatic Horror & Thrillers",
-    "Genre-Blending Hip-Hop"
+    "Alternative Pop Soundscapes",
+    "Contemporary Hip-Hop Fusion",
+    "Classic Cinema Masterpieces",
+    "Cult Classic Dramas"
   ],
   "now": [
     {
@@ -57,8 +57,8 @@ export const canonFeed: CanonFeed = {
       "note": "A dated finish recorded in Canon.",
       "evidenceSource": "letterboxd",
       "activityAt": "2026-12-22T00:00:00.000Z",
-      "syncedAt": "2026-12-24T02:50:18.176Z",
-      "importAttemptAt": "2026-12-24T02:50:18.176Z",
+      "syncedAt": "2026-12-24T03:24:01.799Z",
+      "importAttemptAt": "2026-12-24T03:24:01.799Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/movie/1170608",
       "art": {
@@ -76,8 +76,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-23T22:53:09.000Z",
-      "syncedAt": "2026-12-24T02:50:11.111Z",
-      "importAttemptAt": "2026-12-24T02:50:11.111Z",
+      "syncedAt": "2026-12-24T03:23:55.901Z",
+      "importAttemptAt": "2026-12-24T03:23:55.901Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +95,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-24T02:50:09.658Z",
-      "importAttemptAt": "2026-12-24T02:50:09.658Z",
+      "syncedAt": "2026-12-24T03:23:54.544Z",
+      "importAttemptAt": "2026-12-24T03:23:54.544Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +113,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Brat Star",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-24T02:50:10.175Z",
-      "syncedAt": "2026-12-24T02:50:10.353Z",
-      "importAttemptAt": "2026-12-24T02:50:10.353Z",
+      "activityAt": "2026-12-24T03:23:55.536Z",
+      "syncedAt": "2026-12-24T03:23:55.621Z",
+      "importAttemptAt": "2026-12-24T03:23:55.621Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Margot%20Tenenbaum%20-%20Single%20Brat%20Star%202026",
       "art": {
