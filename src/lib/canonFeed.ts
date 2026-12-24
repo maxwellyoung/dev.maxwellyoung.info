@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-24",
-  "sourceSyncedAt": "2026-12-24T03:23:54.544Z",
+  "sourceSyncedAt": "2026-12-24T08:04:57.383Z",
   "totalWorks": 6245,
   "regionCount": 22,
   "regions": [
@@ -48,22 +48,21 @@ export const canonFeed: CanonFeed = {
   ],
   "now": [
     {
-      "id": "letterboxd:dune-part-three-2026",
-      "verb": "watched",
-      "medium": "movie",
-      "title": "Dune: Part Three",
-      "creator": "Denis Villeneuve",
-      "year": 2026,
-      "note": "A dated finish recorded in Canon.",
-      "evidenceSource": "letterboxd",
-      "activityAt": "2026-12-22T00:00:00.000Z",
-      "syncedAt": "2026-12-24T03:24:01.799Z",
-      "importAttemptAt": "2026-12-24T03:24:01.799Z",
+      "id": "jellyfin:1649c8cd59a6882695b68cdcd4630ac6",
+      "verb": "watching",
+      "medium": "show",
+      "title": "Ren Faire",
+      "creator": "HBO",
+      "note": "Recent watching activity.",
+      "evidenceSource": "jellyfin",
+      "activityAt": "2026-12-24T08:04:53.446Z",
+      "syncedAt": "2026-12-24T08:05:02.993Z",
+      "importAttemptAt": "2026-12-24T08:05:02.993Z",
       "syncStatus": "ok",
-      "href": "https://www.themoviedb.org/movie/1170608",
+      "href": "https://www.themoviedb.org/tv/245929",
       "art": {
         "src": "/canon/watched.jpg",
-        "w": 240,
+        "w": 245,
         "h": 360
       }
     },
@@ -76,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-23T22:53:09.000Z",
-      "syncedAt": "2026-12-24T03:23:55.901Z",
-      "importAttemptAt": "2026-12-24T03:23:55.901Z",
+      "syncedAt": "2026-12-24T08:04:58.522Z",
+      "importAttemptAt": "2026-12-24T08:04:58.522Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -95,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-24T03:23:54.544Z",
-      "importAttemptAt": "2026-12-24T03:23:54.544Z",
+      "syncedAt": "2026-12-24T08:04:57.383Z",
+      "importAttemptAt": "2026-12-24T08:04:57.383Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -113,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Brat Star",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-24T03:23:55.536Z",
-      "syncedAt": "2026-12-24T03:23:55.621Z",
-      "importAttemptAt": "2026-12-24T03:23:55.621Z",
+      "activityAt": "2026-12-24T08:04:57.799Z",
+      "syncedAt": "2026-12-24T08:04:57.862Z",
+      "importAttemptAt": "2026-12-24T08:04:57.862Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Margot%20Tenenbaum%20-%20Single%20Brat%20Star%202026",
       "art": {
