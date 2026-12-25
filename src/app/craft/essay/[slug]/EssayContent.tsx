@@ -4,6 +4,7 @@ import { ArrowLeft, Clock, Calendar } from "lucide-react";
 import Link from "next/link";
 import { BackLink } from "@/components/BackLink";
 import { type Essay, essays, splitEssayBlocks } from "@/lib/essays";
+import { FrameBudget, LabPath } from "./LabFigures";
 import { SiteFooter } from "@/components/SiteFooter";
 
 interface EssayContentProps {
@@ -61,6 +62,9 @@ export function EssayContent({ essay }: EssayContentProps) {
           {/* About 65 characters a line; the site has no typography plugin, so the measure is set here. */}
           <div className="max-w-[65ch] text-[1.0625rem] leading-[1.7]">
             {splitEssayBlocks(essay.content).map((paragraph, index) => {
+              if (essay.slug === "the-lab-id-build-twice" && paragraph.startsWith("[Figure 1.")) return <FrameBudget key={index} />;
+              if (essay.slug === "the-lab-id-build-twice" && paragraph.startsWith("[Figure 2.")) return <LabPath key={index} />;
+
               // Handle markdown headers
               if (paragraph.startsWith("## ")) {
                 return (
