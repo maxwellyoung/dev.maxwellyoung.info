@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-25",
-  "sourceSyncedAt": "2026-12-25T02:48:06.550Z",
+  "sourceSyncedAt": "2026-12-25T03:19:42.207Z",
   "totalWorks": 6246,
   "regionCount": 22,
   "regions": [
-    "Alternative Pop Soundscapes",
-    "Contemporary Hip-Hop Fusion",
-    "Classic Cinema Masterpieces",
-    "Cult Classic Dramas"
+    "Diverse Rock & Pop",
+    "Contemporary Hip-Hop & R&B",
+    "Hip-Hop & Alternative Fiction",
+    "Quirky Dramas & Rom-Coms"
   ],
   "now": [
     {
@@ -55,9 +55,9 @@ export const canonFeed: CanonFeed = {
       "creator": "HBO",
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-25T02:47:43.642Z",
-      "syncedAt": "2026-12-25T02:48:09.091Z",
-      "importAttemptAt": "2026-12-25T02:48:09.091Z",
+      "activityAt": "2026-12-25T03:17:43.643Z",
+      "syncedAt": "2026-12-25T03:19:44.481Z",
+      "importAttemptAt": "2026-12-25T03:19:44.481Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-23T22:53:09.000Z",
-      "syncedAt": "2026-12-25T02:48:07.808Z",
-      "importAttemptAt": "2026-12-25T02:48:07.808Z",
+      "activityAt": "2026-12-25T03:02:36.000Z",
+      "syncedAt": "2026-12-25T03:19:43.380Z",
+      "importAttemptAt": "2026-12-25T03:19:43.380Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-25T02:48:06.550Z",
-      "importAttemptAt": "2026-12-25T02:48:06.550Z",
+      "syncedAt": "2026-12-25T03:19:42.207Z",
+      "importAttemptAt": "2026-12-25T03:19:42.207Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "James Ivy",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-25T02:48:06.993Z",
-      "syncedAt": "2026-12-25T02:48:07.108Z",
-      "importAttemptAt": "2026-12-25T02:48:07.108Z",
+      "activityAt": "2026-12-25T03:19:43.140Z",
+      "syncedAt": "2026-12-25T03:19:43.275Z",
+      "importAttemptAt": "2026-12-25T03:19:43.275Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=The%20Seams%20James%20Ivy%202026",
       "art": {
