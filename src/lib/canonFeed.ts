@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-25",
-  "sourceSyncedAt": "2026-12-25T07:01:57.628Z",
+  "sourceSyncedAt": "2026-12-25T07:33:27.628Z",
   "totalWorks": 6248,
   "regionCount": 22,
   "regions": [
-    "Diverse Contemporary",
-    "Modern Hip-Hop & R&B",
-    "Emotional Dramas & Fantasies",
-    "Timeless Rock & Soul"
+    "Eclectic Pop & Hip-Hop",
+    "Diverse Music Genres",
+    "Dark Comedy & Drama",
+    "Classic Rock & Soul"
   ],
   "now": [
     {
@@ -55,9 +55,9 @@ export const canonFeed: CanonFeed = {
       "creator": "HBO",
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-25T07:01:43.849Z",
-      "syncedAt": "2026-12-25T07:01:59.700Z",
-      "importAttemptAt": "2026-12-25T07:01:59.700Z",
+      "activityAt": "2026-12-25T07:33:18.388Z",
+      "syncedAt": "2026-12-25T07:33:29.996Z",
+      "importAttemptAt": "2026-12-25T07:33:29.996Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -74,9 +74,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Valve",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-25T06:46:00.000Z",
-      "syncedAt": "2026-12-25T07:01:58.814Z",
-      "importAttemptAt": "2026-12-25T07:01:58.814Z",
+      "activityAt": "2026-12-25T07:20:48.000Z",
+      "syncedAt": "2026-12-25T07:33:28.223Z",
+      "importAttemptAt": "2026-12-25T07:33:28.223Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-25T07:01:57.628Z",
-      "importAttemptAt": "2026-12-25T07:01:57.628Z",
+      "syncedAt": "2026-12-25T07:33:27.628Z",
+      "importAttemptAt": "2026-12-25T07:33:27.628Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Nima Astria",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-25T07:01:58.039Z",
-      "syncedAt": "2026-12-25T07:01:58.192Z",
-      "importAttemptAt": "2026-12-25T07:01:58.192Z",
+      "activityAt": "2026-12-25T07:33:28.330Z",
+      "syncedAt": "2026-12-25T07:33:28.460Z",
+      "importAttemptAt": "2026-12-25T07:33:28.460Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=daffodils%20-%20Single%20Nima%20Astria%202026",
       "art": {
