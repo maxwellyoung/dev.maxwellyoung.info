@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-25",
-  "sourceSyncedAt": "2026-12-25T07:33:27.628Z",
+  "sourceSyncedAt": "2026-12-25T08:35:46.328Z",
   "totalWorks": 6248,
   "regionCount": 22,
   "regions": [
@@ -55,9 +55,9 @@ export const canonFeed: CanonFeed = {
       "creator": "HBO",
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-25T07:33:18.388Z",
-      "syncedAt": "2026-12-25T07:33:29.996Z",
-      "importAttemptAt": "2026-12-25T07:33:29.996Z",
+      "activityAt": "2026-12-25T08:35:43.805Z",
+      "syncedAt": "2026-12-25T08:35:48.937Z",
+      "importAttemptAt": "2026-12-25T08:35:48.937Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-25T07:20:48.000Z",
-      "syncedAt": "2026-12-25T07:33:28.223Z",
-      "importAttemptAt": "2026-12-25T07:33:28.223Z",
+      "syncedAt": "2026-12-25T08:35:47.817Z",
+      "importAttemptAt": "2026-12-25T08:35:47.817Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-25T07:33:27.628Z",
-      "importAttemptAt": "2026-12-25T07:33:27.628Z",
+      "syncedAt": "2026-12-25T08:35:46.328Z",
+      "importAttemptAt": "2026-12-25T08:35:46.328Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:nima-astria--daffodils-single",
+      "id": "applemusic:jeremih--n-o-m-a",
       "verb": "in rotation",
       "medium": "music",
-      "title": "daffodils",
-      "creator": "Nima Astria",
+      "title": "N.O.M.A",
+      "creator": "Jeremih",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-25T07:33:28.330Z",
-      "syncedAt": "2026-12-25T07:33:28.460Z",
-      "importAttemptAt": "2026-12-25T07:33:28.460Z",
+      "activityAt": "2026-12-25T08:35:46.652Z",
+      "syncedAt": "2026-12-25T08:35:46.704Z",
+      "importAttemptAt": "2026-12-25T08:35:46.704Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=daffodils%20-%20Single%20Nima%20Astria%202026",
+      "href": "https://music.apple.com/nz/search?term=N.O.M.A%20Jeremih%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
