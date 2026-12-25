@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-24",
-  "sourceSyncedAt": "2026-12-24T08:04:57.383Z",
+  "generatedAt": "2026-12-25",
+  "sourceSyncedAt": "2026-12-25T01:45:59.966Z",
   "totalWorks": 6245,
   "regionCount": 22,
   "regions": [
@@ -55,9 +55,9 @@ export const canonFeed: CanonFeed = {
       "creator": "HBO",
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
-      "activityAt": "2026-12-24T08:04:53.446Z",
-      "syncedAt": "2026-12-24T08:05:02.993Z",
-      "importAttemptAt": "2026-12-24T08:05:02.993Z",
+      "activityAt": "2026-12-25T01:45:43.677Z",
+      "syncedAt": "2026-12-25T01:46:01.986Z",
+      "importAttemptAt": "2026-12-25T01:46:01.986Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-23T22:53:09.000Z",
-      "syncedAt": "2026-12-24T08:04:58.522Z",
-      "importAttemptAt": "2026-12-24T08:04:58.522Z",
+      "syncedAt": "2026-12-25T01:46:01.463Z",
+      "importAttemptAt": "2026-12-25T01:46:01.463Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/730/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-24T08:04:57.383Z",
-      "importAttemptAt": "2026-12-24T08:04:57.383Z",
+      "syncedAt": "2026-12-25T01:45:59.966Z",
+      "importAttemptAt": "2026-12-25T01:45:59.966Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:brat-star--margot-tenenbaum-single",
+      "id": "applemusic:jeremih--n-o-m-a",
       "verb": "in rotation",
       "medium": "music",
-      "title": "Margot Tenenbaum",
-      "creator": "Brat Star",
+      "title": "N.O.M.A",
+      "creator": "Jeremih",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-24T08:04:57.799Z",
-      "syncedAt": "2026-12-24T08:04:57.862Z",
-      "importAttemptAt": "2026-12-24T08:04:57.862Z",
+      "activityAt": "2026-12-25T01:46:00.365Z",
+      "syncedAt": "2026-12-25T01:46:00.414Z",
+      "importAttemptAt": "2026-12-25T01:46:00.414Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=Margot%20Tenenbaum%20-%20Single%20Brat%20Star%202026",
+      "href": "https://music.apple.com/nz/search?term=N.O.M.A%20Jeremih%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
