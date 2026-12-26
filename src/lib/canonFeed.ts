@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-26",
-  "sourceSyncedAt": "2026-12-26T10:16:36.281Z",
+  "sourceSyncedAt": "2026-12-26T14:30:06.238Z",
   "totalWorks": 6251,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-25T14:49:43.213Z",
-      "syncedAt": "2026-12-26T10:16:38.934Z",
-      "importAttemptAt": "2026-12-26T10:16:38.934Z",
+      "syncedAt": "2026-12-26T14:32:10.561Z",
+      "importAttemptAt": "2026-12-26T14:32:10.561Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -71,11 +71,12 @@ export const canonFeed: CanonFeed = {
       "verb": "playing",
       "medium": "game",
       "title": "over the hill",
+      "creator": "Funselektor",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-26T10:10:46.000Z",
-      "syncedAt": "2026-12-26T10:16:37.224Z",
-      "importAttemptAt": "2026-12-26T10:16:37.224Z",
+      "activityAt": "2026-12-26T12:26:20.000Z",
+      "syncedAt": "2026-12-26T14:30:13.088Z",
+      "importAttemptAt": "2026-12-26T14:30:13.088Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2929250/",
       "art": {
@@ -93,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-26T10:16:36.281Z",
-      "importAttemptAt": "2026-12-26T10:16:36.281Z",
+      "syncedAt": "2026-12-26T14:30:06.238Z",
+      "importAttemptAt": "2026-12-26T14:30:06.238Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -111,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Jeremih",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-26T10:16:36.675Z",
-      "syncedAt": "2026-12-26T10:16:36.801Z",
-      "importAttemptAt": "2026-12-26T10:16:36.801Z",
+      "activityAt": "2026-12-26T14:30:13.180Z",
+      "syncedAt": "2026-12-26T14:30:15.973Z",
+      "importAttemptAt": "2026-12-26T14:30:15.973Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=N.O.M.A%20Jeremih%202026",
       "art": {
