@@ -37,7 +37,7 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-26",
-  "sourceSyncedAt": "2026-12-26T02:52:25.636Z",
+  "sourceSyncedAt": "2026-12-26T06:35:09.824Z",
   "totalWorks": 6249,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-25T14:49:43.213Z",
-      "syncedAt": "2026-12-26T02:52:28.696Z",
-      "importAttemptAt": "2026-12-26T02:52:28.696Z",
+      "syncedAt": "2026-12-26T06:35:11.957Z",
+      "importAttemptAt": "2026-12-26T06:35:11.957Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -67,18 +67,17 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "steam:730",
+      "id": "steam:2929250",
       "verb": "playing",
       "medium": "game",
-      "title": "Counter-Strike 2",
-      "creator": "Valve",
+      "title": "over the hill",
       "note": "Recent game activity.",
       "evidenceSource": "steam",
-      "activityAt": "2026-12-25T07:20:48.000Z",
-      "syncedAt": "2026-12-26T02:52:26.834Z",
-      "importAttemptAt": "2026-12-26T02:52:26.834Z",
+      "activityAt": "2026-12-26T06:13:04.000Z",
+      "syncedAt": "2026-12-26T06:35:11.072Z",
+      "importAttemptAt": "2026-12-26T06:35:11.072Z",
       "syncStatus": "ok",
-      "href": "https://store.steampowered.com/app/730/",
+      "href": "https://store.steampowered.com/app/2929250/",
       "art": {
         "src": "/canon/playing.jpg",
         "w": 240,
@@ -94,8 +93,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-26T02:52:25.636Z",
-      "importAttemptAt": "2026-12-26T02:52:25.636Z",
+      "syncedAt": "2026-12-26T06:35:09.824Z",
+      "importAttemptAt": "2026-12-26T06:35:09.824Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +111,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Jeremih",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-26T02:52:26.451Z",
-      "syncedAt": "2026-12-26T02:52:26.602Z",
-      "importAttemptAt": "2026-12-26T02:52:26.602Z",
+      "activityAt": "2026-12-26T06:35:10.230Z",
+      "syncedAt": "2026-12-26T06:35:10.354Z",
+      "importAttemptAt": "2026-12-26T06:35:10.354Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=N.O.M.A%20Jeremih%202026",
       "art": {
