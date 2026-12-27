@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-27",
-  "sourceSyncedAt": "2026-12-27T09:39:46.579Z",
+  "sourceSyncedAt": "2026-12-27T10:11:11.818Z",
   "totalWorks": 6253,
   "regionCount": 22,
   "regions": [
-    "Classic Rock & Pop",
-    "Alternative & Experimental",
-    "Dark Comedies & Thrillers",
-    "Modern R&B & Electronic"
+    "Modern Alternative & Hip-Hop",
+    "Innovative Hip-Hop & Electronic",
+    "Eclectic Rock & Alternative Sounds",
+    "Emotional Indie & Soulful Pop"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-25T14:49:43.213Z",
-      "syncedAt": "2026-12-27T09:39:48.753Z",
-      "importAttemptAt": "2026-12-27T09:39:48.753Z",
+      "syncedAt": "2026-12-27T10:11:15.932Z",
+      "importAttemptAt": "2026-12-27T10:11:15.932Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-26T12:26:20.000Z",
-      "syncedAt": "2026-12-27T09:39:47.828Z",
-      "importAttemptAt": "2026-12-27T09:39:47.828Z",
+      "syncedAt": "2026-12-27T10:11:12.718Z",
+      "importAttemptAt": "2026-12-27T10:11:12.718Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2929250/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-27T09:39:46.579Z",
-      "importAttemptAt": "2026-12-27T09:39:46.579Z",
+      "syncedAt": "2026-12-27T10:11:11.818Z",
+      "importAttemptAt": "2026-12-27T10:11:11.818Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "Dyltwosix",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-27T09:39:47.434Z",
-      "syncedAt": "2026-12-27T09:39:47.491Z",
-      "importAttemptAt": "2026-12-27T09:39:47.491Z",
+      "activityAt": "2026-12-27T10:11:12.731Z",
+      "syncedAt": "2026-12-27T10:11:12.789Z",
+      "importAttemptAt": "2026-12-27T10:11:12.789Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=WEST%20TORONTO%20-%20Single%20Dyltwosix%202026",
       "art": {
