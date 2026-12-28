@@ -36,8 +36,8 @@ export interface CanonFeed {
 }
 
 export const canonFeed: CanonFeed = {
-  "generatedAt": "2026-12-27",
-  "sourceSyncedAt": "2026-12-27T10:11:11.818Z",
+  "generatedAt": "2026-12-28",
+  "sourceSyncedAt": "2026-12-28T00:14:46.974Z",
   "totalWorks": 6253,
   "regionCount": 22,
   "regions": [
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-25T14:49:43.213Z",
-      "syncedAt": "2026-12-27T10:11:15.932Z",
-      "importAttemptAt": "2026-12-27T10:11:15.932Z",
+      "syncedAt": "2026-12-28T00:14:49.207Z",
+      "importAttemptAt": "2026-12-28T00:14:49.207Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-26T12:26:20.000Z",
-      "syncedAt": "2026-12-27T10:11:12.718Z",
-      "importAttemptAt": "2026-12-27T10:11:12.718Z",
+      "syncedAt": "2026-12-28T00:14:48.170Z",
+      "importAttemptAt": "2026-12-28T00:14:48.170Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2929250/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-27T10:11:11.818Z",
-      "importAttemptAt": "2026-12-27T10:11:11.818Z",
+      "syncedAt": "2026-12-28T00:14:46.974Z",
+      "importAttemptAt": "2026-12-28T00:14:46.974Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -105,18 +105,18 @@ export const canonFeed: CanonFeed = {
       }
     },
     {
-      "id": "applemusic:dyltwosix--west-toronto-single",
+      "id": "applemusic:dyltwosix--krazy-audio-single",
       "verb": "in rotation",
       "medium": "music",
-      "title": "WEST TORONTO",
+      "title": "KRAZY AUDIO",
       "creator": "Dyltwosix",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-27T10:11:12.731Z",
-      "syncedAt": "2026-12-27T10:11:12.789Z",
-      "importAttemptAt": "2026-12-27T10:11:12.789Z",
+      "activityAt": "2026-12-28T00:14:47.337Z",
+      "syncedAt": "2026-12-28T00:14:47.478Z",
+      "importAttemptAt": "2026-12-28T00:14:47.478Z",
       "syncStatus": "ok",
-      "href": "https://music.apple.com/nz/search?term=WEST%20TORONTO%20-%20Single%20Dyltwosix%202026",
+      "href": "https://music.apple.com/nz/search?term=KRAZY%20AUDIO%20-%20Single%20Dyltwosix%202026",
       "art": {
         "src": "/canon/rotation.jpg",
         "w": 360,
