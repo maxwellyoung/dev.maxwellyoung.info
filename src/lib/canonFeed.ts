@@ -37,14 +37,14 @@ export interface CanonFeed {
 
 export const canonFeed: CanonFeed = {
   "generatedAt": "2026-12-28",
-  "sourceSyncedAt": "2026-12-28T05:01:35.283Z",
+  "sourceSyncedAt": "2026-12-28T05:33:01.716Z",
   "totalWorks": 6254,
   "regionCount": 22,
   "regions": [
-    "Modern Alternative & Hip-Hop",
-    "Innovative Hip-Hop & Electronic",
-    "Eclectic Rock & Alternative Sounds",
-    "Emotional Indie & Soulful Pop"
+    "Contemporary Hip-Hop & Pop",
+    "Psychological Thrillers & Dramas",
+    "Crime Thrillers & Dark Comedies",
+    "Contemporary Pop & Hip-Hop"
   ],
   "now": [
     {
@@ -56,8 +56,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent watching activity.",
       "evidenceSource": "jellyfin",
       "activityAt": "2026-12-25T14:49:43.213Z",
-      "syncedAt": "2026-12-28T05:01:38.607Z",
-      "importAttemptAt": "2026-12-28T05:01:38.607Z",
+      "syncedAt": "2026-12-28T05:33:03.945Z",
+      "importAttemptAt": "2026-12-28T05:33:03.945Z",
       "syncStatus": "ok",
       "href": "https://www.themoviedb.org/tv/245929",
       "art": {
@@ -75,8 +75,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent game activity.",
       "evidenceSource": "steam",
       "activityAt": "2026-12-26T12:26:20.000Z",
-      "syncedAt": "2026-12-28T05:01:36.201Z",
-      "importAttemptAt": "2026-12-28T05:01:36.201Z",
+      "syncedAt": "2026-12-28T05:33:03.129Z",
+      "importAttemptAt": "2026-12-28T05:33:03.129Z",
       "syncStatus": "ok",
       "href": "https://store.steampowered.com/app/2929250/",
       "art": {
@@ -94,8 +94,8 @@ export const canonFeed: CanonFeed = {
       "note": "Recent reading activity — 47% through.",
       "evidenceSource": "applebooks",
       "activityAt": "2026-12-17T04:09:24.913Z",
-      "syncedAt": "2026-12-28T05:01:35.283Z",
-      "importAttemptAt": "2026-12-28T05:01:35.283Z",
+      "syncedAt": "2026-12-28T05:33:01.716Z",
+      "importAttemptAt": "2026-12-28T05:33:01.716Z",
       "syncStatus": "ok",
       "href": "https://openlibrary.org/search?q=The%20Creative%20Gene%20Hideo%20Kojima%202021",
       "art": {
@@ -112,9 +112,9 @@ export const canonFeed: CanonFeed = {
       "creator": "nyan",
       "note": "Recent listening activity.",
       "evidenceSource": "applemusic",
-      "activityAt": "2026-12-28T05:01:35.775Z",
-      "syncedAt": "2026-12-28T05:01:35.859Z",
-      "importAttemptAt": "2026-12-28T05:01:35.859Z",
+      "activityAt": "2026-12-28T05:33:02.179Z",
+      "syncedAt": "2026-12-28T05:33:02.351Z",
+      "importAttemptAt": "2026-12-28T05:33:02.351Z",
       "syncStatus": "ok",
       "href": "https://music.apple.com/nz/search?term=Valley%20Girl%20-%20Single%20nyan%202026",
       "art": {
